@@ -35,7 +35,7 @@ function finances(L){const a=S.age,cp=un('couple'),h=chez(),loc=LOC.find(l=>l[0]
   else{b.val=Math.round(b.val*.86);o('Transports',b.cout)}}
  const eco=S.tr.includes('econome')?.92:1,kid=viv('enfant').filter(p=>p.a<21).length,seul=!loc&&!h;
  if(seul){if(sal||S.pens)o('Participation chez tes parents',1800);o('Vie courante',900*eco)}
- else{if(loc)o('Loyer',loc[2]*K.c);o('Énergie et assurances',(1750+(h?.surf||35)*(4+(h?.dpe??3)*1.1))*K.c);o('Courses',K.c*(4700*(1+(cp?.55:0)+kid*.35)+(S.hab.ass===2?700:S.hab.ass===0?250:0))*eco)}
+ else{if(loc)o('Loyer',loc[2]*K.c);o('Énergie et assurances',(1750+(h?.surf||35)*(4+(h?.dpe??3)*1.1))*K.c);o('Courses',K.c*(6100*(1+(cp?.55:0)+kid*.35)+(S.hab.ass===2?700:S.hab.ass===0?250:0))*eco)}
  if(!S.biens.some(b=>b.t==='auto'))o('Transports',450);if(kid)o('Enfants',kid*3600*K.c);if(!seul)o('Assurances et mutuelle',ASSU[S.assu][1]*K.c);if(S.pret){const int=S.pret.reste*S.pret.t,q=Math.min(S.pret.reste+int,S.pret.ann);o('Prêt personnel',q);S.pret.reste=Math.round(S.pret.reste+int-q);if(S.pret.reste<20||--S.pret.n<=0)S.pret=null}const an=viv('animal').length;if(an)o('Animaux',an*380);if(S.mal.length)o('Santé',S.mal.length*320);
  o('Impôt sur le revenu',impot(imp,parts())*K.i);const pat=immo(S);if(pat>1.3e6&&S.pays==='fr')o('Impôt sur la fortune immobilière',(pat-8e5)*.006);const net=I.reduce((t,x)=>t+x[1],0),T=TRAIN[S.train];o('Loisirs et envies',taule?300:Math.max(seul?400:900,Math.min(net,9e4)*T[1]+Math.max(0,net-9e4)*T[1]*.35)*eco);if(!taule)S.m=cl(S.m+T[2]);
  const f=l=>{const m={};l.forEach(([n,v])=>m[n]=(m[n]||0)+v);return Object.entries(m).sort((x,y)=>y[1]-x[1])};S.bud={i:f(I),o:f(O)};

@@ -48,5 +48,5 @@ function suites(s,I){if(s.en)S.en=Math.max(0,S.en-s.en);if(s.abs)S.abs=1;if(s.pe
 /* Les soucis non réglés pèsent chaque année */
 function soucis(){for(const e of[...S.et]){applique(e.fx);if(--e.n<=0){S.et=S.et.filter(x=>x!==e);note(`${e.nom} : le problème finit par se régler, tout seul et mal.`)}}if(S.et.some(e=>e.id==='voit')){if(VOIT(S))S.en=Math.max(1,S.en-1);else S.et=S.et.filter(e=>e.id!=='voit')}
  if(S.crise){if(--S.crise===0)note('La crise s\'éloigne. Les magasins rallument leurs vitrines.','cle')}else if(S.age>8&&Math.random()<.055){S.crise=ri(2,3);note('Une crise économique commence. Emploi, bourse et logement vont souffrir.','cle')}
- const a=S.age,p=S.pris>0?0:a<3?0:a<6?.18:a<18?.4:a<70?.5:.42;if(Math.random()<p*(S.crise?1.25:1))imprevu();if(a>24&&Math.random()<.06&&!S.pris)imprevu()}
+ const a=S.age,p=S.pris>0?0:a<3?0:a<6?.18:a<18?.4:a<70?.5:.42;if(Math.random()<p*(S.crise?1.25:1)*multS('imp')*(S.q.some(q=>/dest|obj|epoq/.test(q.d))?.85:1))imprevu();if(a>24&&Math.random()<.06&&!S.pris)imprevu()}
 SUCCES.push(['tempete','Contre vents et marées','Traverser 15 imprévus',s=>s.log.filter(x=>x[2]==='imp').length>=15],['crise3','Toujours debout','Traverser trois crises économiques',s=>s.log.filter(x=>/^La crise s'éloigne/.test(x[1])).length>=3]);
