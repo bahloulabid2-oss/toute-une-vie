@@ -9,7 +9,7 @@ const viv=k=>S.P.filter(p=>p.k===k&&p.v),un=k=>viv(k)[0],par=i=>S.P.find(p=>p.i=
 const allure=(t=pick([0,1,2,3,4,5,6,7]))=>{const f=[3,4,7].includes(t),l={t,h:f?pick([0,1,4,9,10,11,17,2,6]):ri(0,14),c:f?ri(0,1):pick([0,1,1,2,2,3,4,7,6]),v:pick([0,1,2,3,4,5,8,9,11]),b:0};return traitsHasard(l)};
 function gens(k,n,a,rel,look){const p={i:S.ni++,k,n,a,rel,look:look||allure(),v:1,y:-1};S.P.push(p);return p}
 const epargne=s=>Object.values(s.pl).reduce((a,b)=>a+b,0),immo=s=>s.biens.reduce((t,b)=>t+b.val-(b.reste||0),0);
-function fortune(s){return s.e+immo(s)+epargne(s)+groupe(s)+portef(s)+tresors(s)-(s.pret?.reste||0)}
+function fortune(s){return valClub(s)+s.e+immo(s)+epargne(s)+groupe(s)+portef(s)+tresors(s)-(s.pret?.reste||0)}
 const grade=(id,g)=>TITRES[id]?.[g]||GRADE[g];
 const job=()=>S.job&&(S.job.id==='pol'?['pol','Mandat politique',0,'',0,8]:JOB.find(j=>j[0]===S.job.id)),nomJob=()=>`${job()[1]}, ${grade(S.job.id,S.job.g).toLowerCase()}`,paie=()=>S.job?Math.round(S.job.sal*py().s):0;
 function statut(){if(S.job)return'job';if(S.pris>0)return'taule';if(moiBoites().length)return'boite';if(S.edu.cur)return'etu';if(S.f.retraite!=null)return'retraite';return S.age<3?'bebe':S.age<11?'ecole':S.age<15?'college':S.age<18?'lycee':'rien'}
@@ -20,7 +20,7 @@ function naitre(o){S={v:1,nom:o.nom,look:o.look,lieu:o.lieu,age:0,m:ri(60,80),s:
   if(Math.random()<.65){const g=Math.random()<.5;gens('frat',pick(g?PF:PG),ri(1,6),ri(50,75),{...allure(v(t)),h:g?2:0})}}
  return S}
 /* Complète aussi les parties commencées avec une ancienne version */
-function migre(s){const d={hab:{som:1,ass:1,ecr:1},train:1,msg:[],mv:[],mal:[],fh:[],idx:1,tx:.032,cyc:0,auto:{k:'bou',p:0},anc:0,moy:0,chom:0,dern:0,voy:0,sms:0,pol:-1,ann:[],reve:null};for(const k in d)if(s[k]==null)s[k]=d[k];
+function migre(s){s.cps??=null;s.club??=null;s.gard??=[];const d={hab:{som:1,ass:1,ecr:1},train:1,msg:[],mv:[],mal:[],fh:[],idx:1,tx:.032,cyc:0,auto:{k:'bou',p:0},anc:0,moy:0,chom:0,dern:0,voy:0,sms:0,pol:-1,ann:[],reve:null};for(const k in d)if(s[k]==null)s[k]=d[k];
  if(!s.tr)s.tr=[...TRAITS].sort(()=>Math.random()-.5).slice(0,2).map(x=>x[0]);for(const[k]of PLAC)s.pl[k]??=0;
  for(const b of s.biens)if(b.t==='immo'){b.surf??=70;b.etat??=70;b.pa??=b.val;b.taux??=.035}
  if(s.job){s.job.tps??=1;s.job.tot??=5;if(!s.anc&&s.age>22){s.anc=Math.min(43,s.age-20);s.moy=s.job.sal}}if(s.pens&&!s.anc)s.anc=42;
@@ -37,10 +37,10 @@ function mots(t){const g={A:un('ami'),P:un('couple'),E:par(S.eE)||un('enfant'),M
 const LIEN={A:'ami',P:'couple',M:'mere',D:'pere',F:'frat'};
 function applique(fx){const d=[];if(!fx)return d;for(const x of fx.split(' ')){if(!x)continue;
  if(x[0]==='+')S.f[x.slice(1)]=S.age;else if(x[0]==='-')delete S.f[x.slice(1)];
- else if(x[0]==='%'){const k=x.slice(1,4),v=+x.slice(4)*(S.tr.includes('creatif')?1.3:1)*multS('tal'),o=S.sk[k]||0;S.sk[k]=k==='fol'?Math.round(o*1.12+v):Math.min(100,o+Math.max(1,Math.round(v*(1-o/140))));d.push([TAL[k],S.sk[k]-o,''])}
+ else if(x[0]==='%'){const k=x.slice(1,4),v=(k==='fol'?+x.slice(4):doux('%'+k,+x.slice(4)))*(S.tr.includes('creatif')?1.3:1)*multS('tal'),o=S.sk[k]||0;S.sk[k]=k==='fol'?Math.round(o*1.12+v):Math.min(100,o+Math.max(1,Math.round(v*(1-o/140))));d.push([TAL[k],S.sk[k]-o,''])}
  else if(x.startsWith('x:'))d.push(...(SPE[x.slice(2)]?.()||[]));else if(x.startsWith('j:')){const j=x.slice(2);if(j==='boite'){S.job=null;creeBiz(BIZ.find(x=>x[0]==='agence'),'La boîte entre amis')}else embauche(j==='cdi'?'compta':'service')}
  else if(LIEN[x[0]]||x[0]==='E'||x[0]==='L'){const p=x[0]==='L'?par(S.eL):x[0]==='E'?par(S.eE)||un('enfant'):un(LIEN[x[0]]);if(p){const o=p.rel;p.rel=cl(o+ +x.slice(1)*(S.tr.includes('sensible')?1.3:1));if(p.rel!==o)d.push([p.k==='mere'?'Maman':p.k==='pere'?'Papa':p.n,p.rel-o,''])}}
- else{const k=x[0],T=S.tr;let v=+x.slice(1);if(v>0&&((k==='c'&&T.includes('curieux'))||(k==='r'&&T.includes('sociable'))))v=Math.round(v*1.3);if(v<0&&((k==='s'&&T.includes('solide'))||(k==='m'&&T.includes('optimiste'))))v=Math.round(v*.7);if(k==='m'&&T.includes('sensible'))v=Math.round(v*1.15);if(k==='e'){S.e+=v;d.push(['Argent',v,' €'])}else if(ST[k]){const o=S[k];S[k]=cl(o+(v>0&&o>70?Math.ceil(v*.6):v));if(S[k]!==o)d.push([ST[k],S[k]-o,''])}}}return d}
+ else{const k=x[0],T=S.tr;let v=+x.slice(1);if(v>0&&((k==='c'&&T.includes('curieux'))||(k==='r'&&T.includes('sociable'))))v=Math.round(v*1.3);if(v<0&&((k==='s'&&T.includes('solide'))||(k==='m'&&T.includes('optimiste'))))v=Math.round(v*.7);if(k==='m'&&T.includes('sensible'))v=Math.round(v*1.15);if(k==='e'){S.e+=v;d.push(['Argent',v,' €'])}else if(ST[k]){v=doux(k,v);const o=S[k];S[k]=cl(o+(v>0&&o>70?Math.ceil(v*.6):v));if(S[k]!==o)d.push([ST[k],S[k]-o,''])}}}return d}
 const SPE={ami(){if(!un('ami'))gens('ami',pick(PG),S.age,45,{...allure(),h:pick([0,1,4])})},coupleB(){rencontre({n:S.B,a:S.age,look:allure()})},perf(){if(S.job)S.job.perf=cl(S.job.perf+18)},vire(){if(S.job){note(`Tu quittes ton poste : ${job()[1]}.`);S.job=null}},
  libere(){S.pris=Math.max(1,S.pris-1);return[]},
  chien(){gens('animal','Jean-Claude',1,80,{esp:'chien'})},av(){S.pl.av+=500;S.e-=500;return[['Assurance-vie',500,' €']]},reno(){const b=chez()||S.biens.find(x=>x.t==='immo');if(b){b.etat=Math.min(98,b.etat+30);b.val=Math.round(b.val*1.05)}},loc(){if(!S.loc&&!chez())S.loc='l1'}};
@@ -102,8 +102,8 @@ function choisir(i,roll=Math.random()){const q=S.q.shift(),D=DLG[q.d](q),c=D.c[i
  if(r){S.res={t:mots(r[0]),d:r[1],w:D.w};if(D.ev)note(`${c[0]}. ${r[0]}`,D.k?'back':'ev');else if(D.log)note(D.log==='dest'?`${D.k.split(',')[0]}. ${r[0]}`:`${c[0]}. ${r[0]}`,D.log)}apres?.();if(S.apD){const f=S.apD;delete S.apD;f()}succes()}
 function dire(t,d=[],w='parc'){S.res={t:mots(t),d,w};succes()}
 /* Une année */
-function annee(){poseCartes();
- S.age++;if(S.rev){S.rev=0;S.q.push({d:'revele'})}if(S.pris>0){S.pris--;if(S.pris>0)S.q.push({d:'cellule'});else{note('Tu sors de prison. L\'air a un goût.','cle');S.m=cl(S.m+18)}}const TP=S.job?TPS[S.job.tps]:[0,0,0,0];S.en=S.age<3?1:Math.max(2,3+(S.hab.som===0?1:0)+(S.job&&S.job.tps===0?1:0)-(S.job&&S.job.tps===2?1:0));for(const x of S.msg)if(!x.rep&&!x.vu){x.vu=1;const p=par(x.i);if(p)p.rel=cl(p.rel-4)}const a=S.age,L=[];S.tab='vie';delete S.f.vaEtu;
+function annee(){S.actA=0;poseCartes();
+ S.age++;if(S.rev){S.rev=0;S.q.push({d:'revele'})}if(S.pris>0){S.pris--;if(S.pris>0)S.q.push({d:'cellule'});else{note('Tu sors de prison. L\'air a un goût.','cle');S.m=cl(S.m+18)}}const TP=S.job?TPS[S.job.tps]:[0,0,0,0];S.actA=0;fatigue();nPlein();corpsAn();clubAn();for(const x of S.msg)if(!x.rep&&!x.vu){x.vu=1;const p=par(x.i);if(p)p.rel=cl(p.rel-4)}const a=S.age,L=[];S.tab='vie';delete S.f.vaEtu;
  for(const p of S.P){if(!p.v)continue;p.a++;if(p.k!=='ex'){const u=({mere:a<18?0:3,pere:a<18?0:3,animal:1,enfant:p.a<14?1:3,petit:2}[p.k]??4)*multS('li');p.rel=cl(p.rel-Math.floor(u)-(Math.random()<u%1?1:0))};
   const esp=p.k==='animal'?(p.a>9?.05*(p.a-8):0):p.k==='enfant'?0:p.a>55?.0011*Math.exp(.098*(p.a-55)):0;
   if(p.k!=='ex'&&Math.random()<esp){p.v=0;p.dec=a;note(p.k==='animal'?`${p.n} s'est éteint.`:`${{mere:'Ta mère',pere:'Ton père'}[p.k]||p.n} s'est éteint${p.k==='mere'?'e':''}, à ${p.a} ans.`,'cle');S.q.push({d:'deces',i:p.i});

@@ -19,7 +19,7 @@ const DONS=[
 ['corps','Corps d\'athlète','r','Tu cours pour attraper le bus. Le bus a peur.',{dep:{'%spo':26,s:8}}],
 ['verve','Plume d\'or','r','Tes listes de courses font pleurer.',{dep:{'%ecr':26,c:5}}],
 ['chance','Chance insolente','e','Tu tombes du bon côté de la tartine.',{ch:.12,imp:.5}],
-['court','Dort quatre heures','e','Tes journées ont un étage de plus : une énergie de plus par an.',{en:1}],
+['court','Dort quatre heures','e','Tes journées ont un étage de plus : plus d\'énergie pour le sport et les passions.',{en:1}],
 ['sens','Sixième sens','e','Tu devines ce que chaque choix va provoquer.',{ch:.02}],
 ['beaute','Beauté troublante','e','Les statues te regardent passer.',{dep:{r:40},min:{r:55}}],
 ['genie','Génie précoce','e','Tu corriges la maîtresse. Elle vérifie. Tu avais raison.',{dep:{c:42},an:{c:1}}],
@@ -81,7 +81,7 @@ function poseCartes(){if(!S||S.cok)return;S.cok=1;for(const e of[cirS(),donS(),f
  collecte('d',S.don);collecte('c',S.circ)}
 /* Chaque année */
 function cartesAn(){const f=v=>{const i=Math.floor(v);return i+(Math.random()<v-i?1:0)};for(const e of effS('an'))for(const[k,v]of Object.entries(e))S[k]=cl(S[k]+f(v));for(const e of effS('min'))for(const[k,v]of Object.entries(e))S[k]=Math.max(S[k],v);
- S.en=Math.max(1,S.en+sommeS('en')+(S.mo.j4&&S.age>17?1:0));if(S.age>17&&S.bud){const v=Math.round((S.bil?.[1]||0)*sommeS('dp'));S.e+=v}if(S.age>24&&donS().sous)S.e+=donS().sous;
+ if(S.age>17&&S.bud){const v=Math.round((S.bil?.[1]||0)*sommeS('dp'));S.e+=v}if(S.age>24&&donS().sous)S.e+=donS().sous;
  if(S.don==='betes'&&S.age>3&&Math.random()<.55){const b=un('animal');note(`${b?b.n:'Un pigeon'} te dit : « ${pick(['Le voisin cache des biscuits. Je dis ça, je ne dis rien.','Tu devrais appeler ta famille. Et me gratter.','La lune est plus près, ce soir. Personne ne le remarque.','J\'ai vu tes clés. Tu veux négocier ?','Les gens courent beaucoup. Vers où ?','Le facteur est un type bien, au fond.','Il va pleuvoir jeudi. Mon genou est formel.','Tu parles bien, pour quelqu\'un sans moustaches.','J\'étais là avant le canapé. N\'oublie jamais ça.'])} »`)}}
 /* ===== Destins : [âges], puis une ou plusieurs versions du chapitre. Choix : [libellé, effets, texte, trace] ou [libellé, chance, effets+, texte+, effets-, texte-, trace+, trace-]. Une trace « !… » termine l'histoire. */
 const DESTINS=[
