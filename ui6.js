@@ -4,6 +4,7 @@ const PLJ={soin:'hopital',tech:'tours',vente:'boutique',cuisine:'cafe',secours:'
 const ouJob=()=>{const w=lieuJob();return{hopital:'hopital',labo:'fac',bureau:S.lieu==='village'?'banque':'tours',cuisine:'cafe',mairie:'mairie',chantier:'usine',ecole:'ecole',lycee:'lycee',stade:'stade',soiree:'centre',rue:'mairie'}[w]||'tours'};
 const monEcole=()=>S.age<11?'ecole':S.age<18?'lycee':'fac';
 /* lieu -> [nom, icône, phrase, contenu] */
+const NOMC={maison:'Chez toi',parc:'Parc',cafe:'Café',gym:'Sport',tours:'Bureaux',ecole:'École',lycee:'Lycée',campus:'Fac',fac:'Fac',boutique:'Boutiques',cine:'Ciné',stade:'Stade',banque:'Banque',mairie:'Mairie',gare:'Gare',plage:'Plage',hopital:'Hôpital',foret:'Forêt',casino:'Casino',centre:'Ciné',immo:'Agence',usine:'Ateliers'};
 const LIEV={
 maison:()=>['Chez toi','maison','Ton lit, tes murs, tes gens.',tuiles([['Dressing','Tenues, coiffure, visage','miroir','peigne'],['Décoration','Murs, meubles, objets','sub2:agir:chez','canape'],['Tes proches',`${S.P.filter(p=>p.v&&p.k!=='ex').length} personnes et animaux`,'tabv:proches','gens'],S.age>11?['Rythme de vie','Sommeil, assiette, écrans','sub2:agir:corps','sablier']:null,['Ton album',`${(S.ph||[]).length} photos`,'album2','photo']])+lact('dessin tele betise cuisiner brico jeuxv')],
 ecole:()=>S.age<11?['Ton école','ecole','Ici, on apprend. Et on échange des goûters.',lact('lire reviser jouer')]:null,
@@ -36,7 +37,7 @@ Object.assign(A,{va(k){page=k?'ville:'+k:'ville';$('sheet').scrollTop=0;bip(440)
 let ep='';
 function plan3(){T3.monte($('scene'));T3.S.haut=0;T3.S.bas=innerWidth<720?18:0;const k=page.slice(6),pl=planV(),h=heure(S.age),L=lieuxV(),j=S.job?ouJob():null,key=L.join()+pl+j;
  let P=$('pins');if(!P){P=document.createElement('div');P.id='pins';$('scene').append(P)}
- if(P.dataset.k!==key){P.dataset.k=key;P.innerHTML=L.map(q=>{const v=LIEV[q]();return`<button class="pin${q===j?' job':''}" data-a="va:${q}" data-p="${q}" aria-label="${v[0].replace(/"/g,'')}">${q==='maison'?tete(S.look,S.age):ico(v[1])}<b>${v[0]}</b></button>`}).join('')}
+ if(P.dataset.k!==key){P.dataset.k=key;P.innerHTML=L.map(q=>{const v=LIEV[q]();return`<button class="pin${q===j?' job':''}" data-a="va:${q}" data-p="${q}" aria-label="${v[0].replace(/"/g,'')}">${q==='maison'?tete(S.look,S.age):ico(v[1])}<b>${NOMC[q]||v[0]}</b></button>`}).join('')}
  P.querySelectorAll('.pin').forEach(b=>b.classList.toggle('sel',b.dataset.p===k));P.classList.toggle('pres',!!k);
  const c=S.club,pins=[...P.querySelectorAll('.pin')].map(el=>({el,k:el.dataset.p,plan:pl,h:{tours:3.6,mairie:2.6,banque:2.6,casino:2.3,stade:.7,parc:.6,plage:.4,foret:1.3,gym:1.3,maison:1.3}[el.dataset.p]||1.7,...(el.dataset.p==='maison'?{dx:-.75,dz:.75}:{})}));
  const nu=S.age>62?Math.min(.75,(S.age-62)/30):S.age<8?.12:0;
