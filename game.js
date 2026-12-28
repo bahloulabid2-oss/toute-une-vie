@@ -5,7 +5,7 @@ const VM=['Nathalie','Samira','Valérie','Isabelle','Fatima','Sophie','Céline',
 const pick=a=>a[Math.random()*a.length|0],rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),cl=v=>Math.max(0,Math.min(100,Math.round(v)));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),eur=n=>Math.round(n).toLocaleString('fr-FR')+' €',sg=n=>(n>0?'+':'−')+Math.abs(Math.round(n)).toLocaleString('fr-FR');
 let S=null;
-const viv=k=>S.P.filter(p=>p.k===k&&p.v),un=k=>viv(k)[0],par=i=>S.P.find(p=>p.i===i);
+const viv=k=>S.P.filter(p=>p.k===k&&p.v),un=k=>k==='ami'?viv(k).find(p=>!FEM.has(p.n))||viv(k)[0]:viv(k)[0],amiF=t=>/\{A\}/.test(t)&&FEM.has(un('ami')?.n)&&/(^|[^\p{L}])(il|lui|seul|content|prêt|assis)(?=[^\p{L}]|$)/iu.test(t),par=i=>S.P.find(p=>p.i===i);
 const allure=(t=pick([0,1,2,3,4,5,6,7]))=>{const f=[3,4,7].includes(t),l={t,h:f?pick([0,1,4,9,10,11,17,2,6]):ri(0,14),c:f?ri(0,1):pick([0,1,1,2,2,3,4,7,6]),v:pick([0,1,2,3,4,5,8,9,11]),b:0};return traitsHasard(l)};
 function gens(k,n,a,rel,look){const p={i:S.ni++,k,n,a,rel,look:look||allure(),v:1,y:-1};S.P.push(p);return p}
 const epargne=s=>Object.values(s.pl).reduce((a,b)=>a+b,0),immo=s=>s.biens.reduce((t,b)=>t+b.val-(b.reste||0),0);
@@ -32,7 +32,7 @@ const lieuJob=()=>S.job?LJ1[S.job.id]||LJ[FAM[S.job.id]]||'bureau':'bureau';
 const LIEUX={ville:'Grande ville',cite:'Cité en périphérie',village:'Village',mer:'Bord de mer'};
 function note(t,k=''){const m=mots(t);S.log.push([S.age,m,k]);if(k==='cle'&&!/crise économique/.test(m))cliche(m)}
 function mots(t){const g={A:un('ami'),P:un('couple'),E:par(S.eE)||un('enfant'),M:S.P.find(p=>p.k==='mere'),D:S.P.find(p=>p.k==='pere'),F:un('frat')};
- return t.replace(/\{([APEMDFB])\}/g,(m,k)=>k==='B'?S.B:k==='M'&&S.gen===1&&S.age<200?(g.M?'maman':'ta famille'):k==='D'?(g.D?'papa':'ta famille'):g[k]?.n||'un proche').replace(/(^|[.!?»] |: )(maman|papa)/g,(m,a,b)=>a+b[0].toUpperCase()+b.slice(1))}
+ return t.replace(/\{([APEMDFB])\}/g,(m,k)=>k==='B'?S.B:k==='M'&&S.gen===1&&S.age<200?(g.M?'maman':'ta famille'):k==='D'?(g.D?'papa':'ta famille'):g[k]?.n||'un proche').replace(/(^|[.!?»] |: )(maman|papa|un proche|ta famille)/g,(m,a,b)=>a+b[0].toUpperCase()+b.slice(1))}
 /* Effets */
 const LIEN={A:'ami',P:'couple',M:'mere',D:'pere',F:'frat'};
 function applique(fx){const d=[];if(!fx)return d;for(const x of fx.split(' ')){if(!x)continue;
@@ -88,7 +88,7 @@ function quitte(p){const c=p.mar?Math.max(0,Math.round(S.e*.35)):0;S.e-=c;p.k='e
 const pick2=(n,l)=>l[n%l.length];
 function ferme(b){S.boites=S.boites.filter(x=>x!==b);const v=Math.max(0,Math.round(b.cap*.25-b.det*.4));S.e+=v;note(`${b.nom} ferme ses portes après ${b.ans} an${b.ans>1?'s':''}.`,'cle');return['Tu éteins la lumière, tu gardes la clé. On apprend plus d\'une porte qui ferme, paraît-il.',[['Argent',v,' €'],...applique('m-12 c4')]]}
 const cond=e=>S.age>=e.lo&&S.age<=e.hi&&!S.vu.includes(e.id)&&(!e.j||e.j===statut())&&(!e.cat||(S.job&&FAM[S.job.id]===e.cat&&S.job.tot>0))&&(!e.si||e.si(S))&&(!e.f||(e.f in S.f&&S.f[e.f]<S.age))&&(!e.n||!e.n.split(' ').some(k=>k in S.f))&&(!e.solo||!un('couple'))&&lies(e);
-function lies(e){const t=JSON.stringify([e.t,e.c]);for(const k of'AMDF')if(t.includes(`{${k}}`)&&!un(LIEN[k]))return 0;if(t.includes('{P}')&&(!un('couple')||S.age<20))return 0;
+function lies(e){const t=JSON.stringify([e.t,e.c]);for(const k of'AMDF')if(t.includes(`{${k}}`)&&!un(LIEN[k]))return 0;if(amiF(t))return 0;if(t.includes('{P}')&&(!un('couple')||S.age<20))return 0;
  if(e.ek||t.includes('{E}'))return viv('enfant').some(p=>!e.ek||(p.a>=e.ek[0]&&p.a<=e.ek[1]));return 1}
 const CLES={mater:1,cp:1,sixieme:1,brevet:1,bac:1};
 function tire(){const l=EV.filter(e=>!CLES[e.id]&&cond(e));if(!l.length)return;const b=l.filter(e=>e.f&&e.k),u=l.filter(e=>e.hi===e.lo),e=u.length?pick(u):pick(b.length&&Math.random()<.45?b:l);if(e.ek){const k=viv('enfant').filter(p=>p.a>=e.ek[0]&&p.a<=e.ek[1]);S.eE=pick(k).i}S.vu.push(e.id);return e.id}
@@ -128,7 +128,7 @@ function annee(){S.actA=0;poseCartes();
  if(!vie){mourir();return}
  if(S.jeu>=9&&!S.stopJeu)S.q.push({d:'accro'});if(S.jeu)S.jeu=Math.max(0,S.jeu-1);
  cartesAn();vivre();mondeAn();destinsAn();objetsAn();soucis();const n=S.pris>0||S.q.some(q=>/dest|obj|epoq/.test(q.d))&&Math.random()<.6?0:a<3?1:Math.random()<(a<26?.28:.1)?2:Math.random()<(a<26?.9:.68)?1:0;for(let i=0;i<n;i++){const id=tire();if(id)S.q.push({d:'ev',id,eE:S.eE})}
- const b=BR.find(x=>a>=x[0]&&a<=x[1])[2].filter(t=>!S.lb?.includes(t)&&!(t.includes('{A}')&&!un('ami'))&&!(t.includes('{M}')&&!un('mere')));
+ const b=BR.find(x=>a>=x[0]&&a<=x[1])[2].filter(t=>!S.lb?.includes(t)&&!(t.includes('{A}')&&!un('ami')||amiF(t))&&!(t.includes('{M}')&&!un('mere')));
  if(b.length){const t=pick(b);(S.lb??=[]).push(t);note(t)}else S.lb=[];
  L.forEach(t=>note(t,'eur'));const rv=REVES.find(x=>x[0]===S.reve);if(rv&&a>24&&S.f.reveok==null&&rv[3](S)>=1){S.f.reveok=a;note(`Rêve accompli : ${rv[1].toLowerCase()}.`,'cle');S.m=cl(S.m+20)}succes()}
 function maladies(){for(const m of[...S.mal]){const d=MALS.find(x=>x[0]===m.id);S.s=cl(S.s-(m.soin?d[4]*.25:d[4]));if(m.soin&&Math.random()<d[5]){S.mal=S.mal.filter(x=>x!==m);note(`${d[1]} : c'est derrière toi.`,'cle');S.m=cl(S.m+12)}}

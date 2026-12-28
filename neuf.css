@@ -117,3 +117,6 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 #panel{opacity:.999}#sheet,#vue{background:none!important}
 #pop{z-index:6!important;bottom:44px!important;border-radius:14px;background:var(--ink);color:var(--bg)}
 @media(max-width:719px){#panel{box-shadow:0 60vh 0 var(--bg)!important}}
+
+/* très petits téléphones */
+@media(max-height:620px) and (max-width:719px){#titre h1 b{font-size:44px}#titre h1{font-size:28px}}@media(max-width:350px){.kpi b{font-size:calc(18px*var(--zt))}.cmp9{gap:8px}.cmp9 .lab,.cmp9 b{font-size:calc(14px*var(--zt))}#panel{overflow-x:hidden}}
