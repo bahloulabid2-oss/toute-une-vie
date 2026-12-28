@@ -128,4 +128,4 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 .plus9 summary{padding:14px 0;font-weight:650;font-size:calc(15.5px*var(--zt));cursor:pointer;min-height:48px}
 .sou{margin:12px 0;line-height:1.4}.sou b{display:block;font-size:calc(14.5px*var(--zt));font-weight:650}.sou.mal b::before,.sou.bien b::before,.sou.his b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-right:8px;vertical-align:1px}.sou.bien b::before{background:var(--good)}.sou.his b::before{background:light-dark(#d9622b,#ff9f6e)}
 .adi{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.adi p{margin:0;line-height:1.4}
-.adi:last-of-type{border:0;margin-bottom:10px}
+.adi:has(+button){border:0}.adi+button{margin-top:14px}
