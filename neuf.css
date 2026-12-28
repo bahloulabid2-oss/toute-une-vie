@@ -120,3 +120,12 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 
 /* très petits téléphones */
 @media(max-height:620px) and (max-width:719px){#titre h1 b{font-size:44px}#titre h1{font-size:28px}}@media(max-width:350px){.kpi b{font-size:calc(18px*var(--zt))}.cmp9{gap:8px}.cmp9 .lab,.cmp9 b{font-size:calc(14px*var(--zt))}#panel{overflow-x:hidden}}
+/* fiche d'un proche, discussions, grandes histoires */
+.tag.arc{color:light-dark(#b0491f,#ff9f6e)}.an .hist::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:light-dark(#d9622b,#ff9f6e);margin-right:8px;vertical-align:1px}
+.re9{color:var(--mut);font-size:calc(17px*var(--zt));line-height:1.4;margin:0 0 10px}
+.duo9{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 10px}.duo9 span{display:block;font-size:calc(14.5px*var(--zt));font-weight:650;margin-bottom:5px}
+.prl{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:13px 0;min-height:62px;border-bottom:1px solid var(--line)}.prl b{display:block;font-weight:650;font-size:calc(16.5px*var(--zt));line-height:1.25}.prl small{display:block;color:var(--mut);font-size:calc(14.5px*var(--zt));line-height:1.35;margin-top:2px}.prl em{font-style:normal;font-weight:650;font-size:calc(15px*var(--zt));color:var(--act);white-space:nowrap}.prl:disabled{opacity:.45}.prl:active:enabled{background:var(--soft)}
+.plus9 summary{padding:14px 0;font-weight:650;font-size:calc(15.5px*var(--zt));cursor:pointer;min-height:48px}
+.sou{margin:12px 0;line-height:1.4}.sou b{display:block;font-size:calc(14.5px*var(--zt));font-weight:650}.sou.mal b::before,.sou.bien b::before,.sou.his b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-right:8px;vertical-align:1px}.sou.bien b::before{background:var(--good)}.sou.his b::before{background:light-dark(#d9622b,#ff9f6e)}
+.adi{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.adi p{margin:0;line-height:1.4}
+.adi:last-of-type{border:0;margin-bottom:10px}

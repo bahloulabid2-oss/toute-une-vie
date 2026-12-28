@@ -27,7 +27,7 @@ function migre(s){s.cps??=null;s.club??=null;s.gard??=[];const d={hab:{som:1,ass
  if(s.biz&&s.biz.cap==null)Object.assign(s.biz,{cap:s.biz.val||8000,emp:0,prix:1,qual:55,rep:50});
  const d2={boites:[],ptf:{},sec:{},tres:[],pays:'fr',carnet:[],pris:0,miss:0,trok:0,gain:0,mach:0,jeu:0,test:{mode:'egal'},armo:[],pas:{},tro:[],deco:{},decA:[],mil:1,et:[],imv:{},assu:1,crise:0,abs:0};for(const k in d2)if(s[k]==null)s[k]=d2[k];s.mo??={};s.obj??=[];s.mv2??=[];s.nw??=[];if(s.gr==null){s.gr=Math.random()*2147483647|0;s.cok=1;s.rev=1;s.an0=new Date().getFullYear();tirage(s,'df')}else if(!s.dz&&s.cok!==0)destinsDe(s);if(!s.act)initBourse(s);if(s.biz){const b=s.biz,T=BIZ.find(x=>x[0]===b.id)||BIZ.find(x=>x[0]==='agence');s.boites.push({...b,id:T[0],u:s.ni++,sk:T[3],tre:Math.round(Math.max(3000,(b.der||0)*.4)),part:1,dir:'moi',div:.5,sal:0,site:1,det:0,ann:0,eq:{},hist:b.der!=null?[b.der]:[],ca:b.ca||0,chg:b.chg||0,der:b.der||0,val:b.val||b.cap});s.biz=null}
  for(const b of s.biens)if(b.t==='immo'){b.mode??='nue';b.lo??=1;if(b.dpe===undefined)b.dpe=b.id==='park'?null:3}s.look.acc??={};if(!s.ph)s.ph=s.log.filter(x=>x[2]==='cle').slice(-40).map(x=>({a:x[0],t:x[1],w:null,l:{...s.look,acc:{}},m:70,p:[],f:s.lieu}));return s}
-const chance=c=>{const p=typeof c[1]==='number'?c[1]:Math.max(.15,Math.min(.92,S[c[1]]/100));return Math.max(.05,Math.min(.97,p+(S.tr.includes('audace')?.06:0)+sommeS('ch')))};
+const chance=c=>{const p=typeof c[1]==='number'?c[1]:Math.max(.15,Math.min(.92,S[c[1]]/100));return Math.max(.05,Math.min(.97,p+(S.tr.includes('audace')?.06:0)+(S.f.conseil===S.age?.08:0)+(typeof c[0]==='string'?elan(c[0]):0)+sommeS('ch')))};
 const lieuJob=()=>S.job?LJ1[S.job.id]||LJ[FAM[S.job.id]]||'bureau':'bureau';
 const LIEUX={ville:'Grande ville',cite:'Cité en périphérie',village:'Village',mer:'Bord de mer'};
 function note(t,k=''){const m=mots(t);S.log.push([S.age,m,k]);if(k==='cle'&&!/crise économique/.test(m))cliche(m)}
@@ -37,6 +37,8 @@ function mots(t){const g={A:un('ami'),P:un('couple'),E:par(S.eE)||un('enfant'),M
 const LIEN={A:'ami',P:'couple',M:'mere',D:'pere',F:'frat'};
 function applique(fx){const d=[];if(!fx)return d;for(const x of fx.split(' ')){if(!x)continue;
  if(x[0]==='+')S.f[x.slice(1)]=S.age;else if(x[0]==='-')delete S.f[x.slice(1)];
+ else if(x[0]==='&'){const m=x.match(/^&([a-z]+)(-?\d+)$/);if(m)val(m[1],+m[2])}
+ else if(x[0]==='R'){const p=par(S.eR);if(p){const o=p.rel;p.rel=cl(o+ +x.slice(1)*(S.tr.includes('sensible')&&+x.slice(1)>0?1.15:1));if(p.rel!==o)d.push([p.k==='mere'?'Maman':p.k==='pere'?'Papa':p.n,p.rel-o,''])}}
  else if(x[0]==='%'){const k=x.slice(1,4),v=(k==='fol'?+x.slice(4):doux('%'+k,+x.slice(4)))*(S.tr.includes('creatif')?1.3:1)*multS('tal'),o=S.sk[k]||0;S.sk[k]=k==='fol'?Math.round(o*1.12+v):Math.min(100,o+Math.max(1,Math.round(v*(1-o/140))));d.push([TAL[k],S.sk[k]-o,''])}
  else if(x.startsWith('x:'))d.push(...(SPE[x.slice(2)]?.()||[]));else if(x.startsWith('j:')){const j=x.slice(2);if(j==='boite'){S.job=null;creeBiz(BIZ.find(x=>x[0]==='agence'),'La boîte entre amis')}else embauche(j==='cdi'?'compta':'service')}
  else if(LIEN[x[0]]||x[0]==='E'||x[0]==='L'){const p=x[0]==='L'?par(S.eL):x[0]==='E'?par(S.eE)||un('enfant'):un(LIEN[x[0]]);if(p){const o=p.rel;p.rel=cl(o+ +x.slice(1)*(S.tr.includes('sensible')?1.3:1));if(p.rel!==o)d.push([p.k==='mere'?'Maman':p.k==='pere'?'Papa':p.n,p.rel-o,''])}}
@@ -94,11 +96,11 @@ const CLES={mater:1,cp:1,sixieme:1,brevet:1,bac:1};
 function tire(){const l=EV.filter(e=>!CLES[e.id]&&cond(e));if(!l.length)return;const b=l.filter(e=>e.f&&e.k),u=l.filter(e=>e.hi===e.lo),e=u.length?pick(u):pick(b.length&&Math.random()<.45?b:l);if(e.ek){const k=viv('enfant').filter(p=>p.a>=e.ek[0]&&p.a<=e.ek[1]);S.eE=pick(k).i}S.vu.push(e.id);return e.id}
 function monte(k,v){const j=S.job;j.g=2;j.ans=0;j.perf=50;j.voie=v;j.sal=Math.round(j.sal*k);note(`Promotion ! ${nomJob()}, ${eur(j.sal)} par an.`,'cle');return[v==='equipe'?'Tu as une équipe, un budget, et 340 mails par jour.':'On vient te voir de tous les étages. Tu gardes ta porte ouverte, ou pas.',applique(v==='equipe'?'m7 r6':'m10 c6')]}
 function pension(){return Math.max(11400,Math.round((S.moy||17000)*Math.min(.62,.62*S.anc/43)))}
-function choisir(i,roll=Math.random()){const q=S.q.shift(),D=DLG[q.d](q),c=D.c[i];let r,apres;
+function choisir(i,roll=Math.random()){const q=S.q.shift(),D=DLG[q.d](q),c=D.c[i];let r,apres,okE,fxE;delete S.resP;
  if(D.ev?.ek||q.eE)S.eE=q.eE||S.eE;
- if(typeof c[1]==='function')r=c[1]();else{let fx=c[1],t=c[2];let ok=true;if(c.length>3){ok=roll<chance(c);[fx,t]=ok?[c[2],c[3]]:[c[4],c[5]]}apres=()=>c.apres?.(ok);
+ if(typeof c[1]==='function')r=c[1]();else{let fx=c[1],t=c[2];let ok=true;if(c.length>3){ok=roll<chance(c);[fx,t]=ok?[c[2],c[3]]:[c[4],c[5]];okE=ok}fxE=fx;apres=()=>c.apres?.(ok);
   const tt=mots(t);r=[tt,applique(fx)]}
- if(D.k&&!D.neutre)S.back++;if(D.ev?.id==='bac'&&S.f.bac!=null)S.edu.n=Math.max(1,S.edu.n);
+ if(D.ev){memoEv(D.ev,i,okE,fxE);valEv(c[0])}if(D.disc||D.echo||D.arcP)S.resP=D.disc||D.echo||D.arcP;if(D.k&&!D.neutre)S.back++;if(D.ev?.id==='bac'&&S.f.bac!=null)S.edu.n=Math.max(1,S.edu.n);
  if(r){S.res={t:mots(r[0]),d:r[1],w:D.w};if(D.ev)note(`${c[0]}. ${r[0]}`,D.k?'back':'ev');else if(D.log)note(D.log==='dest'?`${D.k.split(',')[0]}. ${r[0]}`:`${c[0]}. ${r[0]}`,D.log)}apres?.();if(S.apD){const f=S.apD;delete S.apD;f()}succes()}
 function dire(t,d=[],w='parc'){S.res={t:mots(t),d,w};succes()}
 /* Une année */
@@ -106,7 +108,7 @@ function annee(){S.actA=0;poseCartes();
  S.age++;if(S.rev){S.rev=0;S.q.push({d:'revele'})}if(S.pris>0){S.pris--;if(S.pris>0)S.q.push({d:'cellule'});else{note('Tu sors de prison. L\'air a un goût.','cle');S.m=cl(S.m+18)}}const TP=S.job?TPS[S.job.tps]:[0,0,0,0];S.actA=0;fatigue();nPlein();corpsAn();clubAn();for(const x of S.msg)if(!x.rep&&!x.vu){x.vu=1;const p=par(x.i);if(p)p.rel=cl(p.rel-4)}const a=S.age,L=[];S.tab='vie';delete S.f.vaEtu;
  for(const p of S.P){if(!p.v)continue;p.a++;if(p.k!=='ex'){const u=({mere:a<18?0:3,pere:a<18?0:3,animal:1,enfant:p.a<14?1:3,petit:2}[p.k]??4)*multS('li');p.rel=cl(p.rel-Math.floor(u)-(Math.random()<u%1?1:0))};
   const esp=p.k==='animal'?(p.a>9?.05*(p.a-8):0):p.k==='enfant'?0:p.a>55?.0011*Math.exp(.098*(p.a-55)):0;
-  if(p.k!=='ex'&&Math.random()<esp){p.v=0;p.dec=a;note(p.k==='animal'?`${p.n} s'est éteint.`:`${{mere:'Ta mère',pere:'Ton père'}[p.k]||p.n} s'est éteint${p.k==='mere'?'e':''}, à ${p.a} ans.`,'cle');S.q.push({d:'deces',i:p.i});
+  if(p.k!=='ex'&&Math.random()<esp){p.v=0;p.dec=a;note(p.k==='animal'?`${p.n} s'est éteint.`:`${{mere:'Ta mère',pere:'Ton père'}[p.k]||p.n} s'est éteint${masc(p)?'':'e'}, à ${p.a} ans.`,'cle');S.q.push({d:'deces',i:p.i});
    if((p.k==='mere'||p.k==='pere')&&a>17){const h=ri(1,22)*1000;S.e+=h;for(const b of S.boites)if(b.dir.i===p.i)b.dir=directeur(1),b.dir.sal=salDir(b,b.dir);L.push(`Héritage : ${sg(h)} €.`)}}}
  if({6:1,10:1,18:1,30:1,40:1,50:1,60:1,70:1,80:1,90:1}[a])cliche(a===6?'Premier jour au CP':`Tes ${a} ans`,a===6?'ecole':a>17?'soiree':'jardin');if(a===6)SPE.ami();if(a===18&&S.mil&&S.gen===1){const v=[0,600,5000][S.mil];S.e+=v;L.push(`Tes 18 ans : ta famille t'offre ${eur(v)}.`)}
  // usure
@@ -127,7 +129,7 @@ function annee(){S.actA=0;poseCartes();
  S.hist[a]=S.m;S.fh[a]=Math.round(fortune(S));
  if(!vie){mourir();return}
  if(S.jeu>=9&&!S.stopJeu)S.q.push({d:'accro'});if(S.jeu)S.jeu=Math.max(0,S.jeu-1);
- cartesAn();vivre();mondeAn();destinsAn();objetsAn();soucis();const n=S.pris>0||S.q.some(q=>/dest|obj|epoq/.test(q.d))&&Math.random()<.6?0:a<3?1:Math.random()<(a<26?.28:.1)?2:Math.random()<(a<26?.9:.68)?1:0;for(let i=0;i<n;i++){const id=tire();if(id)S.q.push({d:'ev',id,eE:S.eE})}
+ cartesAn();vivre();mondeAn();destinsAn();histAn();liensAn();objetsAn();soucis();const n=S.pris>0||S.q.some(q=>/dest|obj|epoq|arc|rvok|renv/.test(q.d))&&Math.random()<.75?0:a<3?1:Math.random()<(a<26?.28:.1)?2:Math.random()<(a<26?.9:.68)?1:0;for(let i=0;i<n;i++){const id=tire();if(id)S.q.push({d:'ev',id,eE:S.eE})}
  const b=BR.find(x=>a>=x[0]&&a<=x[1])[2].filter(t=>!S.lb?.includes(t)&&!(t.includes('{A}')&&!un('ami')||amiF(t))&&!(t.includes('{M}')&&!un('mere')));
  if(b.length){const t=pick(b);(S.lb??=[]).push(t);note(t)}else S.lb=[];
  L.forEach(t=>note(t,'eur'));const rv=REVES.find(x=>x[0]===S.reve);if(rv&&a>24&&S.f.reveok==null&&rv[3](S)>=1){S.f.reveok=a;note(`Rêve accompli : ${rv[1].toLowerCase()}.`,'cle');S.m=cl(S.m+20)}succes()}
@@ -153,6 +155,6 @@ function releve(i){const o=S,p=par(i),part=o.test?.mode==='asso'?.5:1,nk=Math.ma
  const n=naitre({nom:p.n,look:{...p.look,b:0},lieu:o.lieu,gen,an0:(o.an0||2026)+o.age-p.a,voie:o.voie,parents:cp?[{k:'mere',n:cp.n,a:cp.a,look:cp.look}]:[]});
  n.cok=1;n.circ=null;n.her=o.don&&Math.random()<.4?1:0;if(n.her)n.don=o.don;n.rev=1;n.mo={...o.mo};n.mv2=[...o.mv2];n.nw=[...o.nw];n.lig=[...(o.lig||[]),{nom:o.nom,age:o.age,t:ruban2(o),l:o.look}].slice(-8);n.dz=null;n.age=p.a;destinsDe(n);n.e=Math.round(h>1e5?1e5+(h-1e5)*.8:h);n.idx=o.idx;n.tx=o.tx;n.act=o.act;n.pays=o.pays;if(leg.length){n.boites=leg.map(b=>({...b,dir:'moi'})).slice(0,1);n.boites.push(...leg.slice(1).map(b=>({...b,dir:directeur(1)})));n.boites.forEach(b=>{if(b.dir!=='moi')b.dir.sal=salDir(b,b.dir)});n.e=Math.max(0,n.e-Math.round(groupe(n)))}n.ni=o.ni+1;fr.forEach(f=>gens('frat',f.n,f.a,60,f.look));gens('ami',pick(PG),p.a,60);n.vu=EV.filter(e=>e.hi<p.a).map(e=>e.id).concat(Object.keys(CLES).filter(k=>EV.find(e=>e.id===k).hi<=p.a));
  n.c=ri(45,75);n.r=ri(45,75);n.s=cl(92-p.a*.5);if(p.a>=18){n.f.bac=18;n.edu.n=1;if(p.a>=23){const x=pick(ETU.filter(e=>e[5]));n.edu.n=x[3];n.edu.d=[x[4]];n.loc='l2';const c=JOB.filter(j=>!pourquoiPas(j)&&!j[6]&&j[2]===n.edu.n);if(c.length)embauche(pick(c)[0],Math.min(3,(p.a-23)/7|0))}}
- n.hist=Array(p.a+1).fill(null);n.hist[p.a]=n.m;note(`${o.nom} t'a tout appris, pendant ${rg-(rg-p.a)} ans. À toi de jouer. Héritage : ${eur(h)}.`,'cle');succes();n.neuf=n.neuf.filter(x=>x==='La relève')}
+ n.hist=Array(p.a+1).fill(null);n.hist[p.a]=n.m;note(`${o.nom} t'a tout appris, pendant ${rg-(rg-p.a)} ans. À toi de jouer. Héritage : ${eur(h)}.`,'cle');heriteV(o,p);succes();n.neuf=n.neuf.filter(x=>x==='La relève')}
 
 function ruban2(o){const s=S;S=o;const r=ruban()[0];S=s;return r}
