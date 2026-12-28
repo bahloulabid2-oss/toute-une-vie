@@ -1,6 +1,6 @@
 # Crédits des éléments 3D
 
-- Corps humains, vêtements, coiffures et peaux : MakeHuman (CC0), par l'intermédiaire de HumanForge (licence MIT, ci-dessous). Modifiés pour le jeu.
+- Corps humains, vêtements, coiffures et peaux : MakeHuman (CC0), par l'intermédiaire de HumanForge (licence MIT, ci-dessous). Modifiés pour le jeu. Pièces de la communauté : Margaret Toigo (carrés, robes, costumes) et Cortu (long à frange), publiées en CC0. Les coupes « lisse », « milong », « raie » et « chignon » sont faites pour ce jeu à partir des coiffures MakeHuman et Margaret Toigo.
 - Lieux photographiés : Poly Haven (CC0).
 - Bâtiments, voitures et mobilier : Kenney (CC0).
 - Chien et cheval : Quaternius (CC0).
