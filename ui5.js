@@ -15,6 +15,8 @@ const pieceD=(t,a=S.age)=>{if(!CHZ(t))return{t,std:1,gr:(S.gr||7)%997+(a>12?1:0)
 const PIE={studio:'chambre',maison:'salon',loft:'salon',ecole:'classe',hopital:'hopital',bureau:'bureau',labo:'bureau',cafe:'cafe',arene:'concert',bal:'concert'},CHZ=t=>t==='chambre'||t==='salon';
 function lieuV(w){const n=saison(),a=S.age,h=(S.gr||7)%5;if(lieu3)return lieu3;
  return{chambre:S.age<18?'studio':chezM(),salon:chezM(),maison:S.age%3?chezM():'pre',rue:S.pays!=='fr'?['venise','nuit','port'][a%3]:dureM(),parc:n==='neige'?'neige':['parc','pre','foret'][(a+h)%3],ecole:'ecole',lycee:'campus',route:'passerelle',plage:'plage',mairie:'concert',jardin:'jardin',ciel:'aube',stade:'pre',chantier:'usine',hopital:'hopital',soiree:['cafe','bal'][a%2],bureau:'bureau',cellule:'cave',labo:'labo',cuisine:'cafe'}[w]||'ville'}
+/* lieux en plus pour l'enfance */
+const LEXT={pre:'pre',port:'port',halles:'halles',concert:'concert'},lieuV0=lieuV;lieuV=function(w){return!lieu3&&LEXT[w]||lieuV0(w)};
 const TJ3={blouse:{haut:{i:'chemise',c:'#f4f7f9'}},tablier:{haut:{i:'chemise',c:'#fbf8f0'}},gilet:{haut:{i:'tee',c:'#ff8a1e',l:'#f4f7ff'},bas:{i:'jean',c:'#1f2c44'}},uniforme:{haut:{i:'chemise',c:'#22365f'},bas:{i:'costb',c:'#1b2338'},ch:{i:'derbn',c:'#fff'}},costume:{haut:{i:'costh',c:'#2a3148'},bas:{i:'costb',c:'#2a3148'},ch:{i:'derbn',c:'#fff'}},chemise:{haut:{i:'chemise',c:'#dfe8f1'}},pull:{haut:{i:'sweat',c:'#2b3a4b'}},tee:{haut:{i:'tee',c:'#2f6fb5',l:'#ffffff'}},hoodie:{haut:{i:'sweat',c:'#3a3f4a'}}};
 const HEUR=c=>c&&c[0]==='#'?c:'#2f6fb5';
 const tenueJob=T=>{if(!T)return null;const o=JSON.parse(JSON.stringify(TJ3[T[0]]||TJ3.chemise));o.haut.c=HEUR(T[1]);if(T[0]==='costume')o.bas.c=o.haut.c;if(T[2]==='casque')o.tete={i:'casq',c:'#f2b92e'};return o};
@@ -29,7 +31,7 @@ dessine=function(){
  const me=$('meteo'),g=[],b=[];let o={lieu:'port',cadre:'pied',gens:g,betes:b},w='parc';
  $('art').innerHTML='';if(page!=='club')$('equ')?.remove();
  if(page.startsWith('ville')&&S&&!S.fin)return plan3();if(page.startsWith('club')&&S?.club)return stade3();
- T3.monte($('scene'));T3.surPeau(null);T3.S.bas=20;T3.S.haut=$('haut').hidden?0:52;T3.S.molette=1;
+ T3.monte($('scene'));T3.surPeau(null);T3.S.bas=20;T3.S.haut=$('haut').hidden?0:52;T3.S.molette=1;T3.S.plein=1;
  const cr=page==='creer',mi=page==='miroir'||page.startsWith('clinique:'),ta=page==='tatoueur',bo=page==='boutique';
  if(cr||mi||ta||bo){const L=LK3(),a=cr?apA:S.age;o.lieu=bo?'centre':'atelier';o.cadre=ta?(tz||'pied'):bo?'pied':{vis:a<3?'visage':'visage',che:'buste',det:'visage',cor:'pied',ten:'pied',vie:'pied'}[at]||'pied';if(a<2&&o.cadre!=='visage')o.cadre='sol';g.push({id:'moi',c:cr?cfg3(L,a,{n:neo.nom}):moi3(a,{...(ta?{nu:1}:{}),look:L}),pose:a<2?'bebe':o.cadre==='visage'?'debout':ta?'debout':at==='ten'&&!cr?'hanche':'debout',hum:'bien'});if(mi||ta||bo)g[0].c=cfg3(L,a,{n:S.nom,g:S.cps?.g??undefined,m:S.cps?.m??undefined,u:S.cps?.u,nu:ta?1:0,e:.5+(S.s-50)/160});me.innerHTML='';me.dataset.s='';T3.S.retour=0;const k='at'+(ta?tz:at)+a+page;o.net=k!==cle3;cle3=k;T3.decor(o).then(()=>{if(ta){T3.surPeau(posePeau);if(D3.dz!==tz+D3.dos){D3.dz=tz+D3.dos;T3.tourner(D3.dos?Math.PI:0)}}else D3.dz=''});return}
  T3.S.retour=1;
@@ -50,7 +52,14 @@ dessine=function(){
  const k=o.lieu+o.cadre+(o.piece?.t||'')+g.map(x=>x.id).join();o.net=k!==cle3;cle3=k;T3.decor(o);if(react){const r=react;clearTimeout(D3.tr);D3.tr=setTimeout(()=>{if(!react&&!page.startsWith('ville'))dessine()},r==='saut'?2600:3000)}react=''};
 let cle3='',accF=null;
 /* L'accueil : la même personne à quatre âges */
-function accueil3(){if(!accF){const l=allure();l.d3=vers3(l,{sx:Math.random()<.5?1:0,n:'a'+Math.random()});accF=l}const L=accF;return[[1.2,'k',-.74,.42],[9,'b',-.42,.12],[31,'moi',.06,0],[76,'v',.6,-.02]].map(([a,id,x,z])=>({id,c:cfg3(L,a,{n:'x'}),pose:a<2?'bebe':a>70?'canne':a<12?'salut':'debout',hum:a===9?'gai':'bien',x,z}))}
+/* L'écran titre : cinq vies choisies à la main, une par visite. Même personne à quatre âges, jamais les mêmes habits. */
+const TITR=[
+ {s:0,p:3,hc:3,y:1,b:{h:'afro01',v:['sweat','#f1b93b','jog','#5b5f68']},m:{h:'long01',v:['chemf','#1f6f5b','jeanf','#1f2c44']},v:{h:'toigo_curled_under_bob',v:['sweat','#c9302c','jeanf','#5b5f68']},k:'#e58fb2'},
+ {s:1,p:9,hc:0,y:0,b:{h:'afro01',v:['tee','#e2583f','jean','#3d5a80']},m:{h:'short01',v:['chemise','#f1efe9','jean','#23242a'],barbe:'trois'},v:{h:'short04',v:['sweat','#1f3a5f','jean','#b99b6b'],barbe:'pleine'},k:'#f1b93b'},
+ {s:0,p:7,hc:1,y:1,b:{h:'cortu_straight_bangs',v:['teef','#9fc4e0','jeanf','#6f93b8']},m:{h:'long01',v:['sweat','#7c2945','jeanf','#23242a']},v:{h:'toigo_blunt_bob',v:['chemf','#5c8f4a','jeanf','#1f2c44']},k:'#9fc4e0'},
+ {s:1,p:2,hc:6,y:4,b:{h:'short02',v:['sweat','#1f6f5b','jean','#6f93b8']},m:{h:'short03',v:['sweat','#1c1d22','jean','#3d5a80'],barbe:'ombre'},v:{h:'short04',v:['chemise','#9fc4e0','jean','#6a5a44'],barbe:'moustache'},k:'#5c8f4a'},
+ {s:0,p:5,hc:0,y:0,b:{h:'toigo_blunt_bob_with_bangs',v:['sweat','#2f6fb5','jeanf','#3d5a80']},m:{h:'culturalibre_hair_01',v:['teef','#f1efe9','jeanf','#23242a']},v:{h:'toigo_curled_under_bob',v:['sweat','#7a55b8','jeanf','#5b5f68']},k:'#f1efe9'}];
+function accueil3(){if(!accF){let n=(+(()=>{try{return localStorage.getItem('tuv-ti')||0}catch{return 0}})()+1)%TITR.length;try{localStorage.setItem('tuv-ti',n)}catch{}const V=TITR[n];accF=[[1.2,'k',-.74,.42],[9,'b',-.42,.12],[31,'moi',.06,0],[76,'v',.6,-.02]].map(([a,id,x,z])=>{const q=id==='moi'?V.m:id==='k'?{h:'ras',v:['tee',V.k,'jog',V.k]}:V[id],l=allure();l.t=3;l.h=1;l.b=0;l.te='';const d=vers3(l,{sx:V.s,n:'titre'+n});Object.assign(d,{p:V.p,hc:V.hc,y:V.y,h:q.h,barbe:q.barbe||0,tat:[],poi0:.42,mus0:.5,lu:a>70?'fines':'',vt:{haut:{i:q.v[0],c:q.v[1]},bas:{i:q.v[2],c:q.v[3]},ch:{i:id==='v'?'bask2':'bask',c:'#ffffff'},tete:{i:'nu'}}});l.d3=d;return{id,c:cfg3(l,a,{n:'x'}),pose:a<2?'bebe':a>70?'canne':a<12?'salut':'debout',hum:'gai',x,z}})}return accF}
 /* ---------- portraits : rendus une fois, gardés en mémoire */
 const PH3=new Map,FI3=new Map;let nPh=0;
 const metP=(k,u)=>{document.querySelectorAll(`img[data-p3="${k}"]`).forEach(i=>{i.src=u;i.classList.add('ok')})};
@@ -133,7 +142,13 @@ const mirok0=A.mirok;A.mirok=()=>{if(!D3.ok)return mirok0();const p=coutM(),o=JS
 const page0=A.page;A.page=k=>{if(k==='tatoueur'||k==='boutique'){D3.dos=0;D3.dz='';mir=clone(S.look);tP=null;ess='';tz='';if(k==='boutique')vf='haut'}return page0?page0(k):void(page=k)};
 const fermer0=A.fermer;A.fermer=k=>{if(page==='tatoueur'||page==='boutique')mir=null;return fermer0?fermer0(k):void(page='')};
 A.go0=A.go;A.go=o=>{if(D3.ok){if(page==='creer'&&!neo.look.d3)neo.look.d3=clone(app(neo.look,{n:neo.nom,sx:neo.sx}));const d=page==='creer'?neo.look.d3:o.look.d3;if(d){/* la famille te ressemble : teinte la plus proche */const t=TV3.map((p,i)=>[Math.abs(p-d.p),i]).sort((a,b)=>a[0]-b[0])[0][1];o.look={...o.look,d3:clone(d),t}}}A.go0(o)};
-const hasard0=A.hasard;A.hasard=()=>{if(!D3.ok)return hasard0();neo.sx=undefined;A.lkr();const s=neo.look.d3.s;let n=pick(BB);for(let i=0;i<60&&!MIXTE.has(n)&&(FEM.has(n)?0:1)!==s;i++)n=pick(BB);A.go({nom:n,look:{...clone(neo.look),acc:{}},lieu:pick(Object.keys(LIEUX)),mil:ri(0,2)})};
+/* un prénom qui va avec le corps choisi ; s'il vient du hasard, il suit quand on change de corps */
+const prenom3=s=>{const l=BB.filter(n=>MIXTE.has(n)||(FEM.has(n)?0:1)===s);return pick(l)};
+const accordN=()=>{if(!D3.ok)return;const s=(neo.look.d3||app(neo.look,{n:neo.nom,sx:neo.sx})).s;if(!neo.nom.trim()||neo.nom===neo.an&&!MIXTE.has(neo.nom)&&(FEM.has(neo.nom)?0:1)!==s)neo.nom=neo.an=prenom3(s)};
+const lkrN=A.lkr;A.lkr=()=>{const v=($('nom')?.value??neo.nom).trim(),h=!v||v===neo.an;lkrN();if(h){neo.nom='';accordN()}};
+const x3N=A.x3;A.x3=x=>{if(page==='creer'&&$('nom'))neo.nom=$('nom').value;const r=x3N(x);if(page==='creer'&&String(x).startsWith('s:')&&neo.nom&&neo.nom===neo.an)accordN();return r};
+const naitN=A.naitre;A.naitre=()=>{if($('nom'))neo.nom=$('nom').value;const v=neo.nom.trim();if(D3.ok&&(!v||v===neo.an)){accordN();if($('nom'))$('nom').value=neo.nom}return naitN()};
+const hasard0=A.hasard;A.hasard=()=>{if(!D3.ok)return hasard0();neo.sx=undefined;neo.nom='';A.lkr();A.go({nom:neo.nom||prenom3(neo.look.d3.s),look:{...clone(neo.look),acc:{}},lieu:pick(Object.keys(LIEUX)),mil:ri(0,2)})};
 /* réglages en direct */
 let t3s;const direct=()=>{clearTimeout(t3s);t3s=setTimeout(dessine,90)};
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.s3){const x=X3();if(['tai','poi0','mus0'].includes(d.s3)){x[d.s3]=+t.value;if(page==='miroir'&&S.cps){if(d.s3==='poi0')S.cps.g=null;if(d.s3==='mus0')S.cps.m=null}}else if(Math.abs(+t.value)<.04)delete x.d[d.s3];else x.d[d.s3]=+t.value;direct()}else if(d.x3t){const o=X3().vt[d.x3t];if(t.value)o.t=t.value;else delete o.t;direct()}else if(d.x3n){X3().vt[d.x3n].n=t.value.replace(/\D/g,'');direct()}else if(d.t3s){tS[d.t3s]=+t.value;majTat();direct();const g=document.querySelector('[data-a="tok"]');if(g)g.textContent=`Se faire tatouer, ${eur(tPrix())}`}else if(t.id==='ttx'){tS.x=t.value;majTat();direct()}});

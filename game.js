@@ -1,7 +1,7 @@
 /* Moteur : état, une année qui passe, effets, dialogues. Aucun accès à la page ici. */
 const ST={m:'Moral',s:'Santé',c:'Cerveau',r:'Charme'},TAL={mus:'Musique',spo:'Sport',ecr:'Écriture',cui:'Cuisine',fol:'Abonnés'};
 const PF=['Inès','Léa','Fatou','Manon','Nour','Chloé','Jade','Aya','Louise','Sarah','Mei','Lina','Zoé','Clara','Rose','Anouk'],PG=['Yanis','Hugo','Karim','Lucas','Malo','Bilal','Enzo','Tom','Moussa','Rayan','Paul','Théodore','Ilan','Nino','Adam','Jules'],PX=['Camille','Sacha','Lou','Noa','Alix','Charlie'];
-const VM=['Nathalie','Samira','Valérie','Isabelle','Fatima','Sophie','Céline','Aïcha'],VD=['Philippe','Mourad','Laurent','Thierry','Stéphane','Omar','Bruno','Pascal'],BB=['Milo','Lila','Gabin','Alma','Sohan','Iris','Léon','Maya','Noé','Assia','Marius','Romy','Elio','Inaya'],ANI={chien:['Biscuit','Patate','Jean-Claude'],chat:['Moustache','Ministre','Pistache'],poule:['Simone','Nugget','Colette']};
+const VM=['Nathalie','Samira','Valérie','Isabelle','Fatima','Sophie','Céline','Aïcha'],VD=['Philippe','Mourad','Laurent','Thierry','Stéphane','Omar','Bruno','Pascal'],BB=['Milo','Lila','Gabin','Alma','Sohan','Iris','Léon','Maya','Noé','Assia','Marius','Romy','Elio','Inaya','Nina','Yasmine','Ambre','Zélie','Kadi','Linh','Sirine','Margaux','Naïma','Suzanne','Adam','Ilyès','Malo','Moussa','Rayan','Côme','Tiago','Minh','Naël','Basile','Ismaël','Tom','Sacha','Eden','Lou'],ANI={chien:['Biscuit','Patate','Jean-Claude'],chat:['Moustache','Ministre','Pistache'],poule:['Simone','Nugget','Colette']};
 const pick=a=>a[Math.random()*a.length|0],rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),cl=v=>Math.max(0,Math.min(100,Math.round(v)));
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),eur=n=>Math.round(n).toLocaleString('fr-FR')+' €',sg=n=>(n>0?'+':'−')+Math.abs(Math.round(n)).toLocaleString('fr-FR');
 let S=null;
@@ -116,7 +116,7 @@ function annee(){S.actA=0;poseCartes();
  if(a>14&&S.hab.ecr===2){S.c=cl(S.c-1.5);S.sk.fol=(S.sk.fol||0)+260}if(a>14&&S.hab.ecr===0)S.c=cl(S.c+.6);if(!donS().sain)maladies();else S.mal=[];courrier();finances(L);etudes();travail(L);
  for(const e of viv('enfant'))if(e.a===18)note(`${e.n} a 18 ans. Tu as cligné des yeux, une seule fois.`);
  // grandes étapes, puis hasard
- for(const id in CLES){const e=EV.find(x=>x.id===id);if(cond(e)&&!(id==='bac'&&S.f.cap!=null)){S.vu.push(id);S.q.push({d:'ev',id})}}
+ for(const id in CLES){const e=EV.find(x=>x.id===id);if(cond(e)&&!(id==='bac'&&S.f.cap!=null)){const v=vario(id);S.vu.push(id,v);retiens(v);S.q.push({d:'ev',id:v})}}
  if(a===15)S.q.unshift({d:'lycee'});if(a===18)S.q.push({d:'reve'},{d:'orient'});
  if(a>=26&&!S.loc&&!chez()&&!S.edu.cur&&!S.pris)S.q.push({d:'toit'});
  if(a>=64&&(S.job||moiBoites().length||a===64)&&S.f.retraite==null&&(!S.rep||a>=S.rep))S.q.push({d:'retraite'});

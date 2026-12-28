@@ -30,7 +30,7 @@ Quelle bataille a perdu Napoléon en 1815 ?|Waterloo|Austerlitz|Verdun|Marignan|
 Quel traité met fin à la guerre avec l'Allemagne en 1919 ?|Versailles|Rome|Vienne|Maastricht|Signé dans la galerie des Glaces.
 Qui a rendu l'école gratuite et obligatoire en France ?|Jules Ferry|Jean Jaurès|Victor Hugo|Napoléon|Par les lois de 1881 et 1882.
 Quand l'esclavage est-il définitivement aboli en France ?|1848|1789|1905|1794|Sous l'impulsion de Victor Schœlcher.
-Qui a découvert l'écriture des hiéroglyphes ?|Champollion|Pasteur|Diderot|Cook|Grâce à la pierre de Rosette, en 1822.
+Qui a déchiffré les hiéroglyphes ?|Champollion|Pasteur|Diderot|Cook|Grâce à la pierre de Rosette, en 1822.
 En quelle année l'Algérie devient-elle indépendante ?|1962|1954|1958|1974|Après huit années de guerre.
 Quelle loi sépare les Églises et l'État ?|Celle de 1905|Celle de 1881|Celle de 1958|Celle de 1936|Votée le 9 décembre 1905.
 Qui a marché le premier sur la Lune ?|Neil Armstrong|Buzz Aldrin|Youri Gagarine|Michael Collins|Le 21 juillet 1969, heure de Paris.

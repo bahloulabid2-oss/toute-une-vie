@@ -116,3 +116,4 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 /* contourne un bogue de Chrome : une feuille opaque posée sur la 3D effaçait le haut de l'image */
 #panel{opacity:.999}#sheet,#vue{background:none!important}
 #pop{z-index:6!important;bottom:44px!important;border-radius:14px;background:var(--ink);color:var(--bg)}
+@media(max-width:719px){#panel{box-shadow:0 60vh 0 var(--bg)!important}}
