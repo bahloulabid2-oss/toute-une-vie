@@ -291,7 +291,7 @@ const GRADE=['à l\'essai','en poste','senior','responsable','direction'];
 /* Études : id, nom, durée, niveau obtenu, filière, bac requis, coût annuel */
 const ETU=[['cap_c','CAP cuisine et pain',2,1,'cuisine',0,0],['cap_m','CAP mécanique',2,1,'meca',0,0],['bts','BTS commerce en alternance',2,2,'com',1,-5000],['lettres','Fac de lettres',3,2,'lettres',1,300],['droit','Droit, jusqu\'au master',5,3,'droit',1,300],['sci','École d\'ingénieurs',5,3,'sci',1,1200],['com','École de commerce',5,3,'com',1,9000],['art','Beaux-arts',3,2,'art',1,600],['soin','École de soins infirmiers',3,2,'soin',1,400],['med','Médecine',9,4,'med',1,400]];
 /* Logements : id, nom, loyer annuel (location) ou prix (achat) */
-const LOC=[['l1','Studio de 14 m²',5400,0],['l2','Deux-pièces avec balcon',8400,4],['l3','Quatre-pièces lumineux',13200,7]];
+const LOC=[['l1','Studio de 14 m²',6000,0],['l2','Deux-pièces avec balcon',9600,4],['l3','Quatre-pièces lumineux',15000,7]];
 const IMMO=[['studio','Studio en ville',98000,2],['vill','Maison de village',135000,6],['t3','Trois-pièces',215000,6],['pav','Pavillon avec jardin',285000,9],['mer','Villa face à la mer',780000,14],['chat','Petit château à retaper',1450000,16]];
 const AUTO=[['scoot','Scooter d\'occasion',900,250,14],['old','Citadine de 2009',2400,900,18],['comp','Compacte récente',15500,1300,18],['van','Van aménagé',27000,1700,18],['sport','Voiture de sport',82000,4800,18]];
 const BIZ=[['truck','Camion à pizzas',12000,'cui'],['appli','Appli mobile',8000,'c'],['studio','Studio de musique',18000,'mus'],['gym','Salle de sport',45000,'spo'],['agence','Agence de com',5000,'r'],['resto','Restaurant',70000,'cui']];

@@ -17,7 +17,7 @@ function acheter(i,app,n){const x=S.ann[i],b=banque(x.val,app,n);if(b.non)return
 function finances(L){const a=S.age,cp=un('couple'),h=chez(),loc=LOC.find(l=>l[0]===S.loc),I=[],O=[],i=(n,v)=>v>=1&&I.push([n,Math.round(v)]),o=(n,v)=>v>=1&&O.push([n,Math.round(v)]);
  // marchés
  S.cyc=(S.cyc||0)*.6+rnd(-.022,.025)-(S.crise?.022:0);const di=.004+S.cyc;S.idx=Math.max(.6,Math.min(2.2,S.idx*(1+di)));S.tx=Math.max(.012,Math.min(.055,S.tx+rnd(-.006,.006)));S.di=di;S.taux={};
- for(const[k,,,m,v]of PLAC){let r=m+rnd(-v,v);if(k==='cry')r=pick([-.75,-.5,-.25,.05,.35,.8,1.7]);if(k==='bou'&&Math.random()<(S.crise?.35:.05))r=-rnd(.22,.4);S.taux[k]=r;S.pl[k]=Math.max(0,Math.round((S.pl[k]||0)*(1+r)))}
+ for(const[k,,,m,v]of PLAC){let r=m+rnd(-v,v);if(k==='cry')r=pick([-.88,-.62,-.4,-.16,.12,.5,1.05]);if(k==='bou'&&Math.random()<(S.crise?.35:.05))r=-rnd(.22,.4);S.taux[k]=r;S.pl[k]=Math.max(0,Math.round((S.pl[k]||0)*(1+r)))}
  const dvd=bourse(L);annonces();for(const s of SECTS)S.sec[s]=Math.max(-.35,Math.min(.4,(S.sec[s]||0)*.6+rnd(-.13,.13)-(S.crise?.09:0)));if(a<18)return;const K=py(),taule=S.pris>0;
  let imp=0,sal=0;if(S.job){sal=paie()*TPS[S.job.tps??1][1];i('Salaire',sal);imp+=sal;S.anc++;S.moy=(S.moy*(Math.min(S.anc,25)-1)+Math.min(sal,95000))/Math.min(S.anc,25);S.job.tot=(S.job.tot||0)+1;S.dern=sal;S.chom=2}
  else if(S.pens){i('Pension de retraite',S.pens);imp+=S.pens}else if(!taule&&!moiBoites().length&&!S.edu.cur&&a<67){if(S.chom>0&&S.dern){S.chom--;i('Allocation chômage',S.dern*.57);imp+=S.dern*.57}else if(S.pays==='fr'&&fortune(S)<6e4)i('Aides sociales',loc||h?11200:6900)}
@@ -34,9 +34,9 @@ function finances(L){const a=S.age,cp=un('couple'),h=chez(),loc=LOC.find(l=>l[0]
    if(b.ann){const int=b.reste*(b.taux||.03),p=Math.min(b.reste,Math.max(0,b.ann-int));o('Crédits immobiliers',Math.min(b.ann,int+p));b.reste=Math.round(b.reste-p);if(--b.n<=0||b.reste<50){b.reste=0;b.ann=0;b.n=0;S.f.solde??=a;note(`${b.nom} : crédit remboursé. Tout est à toi, même la fuite.`,'cle')}}}
   else{b.val=Math.round(b.val*.86);o('Transports',b.cout)}}
  const eco=S.tr.includes('econome')?.92:1,kid=viv('enfant').filter(p=>p.a<21).length,seul=!loc&&!h;
- if(seul){if(sal||S.pens)o('Participation chez tes parents',1800);o('Vie courante',900*eco)}
- else{if(loc)o('Loyer',loc[2]*K.c);o('Énergie et assurances',(1750+(h?.surf||35)*(4+(h?.dpe??3)*1.1))*K.c);o('Courses',K.c*(6100*(1+(cp?.55:0)+kid*.35)+(S.hab.ass===2?700:S.hab.ass===0?250:0))*eco)}
- if(!S.biens.some(b=>b.t==='auto'))o('Transports',450);if(kid)o('Enfants',kid*3600*K.c);if(!seul)o('Assurances et mutuelle',ASSU[S.assu][1]*K.c);if(S.pret){const int=S.pret.reste*S.pret.t,q=Math.min(S.pret.reste+int,S.pret.ann);o('Prêt personnel',q);S.pret.reste=Math.round(S.pret.reste+int-q);if(S.pret.reste<20||--S.pret.n<=0)S.pret=null}const an=viv('animal').length;if(an)o('Animaux',an*380);if(S.mal.length)o('Santé',S.mal.length*320);
+ if(seul){if(sal||S.pens)o('Participation chez tes parents',1800);o('Vie courante',1500*eco)}
+ else{if(loc)o('Loyer',loc[2]*K.c);o('Énergie et assurances',(1950+(h?.surf||35)*(4.5+(h?.dpe??3)*1.3))*K.c);o('Courses',K.c*(6400*(1+(cp?.55:0)+kid*.35)+(S.hab.ass===2?700:S.hab.ass===0?250:0))*eco)}
+ if(!S.biens.some(b=>b.t==='auto'))o('Transports',780);if(kid)o('Enfants',kid*4100*K.c);if(!seul)o('Assurances et mutuelle',ASSU[S.assu][1]*K.c);if(S.pret){const int=S.pret.reste*S.pret.t,q=Math.min(S.pret.reste+int,S.pret.ann);o('Prêt personnel',q);S.pret.reste=Math.round(S.pret.reste+int-q);if(S.pret.reste<20||--S.pret.n<=0)S.pret=null}const an=viv('animal').length;if(an)o('Animaux',an*380);if(S.mal.length)o('Santé',S.mal.length*520);
  o('Impôt sur le revenu',impot(imp,parts())*K.i);const pat=immo(S);if(pat>1.3e6&&S.pays==='fr')o('Impôt sur la fortune immobilière',(pat-8e5)*.006);const net=I.reduce((t,x)=>t+x[1],0),T=TRAIN[S.train];o('Loisirs et envies',taule?300:Math.max(seul?400:900,Math.min(net,9e4)*T[1]+Math.max(0,net-9e4)*T[1]*.35)*eco);if(!taule)S.m=cl(S.m+T[2]);
  const f=l=>{const m={};l.forEach(([n,v])=>m[n]=(m[n]||0)+v);return Object.entries(m).sort((x,y)=>y[1]-x[1])};S.bud={i:f(I),o:f(O)};
  const r=net,c=O.reduce((t,x)=>t+x[1],0);S.e=Math.round(S.e+r-c);S.bil=[r,c];

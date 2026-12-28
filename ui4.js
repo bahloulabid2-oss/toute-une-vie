@@ -1,7 +1,7 @@
 /* Cartes de naissance, fiche de destin, film de ta vie, score, défi, collection, épreuves */
 const LIEN_JEU='https://bahloulabid2-oss.github.io/toute-une-vie/';
 REL.petit='Petit-enfant';FAITS.petit=["On te demande si tu as connu les dinosaures. Tu dis oui.","Vous construisez un vaisseau avec des chaises. Tu fais le bruit du moteur."];
-const ageV=a=>S?.don==='jeune'&&a>25?Math.round(25+(a-25)*.42):a;
+const ageV=a=>{const v=S?.don==='jeune'&&a>25?Math.round(25+(a-25)*.42):a;return S?.lift&&v>34?Math.max(32,v-Math.min(13,S.lift*7)):v};
 /* ===== Naissance : trois cartes à retourner ===== */
 let cv=[],avant=null;
 const cartesDe=s=>[[ 'Ta naissance',parId(CIRC,s.circ)],['Ton don',parId(DONS,s.don)],['Ta faille',(f=>f&&[f[0],f[1],'f',f[2]])(parId(FAILLES,s.faille))]].filter(x=>x[1]);

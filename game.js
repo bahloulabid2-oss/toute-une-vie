@@ -11,7 +11,7 @@ function gens(k,n,a,rel,look){const p={i:S.ni++,k,n,a,rel,look:look||allure(),v:
 const epargne=s=>Object.values(s.pl).reduce((a,b)=>a+b,0),immo=s=>s.biens.reduce((t,b)=>t+b.val-(b.reste||0),0);
 function fortune(s){return valClub(s)+s.e+immo(s)+epargne(s)+groupe(s)+portef(s)+tresors(s)-(s.pret?.reste||0)}
 const grade=(id,g)=>TITRES[id]?.[g]||GRADE[g];
-const job=()=>S.job&&(S.job.id==='pol'?['pol','Mandat politique',0,'',0,8]:JOB.find(j=>j[0]===S.job.id)),nomJob=()=>`${job()[1]}, ${grade(S.job.id,S.job.g).toLowerCase()}`,paie=()=>S.job?Math.round(S.job.sal*py().s):0;
+const job=()=>S.job&&(S.job.id==='pol'?['pol',['Conseil municipal','À la mairie','À l\'Assemblée','Au gouvernement','À la présidence'][S.job.g]||'Mandat politique',0,'',0,8]:JOB.find(j=>j[0]===S.job.id)),nomJob=()=>S.job.id==='pol'?job()[1]:`${job()[1]}, ${grade(S.job.id,S.job.g).toLowerCase()}`,paie=()=>S.job?Math.round(S.job.sal*py().s):0;
 function statut(){if(S.job)return'job';if(S.pris>0)return'taule';if(moiBoites().length)return'boite';if(S.edu.cur)return'etu';if(S.f.retraite!=null)return'retraite';return S.age<3?'bebe':S.age<11?'ecole':S.age<15?'college':S.age<18?'lycee':'rien'}
 function titreJob(){const s=statut();return s==='job'?job()[1]:s==='taule'?'En prison':s==='boite'?moiBoites()[0].nom:s==='etu'?ETU.find(e=>e[0]===S.edu.cur.id)[1]:{bebe:'En couche-culotte',ecole:S.age<6?'En maternelle':'En primaire',college:'Au collège',lycee:'Au lycée',retraite:'À la retraite',rien:S.boites.length?'À la tête du groupe':fortune(S)>5e5?'Vit de ses rentes':'En recherche'}[s]}
 function naitre(o){S={v:1,nom:o.nom,look:o.look,lieu:o.lieu,age:0,m:ri(60,80),s:ri(65,90),c:ri(35,65),r:ri(35,65),e:0,f:{},vu:[],log:[],P:[],ni:1,edu:{n:0,d:[],cur:null},job:null,biz:null,loc:null,biens:[],pl:{liv:0,bou:0,cry:0},sk:{},en:3,q:[],res:null,hist:[],gen:o.gen||1,ach:[],B:pick(PX),fin:0,back:0,gr:o.gr??(Math.random()*2147483647|0),an0:o.an0??new Date().getFullYear(),voie:o.voie,cok:0};
@@ -136,12 +136,13 @@ function maladies(){for(const m of[...S.mal]){const d=MALS.find(x=>x[0]===m.id);
 function courrier(){if(S.age<12)return;for(let n=0;n<2;n++){if(Math.random()>(n?.3:.72))continue;const l=[];MSG.forEach((m,k)=>{if(S.mv.includes(k)||S.age<m[1]||S.age>m[2])return;for(const p of viv(m[0]))if(!(m[0]==='enfant'&&p.a<17))l.push([p,k])});if(!l.length)return;const[p,k]=pick(l);S.mv.push(k);S.msg.unshift({i:p.i,k,a:S.age})}S.msg=S.msg.slice(0,40)}
 function repond(n,c){const x=S.msg[n],r=MSG[x.k][4][c];S.eL=x.i;x.rep=c+1;S.sms++;const d=applique(r[1]);succes();return d}
 function etudes(){const c=S.edu.cur;if(!c)return;const e=ETU.find(x=>x[0]===c.id);
- const ab=S.abs?.24:0;S.abs=0;if(Math.random()<Math.min(.97,.42+S.c/125)-ab){if(++c.an>=e[2]){S.edu.n=Math.max(S.edu.n,e[3]);S.edu.d.push(e[4]);S.edu.cur=null;note(`Diplôme obtenu : ${e[1]}.`,'cle');S.m=cl(S.m+12)}else note(`${e[1]} : année ${c.an} validée.`)}
+ const ab=S.abs?.24:0;S.abs=0;if(Math.random()<chEtu(e)-ab){if(++c.an>=e[2]){S.edu.n=Math.max(S.edu.n,e[3]);S.edu.d.push(e[4]);S.edu.cur=null;note(`Diplôme obtenu : ${e[1]}.`,'cle');S.f['el_'+e[0]]=S.age;if(e[0]==='prepa')S.f.prepa=S.age;S.m=cl(S.m+12)}else note(`${e[1]} : année ${c.an} validée.`)}
  else if(++c.r>2){S.edu.cur=null;note(`${e[1]}, c'est terminé : trois redoublements, on te rend ta liberté.`,'cle');S.m=cl(S.m-8)}else{note(`${e[1]} : tu redoubles. Les bancs te connaissent.`);S.m=cl(S.m-5)}}
-function travail(L){const j=S.job;if(!j)return;j.ans++;j.sal=Math.round(j.sal*(S.crise?1:1.01));j.perf=cl(j.perf+rnd(-7,8)+(S.c+S.r-100)*.05+TPS[j.tps][3]*.8);if(j.id==='pol'){if(j.ans>=(j.g===2||j.g===3?4:5)){note(`${MANDAT[j.g][0]} : fin de mandat.`,'cle');S.job=null}return}
+function travail(L){const j=S.job;if(!j)return;j.ans++;j.sal=Math.round(j.sal*(S.crise?1:1.005));j.perf=cl(j.perf+rnd(-9,6)+(S.c+S.r-110)*.05+TPS[j.tps][3]*.8);if(j.id==='pol'&&j.g===4&&S.prs){presAn();return}if(j.id==='pol'){if(j.ans>=(j.g===2||j.g===3?4:5)){note(`${MANDAT[j.g][0]} : fin de mandat.`,'cle');S.job=null}return}
  if(ARRET[j.id]&&S.age>=ARRET[j.id]){note(`${job()[1]} : tu arrêtes la compétition. Ton corps envoie un mot de remerciement.`,'cle');S.job=null;return}
  if(j.id==='foot'&&S.age>=35){S.job=null;note('Tu raccroches les crampons. Le stade se lève.','cle');return}
- if(j.perf>=68&&j.g<4&&j.ans>=2+j.g&&!(j.tps===0&&j.g>1)&&Math.random()<.55){if(j.g===1){if(!S.q.some(q=>q.d==='bif'))S.q.push({d:'bif'});return}j.g++;j.ans=0;j.perf=50;j.sal=Math.round(j.sal*1.16);note(`Promotion ! ${nomJob()}, ${eur(paie())} par an.`,'cle')}
+ carAn(L);if(!S.job)return;
+ if(0);
  else if(j.perf<16&&Math.random()<.5){note(`${job()[1]} : on te remercie. Pas dans le bon sens du terme.`,'cle');S.job=null;S.m=cl(S.m-10)}}
 const FINS=['dans ton sommeil, avec un petit sourire','en racontant une histoire dont personne ne connaîtra la fin','sur ton banc préféré, au soleil','au milieu d\'une partie de belote, avec une très bonne main','juste après le dessert'];
 function mourir(){S.fin=1;S.q=[];S.res=null;S.how=pick(FINS);note(`Tu t'éteins à ${S.age} ans, ${S.how}.`,'cle');succes()}

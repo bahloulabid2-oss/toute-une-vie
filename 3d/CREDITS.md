@@ -4,6 +4,8 @@
 - Lieux photographiés : Poly Haven (CC0).
 - Bâtiments, voitures et mobilier : Kenney (CC0).
 - Chien et cheval : Quaternius (CC0).
+- Planète : images de la NASA (Blue Marble, Black Marble, domaine public) et nuages distribués avec three-globe (licence MIT, © 2019 Vasco Asturiano) ; frontières : Natural Earth (domaine public), par world-atlas (licence ISC, © Michael Bostock).
+- Police : Archivo (licence SIL Open Font 1.1, texte dans f/OFL.txt).
 - Moteur 3D : three.js (licence MIT, © three.js authors). Décompression : fflate (licence MIT, © Arjun Barrett).
 
 ## Licence de HumanForge

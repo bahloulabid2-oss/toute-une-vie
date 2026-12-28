@@ -90,4 +90,4 @@ function finM(){const c=cC(),m=MT,[a,b]=m.s;m.et='fini';clearInterval(m.t);const
 const fermer6=A.fermer;A.fermer=k=>{if(MT){clearInterval(MT.t);MT=null}ep='';selJ=null;return fermer6(k)};
 /* « Cette année » : la ville et le club s'y invitent */
 const afaire0=afaire;afaire=function(){let h=afaire0();if(S.club&&S.club.ma!==S.age&&!S.fin&&h)h=h.replace('<div class="men">',`<div class="men"><button data-a="page:club">${ico('ballon')}<span><b>${esc(S.club.n)}</b><small>Le grand match de la saison t'attend</small></span>${FL}</button>`);return h};
-boot1();
+
