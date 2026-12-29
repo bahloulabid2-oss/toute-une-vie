@@ -129,3 +129,237 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 .sou{margin:12px 0;line-height:1.4}.sou b{display:block;font-size:calc(14.5px*var(--zt));font-weight:650}.sou.mal b::before,.sou.bien b::before,.sou.his b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bad);margin-right:8px;vertical-align:1px}.sou.bien b::before{background:var(--good)}.sou.his b::before{background:light-dark(#d9622b,#ff9f6e)}
 .adi{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.adi p{margin:0;line-height:1.4}
 .adi:has(+button){border:0}.adi+button{margin-top:14px}
+
+
+/* --- finition immersive : la scène 3D reste la vedette --- */
+#scene{isolation:isolate}
+#scene::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(4,8,16,.12) 100%),linear-gradient(180deg,rgba(5,9,18,.10),transparent 24%,transparent 68%,rgba(5,8,15,.20)}
+#scene canvas{filter:saturate(1.045) contrast(1.025)}
+#haut{z-index:5}
+#qui .tete{box-shadow:0 0 0 2px rgba(255,255,255,.92),0 5px 18px rgba(0,0,0,.24)}
+#cash,#alb{border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.12)}
+#titre{background:linear-gradient(180deg,transparent 0%,rgba(5,8,15,.08) 28%,rgba(5,8,15,.70) 100%);text-shadow:0 2px 18px rgba(0,0,0,.28)}
+#titre h1{ text-shadow:0 3px 24px rgba(0,0,0,.24)}
+#panel{box-shadow:0 -16px 48px rgba(3,7,15,.22),0 -1px 0 rgba(255,255,255,.48)}
+#panel::before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;border-radius:4px;background:var(--line);transform:translateX(-50%);opacity:.72;pointer-events:none;z-index:5}
+#pied .go{box-shadow:0 7px 18px rgba(10,14,24,.13),inset 0 1px 0 rgba(255,255,255,.12)}
+#tabs button{transition:color .2s ease,transform .2s ease}
+#tabs button:active{transform:translateY(1px) scale(.96)}
+#tabs [aria-selected=true]::before{content:"";position:absolute;inset:2px 7px 0;border-radius:15px;background:var(--soft);z-index:-1}
+.bt,.ch button:not(.go),.hero,.q4 button{transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+@media(hover:hover){
+ .bt:hover,.ch button:not(.go):hover,.q4 button:hover{box-shadow:0 5px 16px rgba(10,14,24,.08);transform:translateY(-1px)}
+ .go:hover{box-shadow:0 10px 24px rgba(10,14,24,.18);transform:translateY(-1px)}
+}
+@media(min-width:720px){
+ #panel{box-shadow:-16px 0 48px rgba(3,7,15,.20),-1px 0 0 rgba(255,255,255,.5)}
+ #scene::after{background:radial-gradient(ellipse at 48% 42%,transparent 44%,rgba(4,8,16,.16) 100%),linear-gradient(90deg,transparent 72%,rgba(4,8,16,.12))}
+ #panel::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #tabs button,.bt,.ch button:not(.go),.hero,.q4 button{transition:none}
+}
+
+
+/* --- mouvement subtil de la scène et micro-interactions --- */
+@keyframes sceneBreath{
+  0%,100%{filter:saturate(1.035) brightness(1);transform:translate3d(0,0,0) scale(1.002)}
+  50%{filter:saturate(1.09) brightness(1.025);transform:translate3d(0,-2px,0) scale(1.008)}
+}
+@keyframes softGlow{
+  0%,100%{opacity:.55}
+  50%{opacity:.9}
+}
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#scene canvas{transform-origin:50% 55%;animation:sceneBreath 12s ease-in-out infinite;will-change:transform,filter}
+#scene::after{animation:softGlow 10s ease-in-out infinite}
+#bars div{animation:riseIn .42s var(--e) both}
+#bars div:nth-child(2){animation-delay:.045s}
+#bars div:nth-child(3){animation-delay:.09s}
+#bars div:nth-child(4){animation-delay:.135s}
+#vue .men button,#vue .row,#vue .li2{transition:background .2s ease,transform .2s ease}
+#vue .men button:active,#vue .row:active,#vue .li2:active{transform:scale(.99)}
+#qui,#cash,#alb{transition:transform .2s var(--e),background .2s ease}
+#qui:active,#cash:active,#alb:active{transform:scale(.965)}
+@media(max-width:719px){
+  #scene canvas{animation-duration:14s}
+}
+@media(prefers-reduced-motion:reduce){
+  #scene canvas,#scene::after,#bars div{animation:none!important;will-change:auto}
+}
+
+
+/* --- scène vivante : le décor illustré accompagne le personnage --- */
+@keyframes decorFloat{
+  0%,100%{transform:translate3d(0,0,0) scale(1.015)}
+  50%{transform:translate3d(0,-3px,0) scale(1.025)}
+}
+#art>svg{
+  transform-origin:50% 56%;
+  animation:zoom .7s cubic-bezier(.2,.8,.3,1),decorFloat 18s ease-in-out .7s infinite;
+  will-change:transform;
+}
+#scene{isolation:isolate}
+#scene::after{
+  opacity:.22;
+  background:radial-gradient(ellipse at 50% 38%,transparent 48%,rgba(5,9,18,.17) 100%),linear-gradient(180deg,rgba(5,9,18,.08),transparent 30%,rgba(5,9,18,.12));
+}
+#panel{transition:box-shadow .3s ease}
+#bars b{transition:color .25s ease,transform .25s ease}
+#bars div:active b{transform:translateY(-1px)}
+#tabs button{transition:color .2s ease,transform .2s ease}
+#tabs button:active{transform:translateY(1px) scale(.96)}
+#pied .go{box-shadow:0 8px 22px rgba(8,12,22,.13),inset 0 1px 0 rgba(255,255,255,.1)}
+@media(prefers-reduced-motion:reduce){
+  #art>svg{animation:none!important;will-change:auto}
+  #panel,#bars b,#tabs button{transition:none!important}
+}
+
+
+/* --- finition v2 : confort, lisibilité et fluidité --- */
+/* Le personnage possède déjà ses animations dans Three.js : on laisse le GPU
+   gérer la scène sans filtre CSS animé sur le canvas. */
+#scene canvas{
+  animation:none;
+  filter:none;
+  transform:none;
+  will-change:auto;
+}
+#scene{
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(105,139,190,.10),transparent 58%),
+    #0b0d12;
+}
+#scene::after{
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(3,7,14,.18) 100%),
+    linear-gradient(180deg,rgba(5,9,18,.06),transparent 32%,rgba(5,8,15,.16));
+}
+#panel{
+  border-top:1px solid rgba(255,255,255,.10);
+  box-shadow:0 -18px 54px rgba(3,7,15,.24),0 -1px 0 rgba(255,255,255,.5);
+}
+#vue,#sheet{
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#vue :is(button,[role=button]),#sheet :is(button,[role=button]){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+:where(button,[role=button],a,input,select,textarea):focus-visible{
+  outline:3px solid color-mix(in srgb,var(--act) 78%,white);
+  outline-offset:3px;
+}
+#tabs button{
+  min-width:0;
+  border-radius:14px;
+}
+#tabs [aria-selected=true]{
+  background:color-mix(in srgb,var(--soft) 72%,transparent);
+}
+.go{
+  box-shadow:0 9px 24px rgba(8,12,22,.16),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.go:focus-visible{
+  outline-offset:4px;
+}
+:is(.bt,.ch button:not(.go),.q4 button,.men button,.row,.li2){
+  -webkit-tap-highlight-color:transparent;
+}
+@media(hover:hover) and (pointer:fine){
+  #tabs button:hover{background:color-mix(in srgb,var(--soft) 68%,transparent)}
+  .row:hover,.li2:hover,.men button:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  #scene canvas,#art>svg,#scene::after,#bars div{animation:none!important;transition:none!important}
+}
+@media(max-width:719px){
+  #panel{padding-bottom:env(safe-area-inset-bottom,0px)}
+  #tabs{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+}
+
+
+/* --- finition v3 : hiérarchie visuelle et sensations de commande --- */
+#vue,#sheet{
+  scroll-padding-block:18px;
+  scrollbar-color:var(--line) transparent;
+}
+#vue :is(h2,.sec),#sheet :is(h2,.sec){
+  text-wrap:balance;
+}
+#vue .sec,#sheet .sec{
+  padding-top:7px;
+  letter-spacing:-.025em;
+}
+#vue :is(.row,.li2,.prl,.adi),#sheet :is(.row,.li2,.prl,.adi){
+  transition:background-color .18s ease,border-color .18s ease;
+}
+#vue :is(.row,.li2,.prl,.adi):active,
+#sheet :is(.row,.li2,.prl,.adi):active{
+  background:color-mix(in srgb,var(--soft) 72%,transparent);
+}
+#vue :is(button,.bt,.hero,.q4 button),#sheet :is(button,.bt,.hero,.q4 button){
+  touch-action:manipulation;
+}
+#vue button:disabled,#sheet button:disabled{
+  cursor:not-allowed;
+  filter:saturate(.55);
+}
+#vue :is(.hero,.dos9,.cr,.alr9),#sheet :is(.hero,.dos9,.cr,.alr9){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+}
+#vue .hero:not(.pla),#sheet .hero:not(.pla){
+  background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 92%,white),var(--acc) 62%,color-mix(in srgb,var(--acc) 78%,black));
+}
+#vue .q4 button,#sheet .q4 button{
+  border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+}
+#vue .q4 button:focus-visible,#sheet .q4 button:focus-visible{
+  outline-offset:2px;
+}
+#bars{
+  padding-top:8px;
+}
+#bars b{
+  font-variant-numeric:tabular-nums;
+}
+#pied{
+  padding-top:10px;
+}
+#pied .go{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+#pied .go::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.10) 48%,transparent 70%);
+  transform:translateX(-115%);
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+  z-index:-1;
+}
+@media(hover:hover) and (pointer:fine){
+  #pied .go:hover::after{transform:translateX(115%)}
+}
+#haut :is(#cash,#alb){
+  -webkit-backdrop-filter:blur(16px) saturate(1.18);
+  backdrop-filter:blur(16px) saturate(1.18);
+}
+#scene canvas{
+  backface-visibility:hidden;
+}
+@media(min-width:720px){
+  #panel{border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+  #vue,#sheet{scrollbar-gutter:stable}
+}
+@media(prefers-reduced-motion:reduce){
+  #pied .go::after{display:none}
+}
