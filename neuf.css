@@ -217,3 +217,68 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
   #art>svg{animation:none!important;will-change:auto}
   #panel,#bars b,#tabs button{transition:none!important}
 }
+
+
+/* --- finition v2 : confort, lisibilité et fluidité --- */
+/* Le personnage possède déjà ses animations dans Three.js : on laisse le GPU
+   gérer la scène sans filtre CSS animé sur le canvas. */
+#scene canvas{
+  animation:none;
+  filter:none;
+  transform:none;
+  will-change:auto;
+}
+#scene{
+  background:
+    radial-gradient(ellipse at 50% 34%,rgba(105,139,190,.10),transparent 58%),
+    #0b0d12;
+}
+#scene::after{
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 42%,transparent 42%,rgba(3,7,14,.18) 100%),
+    linear-gradient(180deg,rgba(5,9,18,.06),transparent 32%,rgba(5,8,15,.16));
+}
+#panel{
+  border-top:1px solid rgba(255,255,255,.10);
+  box-shadow:0 -18px 54px rgba(3,7,15,.24),0 -1px 0 rgba(255,255,255,.5);
+}
+#vue,#sheet{
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+#vue :is(button,[role=button]),#sheet :is(button,[role=button]){
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+:where(button,[role=button],a,input,select,textarea):focus-visible{
+  outline:3px solid color-mix(in srgb,var(--act) 78%,white);
+  outline-offset:3px;
+}
+#tabs button{
+  min-width:0;
+  border-radius:14px;
+}
+#tabs [aria-selected=true]{
+  background:color-mix(in srgb,var(--soft) 72%,transparent);
+}
+.go{
+  box-shadow:0 9px 24px rgba(8,12,22,.16),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.go:focus-visible{
+  outline-offset:4px;
+}
+:is(.bt,.ch button:not(.go),.q4 button,.men button,.row,.li2){
+  -webkit-tap-highlight-color:transparent;
+}
+@media(hover:hover) and (pointer:fine){
+  #tabs button:hover{background:color-mix(in srgb,var(--soft) 68%,transparent)}
+  .row:hover,.li2:hover,.men button:hover{background:color-mix(in srgb,var(--soft) 55%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){
+  #scene canvas,#art>svg,#scene::after,#bars div{animation:none!important;transition:none!important}
+}
+@media(max-width:719px){
+  #panel{padding-bottom:env(safe-area-inset-bottom,0px)}
+  #tabs{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+}
