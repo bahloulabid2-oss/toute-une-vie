@@ -282,3 +282,84 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
   #panel{padding-bottom:env(safe-area-inset-bottom,0px)}
   #tabs{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
 }
+
+
+/* --- finition v3 : hiérarchie visuelle et sensations de commande --- */
+#vue,#sheet{
+  scroll-padding-block:18px;
+  scrollbar-color:var(--line) transparent;
+}
+#vue :is(h2,.sec),#sheet :is(h2,.sec){
+  text-wrap:balance;
+}
+#vue .sec,#sheet .sec{
+  padding-top:7px;
+  letter-spacing:-.025em;
+}
+#vue :is(.row,.li2,.prl,.adi),#sheet :is(.row,.li2,.prl,.adi){
+  transition:background-color .18s ease,border-color .18s ease;
+}
+#vue :is(.row,.li2,.prl,.adi):active,
+#sheet :is(.row,.li2,.prl,.adi):active{
+  background:color-mix(in srgb,var(--soft) 72%,transparent);
+}
+#vue :is(button,.bt,.hero,.q4 button),#sheet :is(button,.bt,.hero,.q4 button){
+  touch-action:manipulation;
+}
+#vue button:disabled,#sheet button:disabled{
+  cursor:not-allowed;
+  filter:saturate(.55);
+}
+#vue :is(.hero,.dos9,.cr,.alr9),#sheet :is(.hero,.dos9,.cr,.alr9){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24);
+}
+#vue .hero:not(.pla),#sheet .hero:not(.pla){
+  background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 92%,white),var(--acc) 62%,color-mix(in srgb,var(--acc) 78%,black));
+}
+#vue .q4 button,#sheet .q4 button{
+  border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+}
+#vue .q4 button:focus-visible,#sheet .q4 button:focus-visible{
+  outline-offset:2px;
+}
+#bars{
+  padding-top:8px;
+}
+#bars b{
+  font-variant-numeric:tabular-nums;
+}
+#pied{
+  padding-top:10px;
+}
+#pied .go{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+}
+#pied .go::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.10) 48%,transparent 70%);
+  transform:translateX(-115%);
+  transition:transform .65s cubic-bezier(.2,.7,.2,1);
+  z-index:-1;
+}
+@media(hover:hover) and (pointer:fine){
+  #pied .go:hover::after{transform:translateX(115%)}
+}
+#haut :is(#cash,#alb){
+  -webkit-backdrop-filter:blur(16px) saturate(1.18);
+  backdrop-filter:blur(16px) saturate(1.18);
+}
+#scene canvas{
+  backface-visibility:hidden;
+}
+@media(min-width:720px){
+  #panel{border-left:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+  #vue,#sheet{scrollbar-gutter:stable}
+}
+@media(prefers-reduced-motion:reduce){
+  #pied .go::after{display:none}
+}
