@@ -7,7 +7,8 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),eur=n=>Mat
 let S=null;
 const viv=k=>S.P.filter(p=>p.k===k&&p.v),un=k=>k==='ami'?viv(k).find(p=>!FEM.has(p.n))||viv(k)[0]:viv(k)[0],amiF=t=>/\{A\}/.test(t)&&FEM.has(un('ami')?.n)&&/(^|[^\p{L}])(il|lui|seul|content|prêt|assis)(?=[^\p{L}]|$)/iu.test(t),par=i=>S.P.find(p=>p.i===i);
 const allure=(t=pick([0,1,2,3,4,5,6,7]))=>{const f=[3,4,7].includes(t),l={t,h:f?pick([0,1,4,9,10,11,17,2,6]):ri(0,14),c:f?ri(0,1):pick([0,1,1,2,2,3,4,7,6]),v:pick([0,1,2,3,4,5,8,9,11]),b:0};return traitsHasard(l)};
-function gens(k,n,a,rel,look){const p={i:S.ni++,k,n,a,rel,look:look||allure(),v:1,y:-1};S.P.push(p);return p}
+/* personne ne porte ton prénom, ni celui d'un autre proche */
+function gens(k,n,a,rel,look){if(k!=='enfant'&&k!=='animal'&&(n===S.nom||S.P.some(q=>q.v&&q.n===n))){const L=(k==='mere'?VM:k==='pere'?VD:PF.includes(n)?PF:PG.includes(n)?PG:[n]).filter(x=>x!==S.nom&&!S.P.some(q=>q.n===x));if(L.length)n=pick(L)}const p={i:S.ni++,k,n,a,rel,look:look||allure(),v:1,y:-1};S.P.push(p);return p}
 const epargne=s=>Object.values(s.pl).reduce((a,b)=>a+b,0),immo=s=>s.biens.reduce((t,b)=>t+b.val-(b.reste||0),0);
 function fortune(s){return valClub(s)+s.e+immo(s)+epargne(s)+groupe(s)+portef(s)+tresors(s)-(s.pret?.reste||0)}
 const grade=(id,g)=>TITRES[id]?.[g]||GRADE[g];
