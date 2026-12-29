@@ -159,3 +159,34 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 @media(prefers-reduced-motion:reduce){
  #tabs button,.bt,.ch button:not(.go),.hero,.q4 button{transition:none}
 }
+
+
+/* --- mouvement subtil de la scène et micro-interactions --- */
+@keyframes sceneBreath{
+  0%,100%{filter:saturate(1.035) brightness(1);transform:translate3d(0,0,0) scale(1.002)}
+  50%{filter:saturate(1.09) brightness(1.025);transform:translate3d(0,-2px,0) scale(1.008)}
+}
+@keyframes softGlow{
+  0%,100%{opacity:.55}
+  50%{opacity:.9}
+}
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#scene canvas{transform-origin:50% 55%;animation:sceneBreath 12s ease-in-out infinite;will-change:transform,filter}
+#scene::after{animation:softGlow 10s ease-in-out infinite}
+#bars div{animation:riseIn .42s var(--e) both}
+#bars div:nth-child(2){animation-delay:.045s}
+#bars div:nth-child(3){animation-delay:.09s}
+#bars div:nth-child(4){animation-delay:.135s}
+#vue .men button,#vue .row,#vue .li2{transition:background .2s ease,transform .2s ease}
+#vue .men button:active,#vue .row:active,#vue .li2:active{transform:scale(.99)}
+#qui,#cash,#alb{transition:transform .2s var(--e),background .2s ease}
+#qui:active,#cash:active,#alb:active{transform:scale(.965)}
+@media(max-width:719px){
+  #scene canvas{animation-duration:14s}
+}
+@media(prefers-reduced-motion:reduce){
+  #scene canvas,#scene::after,#bars div{animation:none!important;will-change:auto}
+}
