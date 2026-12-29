@@ -10,9 +10,13 @@ const boite=u=>S.boites.find(b=>b.u===+u),moiBoites=()=>S.boites.filter(b=>b.dir
 const talent=k=>k==='c'||k==='r'?S[k]:S.sk[k]||0;
 /* clientèle de départ des petites affaires */
 const SOCLE={truck:49000,studio:35000,ecom:47000,appli:19000,secu:3000};
-const demande=(b,choc=0)=>{const s=SECT[b.id],ta=b.dir==='moi'?talent(b.sk):b.dir.comp,D=[1.3,1,.72][b.prix],e=1+(b.eq.web?.08:0)+(b.eq.rd?.15:0);return Math.min(((SOCLE[b.id]||21000)+b.cap*.78)*(.38+b.rep/62)*(.62+ta/125)*D*e,s[1]*b.site*(.45+b.rep/90)*D*e)*(1+(S.sec[s[0]]||0)+choc)*.89};
+/* Un marché n'est pas infini : au-delà d'un certain nombre d'adresses, elles se prennent leurs clients entre elles. Les adresses ouvertes avant cette règle (s0) comptent en entier. */
+const MARCHE=b=>Math.max(3,Math.min(40,24e6/SECT[b.id][1])),siteE=b=>{const s0=b.s0||0,M=MARCHE(b),a=S.boites.reduce((t,x)=>t+(x!==b&&x.id===b.id?Math.max(0,x.site-(x.s0||0)):0),0),n=Math.max(0,b.site-s0);return s0+M*(Math.exp(-a/M)-Math.exp(-(a+n)/M))*(1/(1-Math.exp(-1/M)))/M},plein9=b=>1-(siteE({...b,site:b.site+1})-siteE(b));
+/* le siège coûte de plus en plus cher quand le groupe grossit */
+const siege=b=>b.s0?0:Math.min(.16,.018*Math.max(0,S.boites.length-2)+.012*Math.log2(Math.max(1,b.site)));
+const demande=(b,choc=0)=>{const s=SECT[b.id],ta=b.dir==='moi'?talent(b.sk):b.dir.comp,D=[1.3,1,.72][b.prix],e=1+(b.eq.web?.08:0)+(b.eq.rd?.15:0);return Math.min(((SOCLE[b.id]||21000)+b.cap*.78)*(.38+b.rep/62)*(.62+ta/125)*D*e,s[1]*siteE(b)*(.45+b.rep/90)*D*e)*(1+(S.sec[s[0]]||0)+choc)*.89};
 const capacite=b=>(b.emp+(b.dir==='moi'?1:.4))*SECT[b.id][3]*(b.eq.logi?1.1:1);
-function creeBiz(b,nom,dir='moi'){const o={u:S.ni++,id:b[0],nom:nom||b[1],sk:b[3],cap:b[2],val:b[2],ans:0,emp:0,prix:1,qual:56,rep:38,tre:Math.round(b[2]*.15),part:1,dir,div:.5,sal:0,site:1,det:0,ann:0,eq:{},hist:[],ca:0,chg:0,der:0};o.emp=Math.max(0,Math.round(demande({...o,dir})/SECT[o.id][3]-1));if(dir==='moi'){for(const x of moiBoites())interim(x)}S.boites.push(o);S.f.biz??=S.age;return o}
+function creeBiz(b,nom,dir='moi'){const o={u:S.ni++,id:b[0],nom:nom||b[1],sk:b[3],cap:b[2],val:b[2],ans:0,emp:0,prix:1,qual:56,rep:38,tre:Math.round(b[2]*.15),part:1,dir,div:.5,sal:0,site:1,s0:0,det:0,ann:0,eq:{},hist:[],ca:0,chg:0,der:0};o.emp=Math.max(0,Math.round(demande({...o,dir})/SECT[o.id][3]-1));if(dir==='moi'){for(const x of moiBoites())interim(x)}S.boites.push(o);S.f.biz??=S.age;return o}
 function directeur(niv=1){const f=Math.random()<.5,comp=ri(28,60)+Math.round(niv*12);return{n:pick(f?PF:PG),comp:Math.min(96,comp),hon:ri(20,99),look:{...allure(),h:f?pick([2,3,5,1]):pick([0,1,4])}}}
 const salDir=(b,d)=>Math.round((17500+d.comp*200+(b.ca||0)*.045)/500)*500;
 function interim(b){if(b.dir!=='moi')return;const d=directeur(0);d.sal=salDir(b,d);d.int=1;b.dir=d;b.sal=0;note(`${d.n} assure la direction de ${b.nom} à ta place.`)}
@@ -24,8 +28,8 @@ function exercice(b){const s=SECT[b.id],choc=pick([-.22,-.1,-.04,0,.04,.08,.16,.
  b.ca=Math.round(Math.min(dem,mx)*P);let dirc=d==='moi'?b.sal:d.sal,vol=0;
  if(d!=='moi'){d.comp=Math.min(97,d.comp+(b.eq.form?2:.8));if(d.hon<42&&Math.random()<.16){vol=Math.round(b.ca*rnd(.04,.13));b.fr=(b.fr||0)+vol}
   // une bonne direction embauche et investit seule
-  if(d.comp>45){if(b.sat)b.emp+=Math.max(1,Math.round((dem-mx)/s[3]*.7));else if(b.vide)b.emp=Math.max(0,b.emp-1);b.qual=cl(b.qual+d.comp*.05);if(b.tre>b.cap*.4&&b.cap<s[1]*b.site*1.1){const v=Math.round(b.tre*.35);b.tre-=v;b.cap+=v}}}
- b.chg=Math.round(b.ca*s[2]/P*.98+b.emp*s[5]*1.0+dirc*(d==='moi'?1.4:1.3)+(4200+typ(b)[2]*.045)*b.site+b.cap*.045+vol);if(b.eq.fran)b.ca+=Math.round(b.ca*.06);
+  if(d.comp>45){if(b.sat)b.emp+=Math.max(1,Math.round((dem-mx)/s[3]*.7));else if(b.vide)b.emp=Math.max(0,b.emp-1);b.qual=cl(b.qual+d.comp*.05);if(b.tre>b.cap*.4&&b.cap<s[1]*siteE(b)*1.1){const v=Math.round(b.tre*.35);b.tre-=v;b.cap+=v}}}
+ b.chg=Math.round(b.ca*s[2]/P*.98+b.emp*s[5]*1.0+dirc*(d==='moi'?1.4:1.3)+(4200+typ(b)[2]*.045)*b.site+b.cap*.045+vol+b.ca*siege(b));if(b.eq.fran)b.ca+=Math.round(b.ca*.06);
  let int=0;if(b.det){int=b.det*.05;b.ann=Math.min(b.det,b.pay||b.det/7);b.det=Math.max(0,Math.round(b.det-b.ann))}else b.ann=0;
  const br=b.ca-b.chg-int,is=br>0?Math.min(br,42500)*.15+Math.max(0,br-42500)*.25*(S.hold?.88:1):0;b.is=Math.round(is);b.der=Math.round(br-is);b.tre=Math.round(b.tre+b.der-b.ann);
  b.qual=cl(b.qual-(b.eq.label?1.5:3.2));b.ans++;b.hist.push(b.der);b.hist=b.hist.slice(-24);b.cap=Math.round(b.cap*.97);

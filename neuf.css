@@ -21,6 +21,8 @@ main,.atl main,.gde main,.sta main,.plan main{display:grid;height:100dvh;grid-te
 [data-e=acc] #bars{order:0}
 /* --- haut de l'écran --- */
 #haut{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 40px;gap:8px;background:linear-gradient(rgba(6,9,16,.55),rgba(6,9,16,0));z-index:4;right:0;width:auto!important}
+/* appli posée sur l'écran d'accueil : on laisse passer le flou qu'iOS met sous l'heure */
+@media (display-mode:standalone){#haut{padding-top:max(26px,calc(8px + env(safe-area-inset-top,0px)))}}
 #qui{gap:10px;justify-self:start}#qui .tete{width:44px;height:44px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}#qui b{font-weight:700;font-size:16px;text-shadow:0 1px 6px rgba(0,0,0,.35)}#qui span span{font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
 [data-e=acc] #qui>span:last-child{display:none}
 #cash{min-height:44px;padding:0 15px;border-radius:22px;background:rgba(10,13,20,.46);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-weight:700;font-size:16px;font-stretch:105%}#cash.neg{color:#ffb8ab}

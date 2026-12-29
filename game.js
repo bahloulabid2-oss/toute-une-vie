@@ -35,6 +35,8 @@ function mots(t){const g={A:un('ami'),P:un('couple'),E:par(S.eE)||un('enfant'),M
  return t.replace(/\{([APEMDFB])\}/g,(m,k)=>k==='B'?S.B:k==='M'&&S.gen===1&&S.age<200?(g.M?'maman':'ta famille'):k==='D'?(g.D?'papa':'ta famille'):g[k]?.n||'un proche').replace(/(^|[.!?»] |: )(maman|papa|un proche|ta famille)/g,(m,a,b)=>a+b[0].toUpperCase()+b.slice(1))}
 /* Effets */
 const LIEN={A:'ami',P:'couple',M:'mere',D:'pere',F:'frat'};
+/* plus une jauge est haute, plus chaque point coûte cher */
+function pente(k,o,v){if(v<=0||o<=70)return v;if(k==='m'||S.age<15)return Math.ceil(v*.6);return o<85?Math.ceil(v*.5):o<94?Math.max(1,Math.round(v*.28)):Math.random()<v*.12?1:0}
 function applique(fx){const d=[];if(!fx)return d;for(const x of fx.split(' ')){if(!x)continue;
  if(x[0]==='+')S.f[x.slice(1)]=S.age;else if(x[0]==='-')delete S.f[x.slice(1)];
  else if(x[0]==='&'){const m=x.match(/^&([a-z]+)(-?\d+)$/);if(m)val(m[1],+m[2])}
@@ -42,7 +44,7 @@ function applique(fx){const d=[];if(!fx)return d;for(const x of fx.split(' ')){i
  else if(x[0]==='%'){const k=x.slice(1,4),v=(k==='fol'?+x.slice(4):doux('%'+k,+x.slice(4)))*(S.tr.includes('creatif')?1.3:1)*multS('tal'),o=S.sk[k]||0;S.sk[k]=k==='fol'?Math.round(o*1.12+v):Math.min(100,o+Math.max(1,Math.round(v*(1-o/140))));d.push([TAL[k],S.sk[k]-o,''])}
  else if(x.startsWith('x:'))d.push(...(SPE[x.slice(2)]?.()||[]));else if(x.startsWith('j:')){const j=x.slice(2);if(j==='boite'){S.job=null;creeBiz(BIZ.find(x=>x[0]==='agence'),'La boîte entre amis')}else embauche(j==='cdi'?'compta':'service')}
  else if(LIEN[x[0]]||x[0]==='E'||x[0]==='L'){const p=x[0]==='L'?par(S.eL):x[0]==='E'?par(S.eE)||un('enfant'):un(LIEN[x[0]]);if(p){const o=p.rel;p.rel=cl(o+ +x.slice(1)*(S.tr.includes('sensible')?1.3:1));if(p.rel!==o)d.push([p.k==='mere'?'Maman':p.k==='pere'?'Papa':p.n,p.rel-o,''])}}
- else{const k=x[0],T=S.tr;let v=+x.slice(1);if(v>0&&((k==='c'&&T.includes('curieux'))||(k==='r'&&T.includes('sociable'))))v=Math.round(v*1.3);if(v<0&&((k==='s'&&T.includes('solide'))||(k==='m'&&T.includes('optimiste'))))v=Math.round(v*.7);if(k==='m'&&T.includes('sensible'))v=Math.round(v*1.15);if(k==='e'){S.e+=v;d.push(['Argent',v,' €'])}else if(ST[k]){v=doux(k,v);const o=S[k];S[k]=cl(o+(v>0&&o>70?Math.ceil(v*.6):v));if(S[k]!==o)d.push([ST[k],S[k]-o,''])}}}return d}
+ else{const k=x[0],T=S.tr;let v=+x.slice(1);if(v>0&&((k==='c'&&T.includes('curieux'))||(k==='r'&&T.includes('sociable'))))v=Math.round(v*1.3);if(v<0&&((k==='s'&&T.includes('solide'))||(k==='m'&&T.includes('optimiste'))))v=Math.round(v*.7);if(k==='m'&&T.includes('sensible'))v=Math.round(v*1.15);if(k==='e'){S.e+=v;d.push(['Argent',v,' €'])}else if(ST[k]){v=doux(k,v);const o=S[k];S[k]=cl(o+pente(k,o,v));if(S[k]!==o)d.push([ST[k],S[k]-o,''])}}}return d}
 const SPE={ami(){if(!un('ami'))gens('ami',pick(PG),S.age,45,{...allure(),h:pick([0,1,4])})},coupleB(){rencontre({n:S.B,a:S.age,look:allure()})},perf(){if(S.job)S.job.perf=cl(S.job.perf+18)},vire(){if(S.job){note(`Tu quittes ton poste : ${job()[1]}.`);S.job=null}},
  libere(){S.pris=Math.max(1,S.pris-1);return[]},
  chien(){gens('animal','Jean-Claude',1,80,{esp:'chien'})},av(){S.pl.av+=500;S.e-=500;return[['Assurance-vie',500,' €']]},reno(){const b=chez()||S.biens.find(x=>x.t==='immo');if(b){b.etat=Math.min(98,b.etat+30);b.val=Math.round(b.val*1.05)}},loc(){if(!S.loc&&!chez())S.loc='l1'}};
@@ -113,7 +115,10 @@ function annee(){S.actA=0;poseCartes();
  if({6:1,10:1,18:1,30:1,40:1,50:1,60:1,70:1,80:1,90:1}[a])cliche(a===6?'Premier jour au CP':`Tes ${a} ans`,a===6?'ecole':a>17?'soiree':'jardin');if(a===6)SPE.ami();if(a===18&&S.mil&&S.gen===1){const v=[0,600,5000][S.mil];S.e+=v;L.push(`Tes 18 ans : ta famille t'offre ${eur(v)}.`)}
  // usure
  S.s=cl(S.s-(a<14?-1:a<30?.8:a<50?1.2:a<65?1.8:a<80?2.4:3)-(S.job?job()[5]*.12+TP[2]*.35:0)+(S.hab.som-1)*1.5+(S.hab.ass-1)*1.1);S.m=cl(S.m-(a<12?1:4)-(S.m>58?(S.m-58)*(a<12?.12:.26):0)-(S.job?job()[5]*.3+TP[2]*.8:0)+(S.hab.som===2?1:0)+(S.hab.ecr===0?.8:0)+(un('couple')?(un('couple').rel-45)*.05:0)+viv('animal').length*1.2+(chez()?1.5:0));
- if(a>17)S.c=cl(S.c-(a>70?2.2:1));S.r=cl(S.r-1.5);if(S.sk.fol)S.sk.fol=Math.round(S.sk.fol*.94);
+ if(a>17)S.c=cl(S.c-(a>70?2.2:1));S.r=cl(S.r-1.5);
+ /* rien ne reste à 100 tout seul : avec l'âge, le haut des jauges devient dur à tenir */
+ if(a>17){const us=(v,h)=>v>h?v-(v-h)*.38:v;S.s=cl(us(S.s,96-Math.max(0,a-42)*.75));S.c=cl(us(S.c,95-Math.max(0,a-58)*.8));S.r=cl(us(S.r,95-Math.max(0,a-38)*.45))}
+if(S.sk.fol)S.sk.fol=Math.round(S.sk.fol*.94);
  if(a<18)S.c=cl(S.c+1.3);
  if(a>14&&S.hab.ecr===2){S.c=cl(S.c-1.5);S.sk.fol=(S.sk.fol||0)+260}if(a>14&&S.hab.ecr===0)S.c=cl(S.c+.6);if(!donS().sain)maladies();else S.mal=[];courrier();finances(L);etudes();travail(L);
  for(const e of viv('enfant'))if(e.a===18)note(`${e.n} a 18 ans. Tu as cligné des yeux, une seule fois.`);
