@@ -190,3 +190,30 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 @media(prefers-reduced-motion:reduce){
   #scene canvas,#scene::after,#bars div{animation:none!important;will-change:auto}
 }
+
+
+/* --- scène vivante : le décor illustré accompagne le personnage --- */
+@keyframes decorFloat{
+  0%,100%{transform:translate3d(0,0,0) scale(1.015)}
+  50%{transform:translate3d(0,-3px,0) scale(1.025)}
+}
+#art>svg{
+  transform-origin:50% 56%;
+  animation:zoom .7s cubic-bezier(.2,.8,.3,1),decorFloat 18s ease-in-out .7s infinite;
+  will-change:transform;
+}
+#scene{isolation:isolate}
+#scene::after{
+  opacity:.22;
+  background:radial-gradient(ellipse at 50% 38%,transparent 48%,rgba(5,9,18,.17) 100%),linear-gradient(180deg,rgba(5,9,18,.08),transparent 30%,rgba(5,9,18,.12));
+}
+#panel{transition:box-shadow .3s ease}
+#bars b{transition:color .25s ease,transform .25s ease}
+#bars div:active b{transform:translateY(-1px)}
+#tabs button{transition:color .2s ease,transform .2s ease}
+#tabs button:active{transform:translateY(1px) scale(.96)}
+#pied .go{box-shadow:0 8px 22px rgba(8,12,22,.13),inset 0 1px 0 rgba(255,255,255,.1)}
+@media(prefers-reduced-motion:reduce){
+  #art>svg{animation:none!important;will-change:auto}
+  #panel,#bars b,#tabs button{transition:none!important}
+}
