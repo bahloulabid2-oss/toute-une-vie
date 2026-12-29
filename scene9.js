@@ -28,7 +28,7 @@ function foc9(){const L=[];if(page||S.fin||S.age<1||!(S.q.length||S.res))return 
 function mise9(o,g,{fp,dq,duo}){
  o.vif=!REG.calme&&!S.fin;T3.S.calme=!!REG.calme;T3.S.duoK=S.q[0]?.d==='disc'?1-.08*(S.q[0].n||0):1;const A=o.actes=[],q=S.q[0],R=S.res,moi=g.find(x=>x.id==='moi'),L=g.filter(x=>x.id!=='moi'&&x.pose!=='bebe'),pr=i=>g.find(x=>x.id===i&&x.pose!=='bebe'),gr=(S.age*7+(S.gr||0)*3+S.log.length)|0;
  o.acteK=[S.n0,S.age,S.q.length,q?.d,q?.id||q?.i,q?.n,R?.t,page,S.tab,S.log.length].join('|');
- if(!o.vif||!moi)return;bb=moi.pose==='bebe',va=(id,n,t=.2,x={})=>{if(id!=='moi'||!bb)A.push({q:id,n,t,...x})};
+ if(!o.vif||!moi)return;const bb=moi.pose==='bebe',va=(id,n,t=.2,x={})=>{if(id!=='moi'||!bb)A.push({q:id,n,t,...x})};
  const enf=x=>{const p=par(x.id);return p&&p.a<12};
  if(page){if(fp&&pr(fp.i)){const b=plaie(fp)||fp.tort;va(fp.i,b?'croise':fp.rel<35?'baisse':enf({id:fp.i})?'saute':'salut',.35);if(!b&&fp.rel>60)va('moi','salut',.75);o.oisif=fp.rel>45&&!b?1:0}return}
  if(R){/* la réaction : ce que le choix a changé, et pour qui */
