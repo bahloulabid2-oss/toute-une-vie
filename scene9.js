@@ -45,7 +45,7 @@ function mise9(o,g,{fp,dq,duo}){
   va('moi',S.age<11&&n==='victoire'?'saute':n,.15);for(const[i,x]of L.entries())va(x.id,m>=5?enf(x)?'saute':un9(['applaudit','rire','applaudit','coeur'],gr+i):m<=-5?un9(['baisse','coeur','baisse'],gr+i):un9(['oui','hausse','oui'],gr+i),.5+i*.28);
   if(c9&&L.length)va(L[0].id,'parle',.9,{car:c9,avec:'moi'});else if(c9&&S.age>3)va('moi','parle',1.6,{car:Math.min(60,c9)});return}
  if(q){let D;try{D=DLG[q.d](q)}catch{return}const t=mots(D.t||''),c9=cit9(t),a=fp&&pr(fp.i)?fp.i:null;
-  if(q.d==='disc'&&a!=null){if(q.n>0)va(a,q.h>1?un9(['rire','coeur','oui'],gr+q.n):q.h>0?'oui':q.h<-1?'croise':q.h<0?'non':'reflechit',.05,{d:1.5});else if(!/^«/.test(t))va('moi','parle',.3,{car:30,avec:a});if(c9)va(a,'parle',q.n>0?.8:.35,{car:c9,avec:'moi'});else va(a,'oui',1.3);return}
+  if(q.d==='disc'&&a!=null){if(q.n>0)va(a,q.h>1?un9(['rire','coeur','oui'],gr+q.n):q.h>0?'oui':q.h<-1?'croise':q.h<0?'non':'reflechit',.05,{d:1.5});else if(!/^«/.test(t))va('moi','parle',.3,{car:30,avec:a});if(c9)va(a,'parle',q.n>0?.8:.35,{car:c9,avec:'moi'});else va(a,'oui',1.3);if(/\btasse\b/.test(t))pr(a).ob='tasse';return}
   if(q.d==='renv'&&a!=null){const x=pr(a);x.ob={arg:'lettre',mor:'sac'}[q.b]||'';va(a,'parle',.9,{car:Math.max(40,c9),avec:'moi'});va('moi','coeur',1.8);return}
   if(q.d==='rvok'&&a!=null){va(a,'joie',.9);va('moi','applaudit',1.1);return}
   if(q.d==='echo'&&a!=null){if(/boîte|photo/i.test(t))pr(a).ob='cadeau';va(a,'parle',.5,{car:Math.max(60,c9),avec:'moi'});va('moi','rire',2.6);return}
