@@ -69,3 +69,10 @@ body{background:#000}#scene{background:#000}
 @media(max-width:719px){[data-e=acc] #pop,[data-e=ev] #pop,[data-e=gen] #pop{top:calc(66px + env(safe-area-inset-top,0px));bottom:auto!important;background:rgba(20,16,12,.93);color:#fff}
  /* appareils sans 3D : le dessin reste au-dessus du texte */
  [data-plat][data-e=acc] #scene,[data-plat][data-e=ev] #scene,[data-plat][data-e=gen] #scene{margin-bottom:calc(var(--hp,400px) - 120px)!important}}
+
+/* choix sur plusieurs lignes : toujours des rangées pleines et régulières */
+.seg.g2,.seg.g3{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.seg.g3 button{grid-column:span 2;padding:0 4px}.seg.g2 button,.seg.g3.r2 button:nth-last-child(-n+2){grid-column:span 3}.seg.g3.r1 button:last-child{grid-column:span 6}
+/* te voir à un autre âge */
+#ages{bottom:34px;background:rgba(12,12,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:14px;padding:4px;box-shadow:none}#ages button{color:rgba(255,255,255,.72);border-radius:10px;min-height:36px}#ages [aria-pressed=true]{background:var(--acc,#ffc530);color:#000}
+/* vignettes : l'image toujours collée en haut, même si le nom tient sur deux lignes */
+.opts button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center}.opts button>*{flex:none}.opts button>span{margin-top:3px}
