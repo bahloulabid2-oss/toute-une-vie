@@ -15,6 +15,6 @@ function use(k){k=k||nCour;if(!S.nr)nPlein();if(!NRJ[k])k='lib';if(nR(k)<=0)retu
 function doux(k,v){if(!S.actA||v<=0)return v;S.gA??={};const o=S.gA[k]||0;S.gA[k]=o+v;const a=k==='s'?7:14,b=k==='s'?14:26,f=o<a?1:o<b?.5:.2;return f===1?v:Math.max(o<b?1:0,Math.round(v*f))}
 const pts=(n,m)=>`<i class="pts" aria-hidden="true">${Array.from({length:Math.max(n,m)},(_,i)=>`<i${i<n?' class="on"':''}></i>`).join('')}</i>`;
 /** énergie : toutes les familles, ou seulement celles de la rubrique */
-const en=(...l)=>{if(!S.nr)nPlein();const L=l.flat().filter(k=>NRJ[k]);if(L.length)return`<div class="nrj un">${L.map(k=>`<span><b>${NRJ[k][0]}</b>${pts(nR(k),nMax(k))}</span>`).join('')}</div>`;return`<div class="nrj">${Object.keys(NRJ).filter(k=>nMax(k)>0).map(k=>`<span${nR(k)?'':' class="vide"'}><b>${NRJ[k][0]}</b>${pts(nR(k),nMax(k))}</span>`).join('')}</div>`};
+let en=(...l)=>{if(!S.nr)nPlein();const L=l.flat().filter(k=>NRJ[k]);if(L.length)return`<div class="nrj un">${L.map(k=>`<span><b>${NRJ[k][0]}</b>${pts(nR(k),nMax(k))}</span>`).join('')}</div>`;return`<div class="nrj">${Object.keys(NRJ).filter(k=>nMax(k)>0).map(k=>`<span${nR(k)?'':' class="vide"'}><b>${NRJ[k][0]}</b>${pts(nR(k),nMax(k))}</span>`).join('')}</div>`};
 /** un coup dur prend de l'énergie un peu partout */
 function nPerd(n){for(let i=0;i<n*3;i++){const l=Object.keys(NRJ).filter(k=>nR(k)>0);if(l.length<2)break;S.nr[pick(l)]--}S.en=nTot()?1:0}

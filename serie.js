@@ -1,5 +1,7 @@
 /* La série : une année est un épisode. L'image prend tout l'écran, on joue la scène, puis le générique tombe. */
 const pti18=()=>innerWidth<720,sai18=a=>Math.floor(a/10)+1,epi18=a=>a%10+1,JAU='#ffc531';
+/* une couleur par décennie : l'âge sculpté change de teinte tous les dix ans */
+const DEC21=['#ffb81f','#ff4f86','#2f7bff','#17b978','#ff7a2b','#8a5cff','#12b3c7','#f0483e','#e8a417','#5a6cff','#ff4f86','#17b978'];
 /* ---------- le noir de la salle : sombre par défaut, clair si on le demande */
 const appR18=appR;appR=function(){appR18();document.documentElement.dataset.theme=REG.th==='light'?'light':'dark'};appR();
 const regl18=FEU.reglages;FEU.reglages=()=>regl18().replace(/<button data-a="rg:th:"[^>]*>[^<]*<\/button>/,'').replace(/(data-a="rg:th:dark"[^>]*aria-pressed=")false/,(m,a)=>REG.th==='light'?m:a+'true').replace('<h3 class="sec">Animations</h3>',`<h3 class="sec">Générique de fin d'année</h3>${seg('rg:gen',[[1,'Oui'],[0,'Non']],REG.gen??1)}<h3 class="sec">Animations</h3>`);
@@ -52,7 +54,7 @@ const choc19=i=>bip(i?82:98);
 /* l'affiche de l'année : toi, ton âge sculpté, ton décor. L'angle change chaque année. */
 function affiche19(o,g,b){const m=g[0],a=S.age,r=((a*37+(S.gr||0)%101)%100)/100,un1=a<10;o.cadre='affiche';o.serre=0;o.trav=0;const h=a<2?.55:a<13?.85+a*.055:1.7,c=r<.5?-1:1;m.z=.10;m.x=un1?(a<2?.17:h*.36)*c:0;m.ry=a<2?-.18*c:0;{const p=un('animal');if(a<4)b.length=0;else if(p&&!b.length&&p.look.esp!=='cheval')b.push({id:p.i,e:p.look.esp,x:0,z:.34})}for(const x of b)x.x=Math.max(x.x,h*.36)*(un1?-c:1)*(x.e==='cheval'?1:.92);T3.S.H={a:(un1?-.12*c:0)+(r-.5)*(un1?.2:.46),nx:un1?-(a<2?.06:h*.17)*c:0,...(a<2?{b:-.17}:{})}}
 /* ---------- la scène : plein écran, l'âge derrière la personne, la lumière d'un film */
-const dess18=dessine;dessine=function(){const g=page==='gen18',e=document.body.dataset.e,ac=e==='acc'&&S&&!page&&S.tab==='vie'&&!S.fin;if(D3.ok){T3.S.cin=1;T3.S.nb=ac&&!vol9&&!enMonde()?`${S.age}|${JAU}`:'';window.solo18=ac;AF19=ac;T3.S.auChoc=choc19}
+const dess18=dessine;dessine=function(){const g=page==='gen18',e=document.body.dataset.e,ac=e==='acc'&&S&&!page&&S.tab==='vie'&&!S.fin;if(D3.ok){T3.S.cin=1;T3.S.nb=ac&&!vol9&&!enMonde()?`${S.age}|${DEC21[Math.min(11,Math.floor(S.age/10))]}`:'';window.solo18=ac;AF19=ac;T3.S.auChoc=choc19}
  if(g)page='';try{dess18()}finally{if(g)page='gen18'}
  if(D3.ok&&pti18()&&(ac||g||e==='ev'))T3.S.bas=Math.max(30,$('panel').offsetHeight-(g||S?.fin?40:ac?96:78))};
 /* ---------- habillage de l'écran */
