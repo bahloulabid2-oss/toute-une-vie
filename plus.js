@@ -32,7 +32,7 @@ const ENT=[["« Parlez-moi de vous. »",[["Résumer ton parcours en une minute",
 const MSG=[
 ['mere',12,60,"Tu as mangé ?",[["Oui maman, des légumes","L8 m2","Menteur. Je t'aime."],["C'est quoi manger ?","L5 m4","J'arrive."]]],
 ['mere',18,60,"Tu passes dimanche ? Je fais un gratin.",[["Je serai là","L12 m4","Avec du linge à laver, je parie."],["Pas ce week-end","L-5","D'accord. Je congèle ta part."]]],
-['mere',20,60,"Comment on envoie une photo ? 👉 [photo de son pouce]",[["Très beau pouce","L9 m5","C'était pour le voisin !"],["Je t'appelle pour t'expliquer","L12","47 minutes. Merci mon cœur."]]],
+['mere',20,60,"Comment on envoie une photo ? [photo de son pouce]",[["Très beau pouce","L9 m5","C'était pour le voisin !"],["Je t'appelle pour t'expliquer","L12","47 minutes. Merci mon cœur."]]],
 ['pere',14,60,"Bruit bizarre dans la voiture. Tu l'entends aussi ?",[["On regarde ça ensemble ?","L12 c2","Prends une lampe."],["Monte le son de la radio","L3 m3","Ça marche. Merci."]]],
 ['pere',18,60,"J'ai vu ton village à la météo.",[["Il pleut, tout va bien","L6","Ici aussi. Voilà."],["Je t'aime aussi, papa","L15 m6","👍"]]],
 ['pere',19,55,"Tu as pensé à vérifier tes pneus ?",[["Fait ce matin","L8","Fier de toi."],["Quels pneus ?","L-2 m2","Je prends la route."]]],

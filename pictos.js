@@ -1,5 +1,5 @@
-/* Les pictos : un petit dessin en relief pour chaque chose du jeu (Fluent Emoji, Microsoft, licence MIT). On les écrit avec le caractère, le jeu charge l'image. */
-const hexP=e=>[...e].map(c=>c.codePointAt(0).toString(16)).filter(h=>h!=='fe0f').join('-'),px=(e,c='')=>e?`<img class="px${c?' '+c:''}" src="p/${hexP(e)}.webp" alt="" decoding="async" draggable="false">`:'';
+/* Les pictos : une seule famille de pictogrammes (Phosphor Icons, MIT), dans nos couleurs. On les écrit avec un caractère ou avec @nom.couleur. */
+const hexP=e=>[...e].map(c=>c.codePointAt(0).toString(16)).filter(h=>h!=='fe0f').join('-'),px=(e,c='')=>{if(!e)return'';if(e[0]!=='@'){const h=hexP(e);if(/^1f1[ef].-1f1/.test(h))return`<img class="px dra${c?' '+c:''}" src="p/${h.split('-').map(x=>String.fromCharCode(parseInt(x,16)-0x1f1e6+97)).join('')}.svg" alt="" decoding="async" draggable="false">`;e='@'+(PI9[h]||'dot.n')}const n=e.slice(1,-2);return`<svg class="px p-${e.at(-1)}${c?' '+c:''}" aria-hidden="true"><use href="#i-${n}"/></svg>`};
 /* les icônes du jeu */
 const IE={liste:'🧾',cochon:'🐷',courbe:'📈',eclair:'⚡',maison:'🏠',tour:'🏢',diamant:'💎',auto:'🚗',carte:'💳',coeur:'💪',ticket:'🎟️',plume:'📝',tel:'📱',chapeau:'👒',avion:'✈️',gens:'👪',patte:'🐾',de:'🎰',balance:'⚖️',masque:'🕶️',sablier:'⏳',poste:'💼',casque:'🎧',ecole:'🎓',urne:'🗳️',outil:'🔧',loupe:'🔍',ballon:'⚽',note:'🎵',pinceau:'🎨',photo:'📷',manette:'🎮',gateau:'🎂',feuille:'🌱',pion:'♟️',montagne:'⛰️',roue:'🛹',etoile:'⭐',aiguille:'🧵',carte2:'🃏',peigne:'💇',canape:'🛋️',coupe2:'🏆',plan:'🗺️',cafe:'☕',halt:'🏋️',feuillu:'🌳',croix:'🏥',cle:'🔑',sac2:'🛍️',train:'🚆',globe:'🌍',bouclier:'🛡️',loi:'📜',grue:'🏗️',main:'✋',cible:'🎯',ciseau:'✂️',reg:'⚙️'};
 /* les activités */
@@ -8,7 +8,7 @@ const JE={caisse:'🛒',livreur:'🚴',service:'🍽️',chantier:'👷',ferme:'
 EE={cap_c:'🥐',cap_m:'🔧',bts:'🤝',lettres:'📚',droit:'⚖️',sci:'⚙️',com:'📊',art:'🎨',soin:'💉',med:'🩺',cap_e:'💡',cap_h:'💇',btsa:'🚜',hotel:'🏨',but:'💻',mi:'🤖',staps:'🏃',psy:'🧠',archi:'📐',iep:'🏛️',journ:'📰',mil:'🪖',pharma:'💊',veto:'🐶',prepa:'📖',gei:'🚀',gec:'💼',mag:'🧑‍⚖️',const:'🎼'},
 VE={scoot:'🛵',old:'🚙',comp:'🚗',van:'🚐',sport:'🏎️',velo:'🚲',elecv:'🔌',moto:'🏍️',voil:'⛵',classe:'🚘',heli:'🚁',yacht:'🛥️',jet:'🛩️'},
 BE={truck:'🍕',appli:'📱',studio:'🎙️',gym:'🏋️',agence:'📣',resto:'🍽️',bar:'☕',epic:'🥕',garagee:'🔧',ecom:'📦',btp:'🏗️',jeux:'🎮',creche:'🍼',cabinet:'🤝',hotelb:'🛏️',mode:'👗',prod:'🎬',secu:'🔐',transp:'🚚',burger:'🍔',bijx:'💍',solaire:'☀️',hotelg:'🏨',zoo:'🦁',labop:'🧪',casinob:'🎰',club:'⚽'},
-OE={paris:'🗼',corse:'🏝️',rome:'🏛️',alger:'🕌',lisb:'🚋',maro:'🐪',isla:'🌋',ny:'🗽',jap:'🗾',kenya:'🦒',perou:'🦙',aus:'🦘',ant:'🐧',esp:'🚀'},
+OE={paris:'🇫🇷',corse:'🏝️',rome:'🇮🇹',alger:'🇩🇿',lisb:'🇵🇹',maro:'🇲🇦',isla:'🇮🇸',ny:'🇺🇸',jap:'🇯🇵',kenya:'🇰🇪',perou:'🇵🇪',aus:'🇦🇺',ant:'🇦🇶',esp:'🚀'},
 PE={foot:'⚽',danse:'💃',guitare:'🎸',chant:'🎤',dessin:'🎨',photo:'📷',jeu:'🎮',theatre:'🎭',patisserie:'🧁',jardin:'🌻',echecs:'♟️',escalade:'🧗',skate:'🛹',astro:'🔭',couture:'🧵',magie:'🪄'},
 DE_={metro:'🚇',etal:'🛒',faux:'👜',arn:'🎭',fisc:'🧾',camb:'🏚️',braq:'💎'},NE={chien:'🐕',chat:'🐈',poule:'🐔',lapin:'🐇',tortue:'🐢',cheval:'🐎'},
 CE={casq:'🧢',bonn:'🧶',chap:'🎩',pail:'👒',ber:'🎨',fleu:'💐',sol:'🕶️',ron:'👓',ech:'🧣',noe:'🎀',ann:'💛'},
@@ -62,6 +62,7 @@ const MOTP=`🙅 refus dire_non declin renonc jamais_ non_ ne_pas_y_aller ne_pas
 🎵 piano violon tuba triangle guitare musique concert disque basse_ fosse gradins
 ⚽ foot
 🏀 ballon
+💞 se_battre_pour battre_pour_vous
 🥋 judo se_battre le_battre combat bagarre
 🏊 natation piscine nager plonger brassards
 🚲 velo pedal

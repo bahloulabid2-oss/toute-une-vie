@@ -7,8 +7,8 @@ const SP={m:'😊',s:'❤️',c:'🧠',r:'✨',e:'💶'},SN={Moral:'😊','Sant�
 const picN=(n,v)=>SN[n]||(v<0?'💔':'💛');
 ico=(k,c)=>`<i class="ic">${IE[k]?px(IE[k]):`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||''}"/></svg>`}</i>`;
 /* teinte de fond d'une tuile, selon ce qu'elle montre */
-const FAM21={vert:'💶💳🐷📈🧾🏦💹🌱🌳🏷️',bleu:'💼🎓🏢🔧🎧🎯🏗️👷🗳️📜🛡️📚📖✈️🚆🗺️🌍💬💻🔍',rose:'👪💘💇👗👒🎂💐🛍️💋🎀💄👜',violet:'🎮🎵🎨🎭🎰🃏🧵🎟️🎉🪩📱🤳🎥✨🔮',orange:'🏠🛋️🚗💪🏋️⚽🏆⭐⚡🔥☕🍽️🍳🔑',gris:'🕶️⚖️⏳⚙️📷🐾♟️✂️🪪📄',cyan:'💎🏖️⛵🛥️🏊🏙️🛩️🏥🩺'};
-const cou21=e=>{for(const k in FAM21)if(FAM21[k].includes(e.replace('\ufe0f','')))return k;return'bleu'};
+const FAM21={b:'bleu',g:'vert',k:'rose',p:'violet',o:'orange',r:'rose',y:'orange',m:'orange',n:'gris',t:'cyan'};
+const cou21=e=>FAM21[(e[0]==='@'?e:PI9[hexP(e)]||'.b').at(-1)]||'bleu';
 tuiles=l=>`<div class="men">${l.filter(Boolean).map(([n,s,act,i,c])=>{const e=IE[i]||(/^[a-z0-9]+$/i.test(i)?'':i);return`<button data-a="${act}" class="t-${cou21(e||'💼')}${c==='urg'?' urg':''}">${e?`<i class="ic">${px(e)}</i>`:ico(i)}<span><b>${n}</b><small>${s||''}</small></span></button>`}).join('')}</div>`;
 /* une ligne de liste montre aussi ce dont elle parle */
 const picA=(act='',b='')=>{const[k,a,c]=act.split(':');const M={post:JE,etu:EE,auto:VE,voy:OE,ani:NE,acc:CE,delit:DE_,pra:PE,conc:PE,cours:PE,biz:BE};if(M[k]?.[a])return M[k][a];if(k==='page'){if(a==='creerb')return BE[c];if(a==='exam')return EE[c];if(a==='pays')return DRA[c]}
@@ -88,5 +88,5 @@ const des21=dessine;dessine=function(){des21();if(D3.ok&&S&&!page&&S.tab==='vie'
 /* guide : une phrase, un dessin, un bouton */
 GUIDE.length=0;GUIDE.push([0,'vie','Bienvenue dans ta vie','Touche le gros bouton : tu prends un an, et il se passe des choses. Entre deux années, fais ce que tu veux.'],[3,'agir','Tout est ici','Touche un dessin pour essayer. Chaque point est une énergie : tu en as quelques-unes par an.'],[6,'monde','Le monde','Fais tourner la planète, ou ouvre ta ville.'],[9,'proches','Tes proches','Les liens baissent avec le temps. Passe voir quelqu\'un une fois par an.'],[16,'travail','Le travail','Études, emplois, entreprises : tout se construit ici.'],[18,'argent','Ton argent','Budget, épargne, maison : touche ton solde pour revenir ici.']);
 /* précharger les dessins les plus vus */
-setTimeout(()=>{const s=new Set(Object.values(SP));Object.values(TABS).forEach(t=>t[2]&&s.add(t[2]));tous21().forEach(x=>s.add(x[2]));['🎂','🎬','💶','⚙️','🔒','👉','👍','🙅','💬','❓','🤝','🎁','🏃','🧘','💞','💸'].forEach(e=>s.add(e));for(const e of s){const i=new Image;i.src=`p/${hexP(e)}.webp`}},1200);
+
 if(S||page)vue();
