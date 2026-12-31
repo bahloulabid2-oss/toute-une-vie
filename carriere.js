@@ -5,7 +5,7 @@ const STY=[['pressé','Il répond à tes mails d\'un seul mot.'],['bienveillant'
 const TALE=['rapide','minutieux','créatif','fiable','bavard','tenace'],talE=p=>FEM.has(p.n)?{minutieux:'minutieuse','créatif':'créative',bavard:'bavarde'}[p.tal]||p.tal:p.tal,maj1=t=>t?t[0].toUpperCase()+t.slice(1):t;
 const metJ=()=>S.met?.[S.job?.id]||0,cmpV=k=>k==='met'?metJ():S.cmp?.[k]||0,plusC=(k,v)=>{if(k==='met'){S.met[S.job.id]=Math.min(100,Math.round(metJ()+v*(1-metJ()/170)))}else S.cmp[k]=Math.min(100,Math.round((S.cmp[k]||0)+v*(1-(S.cmp[k]||0)/170)))};
 /* un visage qui va avec le prénom */
-const allureN=n=>allure(MIXTE.has(n)?undefined:pick(FEM.has(n)?[3,4,7]:[0,1,2,5,6]));
+const allureN=(n,s=MIXTE.has(n)?-1:FEM.has(n)?0:1)=>{let l,i=0;do l=allure();while(s>=0&&sexeDe(l)!==s&&i++<60);return l};
 const persE=(n=ri(25,60),q=pick([...PF,...PG,...PX].filter(n=>n!==S.nom&&!(S.car?.eq||[]).some(p=>p.n===n))))=>({n:q,look:allureN(q),a:ri(22,58),niv:n,mot:ri(48,78),tal:pick(TALE),u:S.ni++});
 const migre9=migre;migre=function(s){const r=migre9(s);r.cmp??={com:Math.round(r.r*.35),org:Math.round(r.c*.3),lead:Math.round((r.r+r.c)*.12)};r.met??={};r.cv??=[];if(r.job&&r.job.id!=='pol'&&!r.car){const o=S;S=r;S.met[r.job.id]??=Math.min(80,20+r.job.tot*5);neufCar();S=o}return r};
 function neufCar(){const m=Math.random()<.5;const cn=pick(m?VM:VD),rn=pick([...PF,...PG]);S.car={chef:{n:cn,look:allureN(cn),rel:ri(38,62),st:ri(0,STY.length-1),a:ri(38,60)},riv:{n:rn,look:allureN(rn),niv:ri(28,52),a:ri(24,44)},pj:null,of:[],faits:0,eq:[],te:2,neA:-1,prA:-1};S.met[S.job.id]??=Math.round(8+S.c*.12);offresP();majEq()}

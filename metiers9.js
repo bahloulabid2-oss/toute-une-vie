@@ -22,7 +22,7 @@ const bon9=()=>{const k=m9(),f=fam9(S.job.id),b={t:0,i:0,p:0,v:0,r:0,e:0};k.sp.f
 const dif9=()=>Math.min(.86,.06+nivM()*.062+(S.job.g||0)*.03);
 function plan9(){const k=m9(),J=JOB9[S.job.id];if(k.an===S.age&&k.o)return k.o;const L=mel([0,1,2].filter(i=>J.m[i])),d=dif9(),nv=nivM(),A=J.a.map((_,i)=>i).find(i=>!k.af[i]&&nv>=(i?6:3)&&(k.afA==null||S.age-k.afA>=2));k.an=S.age;k.o=L.map((i,r)=>({i,n:Math.max(.02,Math.min(.95,d+[-.14,.02,.17][r])),r}));if(A!=null&&(Math.random()<.5||k.at)){const NE=['feu','route','rush','precis','zone','circuit','pile','frotte','rythme','but','panier','echange','duel','classe','marche','gobelets','memo','tournee','champ','reflexe','code','motif','enquete','compo','langue','tri','faux','monnaie','ecoute','diag','nego','proces'],oj=[0,1,2].filter(i=>J.m[i]).sort((a,b)=>NE.indexOf(J.m[a].g)-NE.indexOf(J.m[b].g));k.o.unshift({a:A,i:oj[A%2]??0,n:Math.min(1,d+.2),r:3});k.at=0}else if(A!=null)k.at=1;return k.o}
 const jeuDe=o=>JOB9[S.job.id].m[o.i],titreDe=o=>o.a!=null?JOB9[S.job.id].a[o.a][0]:jeuDe(o).t;
-const DIFN=['Tranquille','Sérieux','Très dur','Exceptionnel'],primJ=o=>S.job.sal*[.002,.0045,.009,.03][o.r]*(1+bon9().e*.3),gainM=o=>[4,7,9,14][o.r];
+const DIFN=['Tranquille','Sérieux','Très dur','Exceptionnel'],primJ=o=>S.job.sal*[.002,.0045,.009,.03][o.r]*(1+bon9().e*.3),gainM=o=>[2.4,3.8,5.2,8.5][o.r];
 /* ===== La page « Ta journée » ===== */
 FEU.jour=k=>{if(!offre())return retour();const id=S.job.id,J=JOB9[id],m=m9(),nv=nivM(),me=S.met?.[id]||0,f=fam9(id),O=plan9(),nr=nR('tra');
  if(k==='outils')return rv9('page:jour','Tes outils','Ils servent dans toutes tes missions')+OUT[f].map((o,i)=>{const a=m.ou.includes(i),p=prixO(o);return`<button class="cb9" data-a="outil9:${i}"${a||S.e<p?' disabled':''}><i class="ic">${px(o[1])}</i><span><b>${o[0]}</b><small>${EFN[o[2]]}</small></span><em>${a?px('@check-circle.g'):eur(p)}</em></button>`}).join('');
@@ -37,7 +37,7 @@ const autres=()=>{const L=Object.entries(S.m9||{}).filter(([i,x])=>i!==S.job?.id
 A.outil9=i=>{const m=m9(),o=OUT[fam9(S.job.id)][+i],p=prixO(o);if(m.ou.includes(+i)||S.e<p)return;S.e-=p;m.ou.push(+i);pop(o[0]);SON9.bruit('caisse',.6)};
 /* ===== Jouer ===== */
 let cours=null;
-A.mission9=i=>{const O=plan9(),o=O[+i];if(!o||o.e!=null||!use9('tra'))return;const g=jeuDe(o),b=bon9(),J=JOB9[S.job.id],sk={...(HAB9[g.g]?.[g.s]||{}),k:g.s||undefined};cours=o;if(o.a!=null&&g.g==='enquete')sk.a=['Qui ment depuis le début ?','Qui était là, cette nuit-là ?'];const m={n:o.n,bo:b,sk,titre:titreDe(o),fin:(n,t)=>fini9(n,t)};if(DM[g.g]){ouvreMi(g.g,m);return}const A9=AID9[g.g];page='jour';J9.ouvre({jeu:g.g,titre:m.titre,ic:o.a!=null?'@star-four.y':A9[1],lieu:o.a!=null?J.a[o.a][1]:'',aide:A9[0],d:J9.M[g.g].d,m,fin:m.fin})};
+A.mission9=i=>{const O=plan9(),o=O[+i];if(!o||o.e!=null||!use9('tra'))return;const g=jeuDe(o),b=bon9(),J=JOB9[S.job.id],sk={...(HAB9[g.g]?.[g.s]||{}),k:g.s||undefined};cours=o;if(o.a!=null&&g.g==='enquete')sk.a=['Qui ment depuis le début ?','Qui était là, cette nuit-là ?'];const m={n:o.n,bo:b,sk,vus:m9().vu??=[],titre:titreDe(o),fin:(n,t)=>fini9(n,t)};if(DM[g.g]){ouvreMi(g.g,m);return}const A9=AID9[g.g];page='jour';J9.ouvre({jeu:g.g,titre:m.titre,ic:o.a!=null?'@star-four.y':A9[1],lieu:o.a!=null?J.a[o.a][1]:'',aide:A9[0],d:J9.M[g.g].d,m,fin:m.fin})};
 const PH9=(l,c)=>pick(l).replaceAll('{C}',S.car?.chef.n||'Le chef').replaceAll('{R}',S.car?.riv.n||'Un collègue');
 let R9=null;
 function fini9(n,t){const o=cours;cours=null;if(!o||!S?.job)return;const id=S.job.id,k=m9(),J=JOB9[id],f=fam9(id),nv0=nivM();if(!S.car)neufCar();

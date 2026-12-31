@@ -15,6 +15,8 @@ CE={casq:'🧢',bonn:'🧶',chap:'🎩',pail:'👒',ber:'🎨',fleu:'💐',sol:'
 RE={or1:'📿',perle:'🦪',bou:'💎',bag:'💍',diam:'💎',cour:'👑',mon1:'⌚',mon2:'⌚',mon3:'⌚',tab1:'🖼️',tab2:'🖼️',tab3:'🖼️',scul:'🗿',vin:'🍷',bd:'📔',guit:'🎸',mete:'☄️',dino:'🦖',snk:'👟',rolls:'🚘'},
 FE={studio:'🏢',vill:'🏡',t3:'🏢',pav:'🏠',mer:'🌊',chat:'🏰',terr:'🟩',park:'🅿️',imm:'🏘️',chalet:'🏔️',hotelp:'🏛️',ile:'🏝️'},
 DRA={fr:'🇫🇷',it:'🇮🇹',pt:'🇵🇹',ch:'🇨🇭',ca:'🇨🇦',us:'🇺🇸',ae:'🇦🇪',jp:'🇯🇵',br:'🇧🇷',sn:'🇸🇳',dz:'🇩🇿',es:'🇪🇸',de:'🇩🇪',gb:'🇬🇧',be:'🇧🇪',nl:'🇳🇱',se:'🇸🇪',no:'🇳🇴',ie:'🇮🇪',gr:'🇬🇷',pl:'🇵🇱',ma:'🇲🇦',tn:'🇹🇳',eg:'🇪🇬',ci:'🇨🇮',cm:'🇨🇲',ke:'🇰🇪',za:'🇿🇦',tr:'🇹🇷',in:'🇮🇳',cn:'🇨🇳',kr:'🇰🇷',th:'🇹🇭',vn:'🇻🇳',id:'🇮🇩',sg:'🇸🇬',au:'🇦🇺',nz:'🇳🇿',mx:'🇲🇽',ar:'🇦🇷',co:'🇨🇴'};
+/* les coups de main */
+const MIE9=['@plant.g','@translate.b','@confetti.k','@dog.m','@screwdriver.o','@gift.r','@pencil-line.y','@microphone-stage.p','@call-bell.y','@palette.p','@person-simple-run.o','@cooking-pot.o','@laptop.b','@microphone.p','@map-trifold.g','@film-slate.n','@math-operations.b','@piano-keys.n'];
 /* chaque réponse a son picto, trouvé dans ses mots : début de mot, « _ » pour une espace ou une fin de mot. Le premier qui convient gagne. */
 const MOTP=`🙅 refus dire_non declin renonc jamais_ non_ ne_pas_y_aller ne_pas_repond ne_pas_lire t_en_passer passer_ton_ pas_le_temps annul ceder_ _pas_pour ne_viens_pas ca_ne_te_regarde
 😇 avou dire_la_verite tout_dire dire_ce_que assum reconnai honnet parler_vrai dementi _la_verite tout_reconn
