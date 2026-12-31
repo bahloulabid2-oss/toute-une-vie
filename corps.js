@@ -42,7 +42,7 @@ const ROB3={rdr:['#2a2b2e'],rete:['#6d5a93','fleurs','#cfc3e6'],rdos:['#5a1a1e']
 const piece3=(x0,sl)=>{const r3=ROB3[x0.i],x=r3&&(!x0.c||TE3.includes(x0.c))?{...x0,c:mul3(r3[0],x0.c||'#ffffff'),...(x0.m==null&&r3[1]?{m:r3[1],c2:r3[2]}:{})}:x0;const v=V3(x.i);if(!v||!v[3]||v[3][0]==='@')return null;const p={id:v[3],c:v[7]===0?undefined:x.c,...v[6]};for(const k of['c2','m','l','t','n','d','tc'])if(x[k]!=null&&x[k]!=='')p[k]=x[k];if(!v[8]){delete p.m;delete p.d}if(!v[6].foot){delete p.n}return p};
 /** config 3D complète. o : {n,k (parenté), t (tenue forcée), g/m (corps), nu (pour tatouer)} */
 function cfg3(l,age,o={}){
-  const x=app(l,o),P=PEAU3[x.p]||PEAU3[3],gr=age>40?Math.min(1,(age-40-(grn(x.h+x.p)%9))/26):0,tein=x.hc>11,hc=CHC3[x.hc]?.[0]||'#3d2618',col=tein?hc:mix(hc,'#d9d6d0',Math.max(0,gr)*.95);
+  const x=app(l,o),P=PEAU3[x.p]||PEAU3[3],gr=age>42?Math.min(1,(age-42-(grn(x.h+x.p)%9))/33):0,tein=x.hc>11,hc=CHC3[x.hc]?.[0]||'#3d2618',col=tein?hc:mix(hc,'#d9d6d0',Math.max(0,gr)*.95);
   const v=tenueSure(o.t?{...x.vt,ens:null,...o.t}:x.vt,age,x.s),vet=[];
   if(o.nu&&age>=18){vet.push(...(x.s?[{id:'jean',c:'#23242a',uni:1,co:'court'}]:[{id:'brass',c:'#23242a'},{id:'jean',c:'#23242a',uni:1,co:'court'}]))}
   else{if(v.ens){const p=piece3(v.ens);p&&vet.push(p)}else{for(const k of['haut','bas']){const p=piece3(v[k]);p&&vet.push(p)}}if(age>=1.5&&!o.pieds){const p=piece3(v.ch);p&&vet.push(p)}}
@@ -50,7 +50,7 @@ function cfg3(l,age,o={}){
   const A=l.acc||{};if(age>3){const lu=x.lu||(age>=64&&grn(x.h+x.p+x.y)%3?'fines':'');if(A.yeux)ac.yeux=A.yeux==='soleil'?'soleil':'rondes';else if(lu)ac.yeux=lu}if(age>=12){if(x.pi&&age>=16)ac.pi=x.pi;if(A.ore)ac.oreilles=A.ore;if(A.cou&&['chaine','perles'].includes(A.cou))ac.cou=A.cou;if(A.main)ac.main=A.main}if(A.tete&&!ac.tete&&['casquette','bonnet'].includes(A.tete)){ac.tete=A.tete;ac.teteC='#c9302c'}
     const mq=age>=16?x.mq:0,h=age<1.5?null:x.h==='ras'?null:x.h,ras=x.h==='ras'&&age>=1.5?1:0,d={...x.d};
   return{s:x.s,age,mus:Math.min(o.m??x.mus0,age>45?1-(age-45)*.011:1),poi:o.g??(age<18?.42+(x.poi0-.46)*.8:x.poi0+Math.min(.16,Math.max(0,age-28)*.004)*(grn(x.h+x.tai)%3)/1.4),tai:x.tai,ori:P[2],peau:{f:P[0],t:x.pt||P[1]},d,yeux:YX3[x.y]?.[0]||'brown',sourc:'eyebrow'+(SC3[x.sc]||'001'),sourcC:mix(tein?'#2a1a12':hc,gr>.4?'#a29c94':'#140c08',gr>.4?.6:.38*Math.min(1,age/16)),cils:age<12?null:'eyelashes'+(x.s||age<14?'01':mq?'04':'02'),chev:h,ras,chevC:col,vet,ac,rentre:x.re||(['jupev','jupep'].includes(v.bas?.i)&&['chemise','chemf','tee','teel','teef','deb'].includes(v.haut?.i)&&!v.ens)?1:0,
-    barbe:x.barbe&&x.s&&age>=17?{t:x.barbe,c:mix(tein?'#2a1a12':hc,'#d2cec7',Math.max(0,gr)*.9)}:null,rous:x.ro,cicat:age>=8?x.ci:0,maq:mq?{levres:mq>1?(x.ml||'#b3202f'):null,trait:mq===1||mq===3?1:0,joues:mq===3?'#d9745f':null,paup:mq===3?'#8a5a6a':mq===1?'#9a7a6a':null}:null,tat:age>=18?x.tat:[],usure:o.u||0,fat:o.f||0,eclat:o.e??.5}}
+    barbe:x.barbe&&x.s&&age>=17?{t:age<20&&x.barbe!=='trois'?'ombre':x.barbe,c:mix(tein?'#2a1a12':hc,'#d2cec7',Math.max(0,gr)*.9)}:null,rous:x.ro,cicat:age>=8?x.ci:0,maq:mq?{levres:mq>1?(x.ml||'#b3202f'):null,trait:mq===1||mq===3?1:0,joues:mq===3?'#d9745f':null,paup:mq===3?'#8a5a6a':mq===1?'#9a7a6a':null}:null,tat:age>=18?x.tat:[],usure:o.u||0,fat:o.f||0,eclat:o.e??.5}}
 /* ===== Ce que la vie fait au corps ===== */
 function corpsNeuf(){return{g:null,m:null,sp:0,u:0}}
 function corpsAn(){const x=app(S.look,{n:S.nom}),c=S.cps??=corpsNeuf(),a=S.age,H=S.hab||{},sp=c.sp||0;c.g??=a<18?.42+(x.poi0-.46)*.8:x.poi0;c.m??=x.mus0;

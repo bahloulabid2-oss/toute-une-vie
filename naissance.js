@@ -41,7 +41,7 @@ Object.assign(A,{
  n9x(){NA.s??=R9()<.5?0:1;if(NA.e!=='moi'&&!NA.fait){const N=prenoms();if(!NA.nomme)nomme(pick(N.slice(0,2)),'',4)}S.look={...clone(NA.tr?.[0]||enfantDe(NA.s)),acc:{}};pose9()}});
 const nomme=(n,re,i)=>{S.nom=n;NA.nomme=1;NA.libre=0;S.nom2=i===2?pick(NA.noms?.slice(0,2)||[]):NA.noms?.[2]||pick(NA.s?MAMG:MAMF);suite('moi',re);bip(523,659,784);acteN([{q:'moi',n:'oui',t:.2},{q:'pe',n:i===0?'hausse':'coeur',t:.5},{q:'moi',n:'parle',car:40,t:1.6}])};
 /* on garde les parents et la carte de naissance ; il reste le don et la faille à retourner */
-const pose9=()=>{NA=null;delete S.nai;cv=[0];S.tir=2;page='cartes';bip(440,554)};
+const pose9=()=>{NA=null;delete S.nai;cv=[0];S.tir=S.defi||S.jr9?0:2;page='cartes';bip(440,554)};
 const nai0=A.naitre;A.naitre=()=>{if(!NA?.det)return nai0();const v=($('nom')?.value||neo.nom||'').trim();if(v)S.nom=v[0].toUpperCase()+v.slice(1);S.look={...clone(neo.look),acc:{}};S.lieu=neo.lieu;if(neo.mil!=null)S.mil=neo.mil;if(neo.tr?.length)S.tr=[...neo.tr,...TRAITS.map(x=>x[0]).filter(k=>!neo.tr.includes(k))].slice(0,2);pose9()};
 const fer0=A.fermer;A.fermer=()=>{if(page==='creer'&&NA?.det){NA.det=0;page='nais9';return}return fer0()};
 /* retirer ses cartes ne change pas l'endroit où l'on vient de naître */
