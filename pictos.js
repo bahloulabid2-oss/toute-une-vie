@@ -18,7 +18,8 @@ DRA={fr:'🇫🇷',it:'🇮🇹',pt:'🇵🇹',ch:'🇨🇭',ca:'🇨🇦',us:'�
 /* les coups de main */
 const MIE9=['@plant.g','@translate.b','@confetti.k','@dog.m','@screwdriver.o','@gift.r','@pencil-line.y','@microphone-stage.p','@call-bell.y','@palette.p','@person-simple-run.o','@cooking-pot.o','@laptop.b','@microphone.p','@map-trifold.g','@film-slate.n','@math-operations.b','@piano-keys.n'];
 /* chaque réponse a son picto, trouvé dans ses mots : début de mot, « _ » pour une espace ou une fin de mot. Le premier qui convient gagne. */
-const MOTP=`🙅 refus dire_non declin renonc jamais_ non_ ne_pas_y_aller ne_pas_repond ne_pas_lire t_en_passer passer_ton_ pas_le_temps annul ceder_ _pas_pour ne_viens_pas ca_ne_te_regarde
+const MOTP=`🐕 gratter derriere_l_oreille
+🙅 refus dire_non declin renonc jamais_ non_ ne_pas_y_aller ne_pas_repond ne_pas_lire t_en_passer passer_ton_ pas_le_temps annul ceder_ _pas_pour ne_viens_pas ca_ne_te_regarde
 😇 avou dire_la_verite tout_dire dire_ce_que assum reconnai honnet parler_vrai dementi _la_verite tout_reconn
 🙏 pardon s_excus t_excus merci_ remerci prier
 🤥 mentir nier_ accus invent enjoliv embell pretext faire_semblant faire_comme_si comme_si simul dire_que_ exager improvis trouver_une_excuse
