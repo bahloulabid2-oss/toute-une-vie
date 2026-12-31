@@ -90,4 +90,4 @@
 [data-e=ev] .ch button:not(.go) .px{color:#141c3a}[data-e=ev] .ch .p-b{--p2:#5b8cff}[data-e=ev] .ch .p-n{--p2:#a9b6d3}[data-e=ev] .ch .ind .px{opacity:1;width:20px;height:20px}
 [data-e=ev] .fx .px{color:#fff}@media(min-width:720px){[data-e=ev] .ch button:not(.go) .px,[data-e=ev] .fx .px{color:var(--ink)}}
 .pin .px{color:#141c3a!important}[data-theme=dark] .pin .p-n{--p2:#a9b6d3}
-#mo9 .px,.mi9 .px,.vol9 .px{color:#fff}
+#mo9 .px,.mi9 .px{color:#fff}

@@ -76,7 +76,8 @@ film:{b:72,k:1.3,i:['piano','violons','celli','harpe','clochette','perc'],m:q=>{
 function mesure(G,A,st,cy,s0,x,t,al){const S9=ST[st],bat=60/S9.b/2,g=GA[A.md],sw=S9.w||0,ch=A.ac[s0][x];
  const h9=d=>A.K+12*Math.floor(d/7)+g[mod(d,7)],q={st,cy,s0,x,ch,c:e=>ch[e>=4&&ch[1]!=null?1:0],s:h9,h:(d,c)=>{let m=h9(d);while(m>c+6)m-=12;while(m<c-5)m+=12;return m},v:(e,c,se)=>{const k=q.c(e);return(se?[0,2,4,h9(k+7)-h9(k+6)===1?8:6]:[0,2,4]).map(z=>q.h(k+z,c)).sort((a,b)=>a-b)},
  mel:(A.ch[s0]||[]).filter(n=>n[0]===x),ec:A.ch.A.filter(n=>n[0]===x),n:(i,m,e,d,v)=>mask&&(mask==='mel')!==!!enCh||note9(G,i,m,t+(e+(e%2===1?sw:0))*bat+al()*.011,d*bat,v*(.9+al()*.2)),f:(k,e,v)=>mask==='mel'||frappe(G,k,t+(e+(e%2===1?sw:0))*bat+al()*.006,v*(.85+al()*.3))};
- S9.m(q);if(suit&&!mask)suit(s0,x,t,bat,q.mel);return bat*8}
+ S9.m(q);if(suit&&!mask)suit(s0,x,t,bat,q.mel);if(sce)sce(q.mel.map(n=>({t:t+n[1]*bat,d:n[2]*bat,m:h9(n[3])+12,q:n[3]})));return bat*8}
+let sce=null;
 /* ===== Le chef d'orchestre ===== */
 let cou='',veu='',dep=0,air0=null,md0='',pos=null,T=0,pause=0,tour=0,ec9='',force='',gr0=0,air2=null;const LA={},PM={};
 const NIV=[0,.35,.7,1.15],niv=k=>son?NIV[REG[k]??2]:0;
@@ -106,7 +107,10 @@ function vagues(n){for(const k in LA){const c=LA[k];if(c.m&&c.g)c.g.gain.setTarg
 let gb9=null;
 function bruit(k,v=1,p=0,am){if(!X||X.state!=='running'||!niv(am?'va':'vb'))return;const n=TB?.u[k]?'ui':TB?.v[k]?'vie':'';if(!n)return;const E=B[n];if(!E){charge(n);return}const q=TB[n==='ui'?'u':'v'][k],s=X.createBufferSource(),g=X.createGain(),w=place(X,p);s.buffer=E.b;g.gain.value=v*q[2];s.connect(g);g.connect(w);w.connect(am?G.am:G.br);if(n==='vie'&&!am){if(gb9){const o=gb9,t=X.currentTime;o.g.gain.setTargetAtTime(0,t,.05);try{o.s.stop(t+.3)}catch{}}gb9={s,g}}s.start(X.currentTime+.005,E.o+q[0],q[1]);s.onended=()=>{w.disconnect();if(gb9?.s===s)gb9=null}}
 /** les petites notes des boutons : dans le ton de ta musique */
-function mel(f){if(!X||X.state!=='running'||!B.marimba||!TB)return false;if(!niv('vb'))return true;const A=air0||air(S?.gr||2026,'maj'),g=GA[A.md],n=f.length,up=f[n-1]>=f[0],L=n===1?[f[0]<300?-3:f[0]>620?4:0]:up?[0,2,4,7,9,11].slice(0,n):[4,2,0,-1,-3,-5].slice(0,n),t=X.currentTime+.005,v=niv('vb');G.nb??=(()=>{const x=X.createGain();x.gain.value=1;x.connect(G.br);return x})();L.forEach((d,i)=>{const m=A.K+12+12*Math.floor(d/7)+g[mod(d,7)];for(const[ins,vv]of n>2&&up&&B.clochette?[['marimba',.25],['clochette',.1]]:[['marimba',.25]])uneN(ins,m+(ins==='clochette'?12:0),t+i*.085,vv*(n===1?.55:1))});return true}
+function mel(f){if(!X||X.state!=='running'||!B.marimba||!TB)return false;if(!niv('vb'))return true;const A=air0||air(S?.gr||2026,'maj'),g=GA[A.md],n=f.length,up=f[n-1]>=f[0],L=n===1?[f[0]<300?-3:f[0]>620?4:0]:up?[0,2,4,7,9,11].slice(0,n):[4,2,0,-1,-3,-5].slice(0,n),t=X.currentTime+.005,v=niv('vb');nb9();L.forEach((d,i)=>{const m=A.K+12+12*Math.floor(d/7)+g[mod(d,7)];for(const[ins,vv]of n>2&&up&&B.clochette?[['marimba',.25],['clochette',.1]]:[['marimba',.25]])uneN(ins,m+(ins==='clochette'?12:0),t+i*.085,vv*(n===1?.55:1))});return true}
+const nb9=()=>G.nb??=(()=>{const x=X.createGain();x.gain.value=1;x.connect(G.br);return x})();
+/** une note jouée par le joueur */
+function touche(m,v=.6,ins='marimba'){if(!X||X.state!=='running'||!TB||!niv('vb'))return;if(!B[ins]){charge(ins);ins='marimba';if(!B[ins])return}nb9();uneN(ins,m,X.currentTime+.003,v)}
 function uneN(n,m,t,v){const E=B[n],L=TB.i[n];let k=0;for(let i=1;i<L.length;i++)if(Math.abs(L[i][0]-m)<Math.abs(L[k][0]-m))k=i;const[n0,st,len,gk]=L[k],s=X.createBufferSource(),g=X.createGain();s.buffer=E.b;s.playbackRate.value=2**((m-n0)/12);g.gain.value=v*Math.min(1.5,gk);s.connect(g);g.connect(G.nb);s.start(t,E.o+st,len);s.onended=()=>g.disconnect()}
 /* ===== Marche, arrêt, volume ===== */
 function volumes(){if(!G)return;const t=X.currentTime;G.mu.gain.setTargetAtTime(niv('vm')*.95,t,.07);G.am.gain.setTargetAtTime(niv('va')*.75,t,.07);G.br.gain.setTargetAtTime(niv('vb')*1.6,t,.02);lc=lc&&niv('va')?lc:'';lieu9()}
@@ -119,11 +123,15 @@ addEventListener('pagehide',()=>{X?.suspend?.();muet?.pause()});
 document.addEventListener('visibilitychange',()=>{if(!X)return;if(document.hidden){X.suspend?.();muet?.pause()}else if(son){seance();X.resume?.().catch(()=>{})}});
 /** joue un arrangement à la demande (page « Ta musique », générique) ; rend la fonction d'arrêt */
 function joue(st,md,gr){reveil();force={st,gr,md:md||ST[st].md||'maj'};if(cou)silence9(.25);cou=veu=ec9='';pos=null;pause=0;tour=dep=-99;const f=force;tic();return()=>{if(force!==f)return;force='';silence9(.25);cou=veu=ec9='';pos=null;pause=0;tour=dep=-99}}
+/** scène : l'accompagnement joue, la mélodie est au joueur. f reçoit les notes de chaque mesure un peu à l'avance ; rend {stop,h} (h : l'horloge) */
+function scene(st,gr,f){reveil();if(X&&X.state==='running'&&niv('vm')){mask='acc';sce=f;const z=joue(st,ST[st].md||'maj',gr);return{h:()=>X.currentTime,stop(){sce=null;mask='';z()}}}
+ const A=air(gr,ST[st].md||'maj'),g=GA[A.md],bat=60/ST[st].b/2,t0=performance.now()/1000,L=[];let t=t0+1;for(let c=0;c<3;c++)for(const s0 of FORME)for(let x=0;x<(LON[s0]||4);x++){L.push([t,(A.ch[s0]||[]).filter(n=>n[0]===x)]);t+=bat*8}
+ const id=setInterval(()=>{const n=performance.now()/1000;while(L.length&&L[0][0]<n+1.8){const[a,m]=L.shift();f(m.map(q=>({t:a+q[1]*bat,d:q[2]*bat,m:A.K+12+12*Math.floor(q[3]/7)+g[mod(q[3],7)],q:q[3]})))}},120);return{h:()=>performance.now()/1000,stop(){clearInterval(id)}}}
 /** rendu hors ligne, pour les tests : 1 cycle d'un arrangement */
 async function rend(gr,st,md,cy=1,mk='',sr=32000){mask=mk;TB??=await(await fetch('son/m.json')).json();const o0=X;X??=new OfflineAudioContext(1,1,24000);await Promise.all(ST[st].i.map(charge));X=o0;const A=air(gr,md),al=alea(5);let d=0;for(let c=0;c<cy;c++)for(const s of FORME)d+=(LON[s]||4)*60/ST[st].b*4;const O=new OfflineAudioContext(2,Math.ceil((d+3)*sr),sr),g=graphe(O);g.mu.gain.value=NIV[2]*.95;let t=.1;for(let c=0;c<cy;c++)for(const s of FORME)for(let x=0;x<(LON[s]||4);x++)t+=mesure(g,A,st,c,s,x,t,al);mask='';return O.startRendering()}
 /** pour les tests : une gamme jouée par un instrument */
 async function gamme(n,L){TB??=await(await fetch('son/m.json')).json();const o0=X;X??=new OfflineAudioContext(1,1,24000);await charge(n);X=o0;const O=new OfflineAudioContext(2,L.length*32000,32000),g=graphe(O);g.mu.gain.value=.7;g.V.disconnect();L.forEach((m,i)=>n==='perc'?frappe(g,m,i+.1,1):note9(g,n,m,i+.1,.7,.7));return O.startRendering()}
-return{seance,get sortie(){return G?.M},tampon:n=>B[n]?.b,gamme,reveil,charge,bruit,mel,lieu9,volumes,joue,rend,air,ST,TONS,ages,lieuS,LX,get etat(){return{notes:G?.S.size,st:cou,md:md0,ec:X?.state,B:Object.keys(B),LA:Object.keys(LA),lc,pos,T,t:X?.currentTime,pause}},get horloge(){return X?.currentTime||0},set suivi(f){suit=f}}})();
+return{seance,get sortie(){return G?.M},tampon:n=>B[n]?.b,gamme,reveil,charge,bruit,mel,lieu9,volumes,joue,scene,touche,rend,air,ST,TONS,ages,lieuS,LX,get etat(){return{notes:G?.S.size,st:cou,md:md0,ec:X?.state,B:Object.keys(B),LA:Object.keys(LA),lc,pos,T,t:X?.currentTime,pause}},get horloge(){return X?.currentTime||0},set suivi(f){suit=f}}})();
 
 /* ===== Branchements dans le jeu ===== */
 {const b0=bip;bip=function(...f){if(son&&!SON9.mel(f))b0(...f)}}
