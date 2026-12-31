@@ -25,13 +25,16 @@ let gK='',gV=0;function gMoi(){if(!S?.look)return 5;const k=JSON.stringify([S.lo
 /* ===== Le cadre ===== */
 let E=null;const M={};
 const se=t=>{const s=Math.max(0,Math.ceil(t));return s};
+/* tes records, gardés d'une vie à l'autre : [mot, unité] */
+const RE9={rush:'servis',monnaie:'clients',tri:'bien triés',reflexe:'touchés',pile:'étages',panier:'paniers',route:'étoiles',zone:'%',classe:'%'};let recs;try{recs=JSON.parse(localStorage.getItem('tuv-rec9')||'{}')}catch{recs={}}
+const recT=j=>recs[j]?`Ton record : ${recs[j]} ${RE9[j]}`:'',noteRec=(j,t)=>{const v=parseInt(t);if(!RE9[j]||!(v>0)||v<=(recs[j]||0))return'';const av=recs[j];recs[j]=v;try{localStorage.setItem('tuv-rec9',JSON.stringify(recs))}catch{}return av?`Nouveau record : ${v} ${RE9[j]}`:''};
 /** o : {jeu, titre, ic, aide, d (durée), m (mission), fin(note)} */
-function ouvre(o){ferme();teintes();const D=document.createElement('div');D.id='jeu9';D.innerHTML=`<header><button class="fx9" aria-label="Abandonner"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>${esc(o.titre)}</b><span class="po9"></span></header><div class="tp9"><i></i></div><div class="ar9"><canvas></canvas><div class="dm9"></div></div><div class="db9"><i class="ic">${px(o.ic)}</i><h2>${esc(o.titre)}</h2>${o.lieu?`<small>${esc(o.lieu)}</small>`:''}<p>${esc(o.aide)}</p><button class="go">C'est parti</button></div>`;document.body.append(D);
+function ouvre(o){ferme();teintes();const D=document.createElement('div');D.id='jeu9';D.innerHTML=`<header><button class="fx9" aria-label="Abandonner"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>${esc(o.titre)}</b><span class="po9"></span></header><div class="tp9"><i></i></div><div class="ar9"><canvas></canvas><div class="dm9"></div></div><div class="db9"><i class="ic">${px(o.ic)}</i><h2>${esc(o.titre)}</h2>${o.lieu?`<small>${esc(o.lieu)}</small>`:''}<p>${esc(o.aide)}</p><button class="go">C'est parti</button>${recT(o.jeu)?`<em>${recT(o.jeu)}</em>`:''}</div>`;document.body.append(D);
  const cv=D.querySelector('canvas'),x=cv.getContext('2d'),q=s=>D.querySelector(s);E={D,o,raf:0,fini:0};const e=E;
  const k={x,cv,W:0,H:0,m:o.m,n:o.m.n,bo:o.m.bo,t:0,T:o.d?o.d*(1+(o.d?o.m.bo.t*.12:0)):0,dom:q('.dm9'),C,ic,rr,ro,tx,tet,fl:[],se:0,ga:0,arret:0,
   pts(t){const p=q('.po9');if(p.textContent!==String(t)){p.textContent=t;p.classList.remove('bo9');void p.offsetWidth;p.classList.add('bo9')}},
   dit(t,a,b,c=C.enc,s=20){k.fl.push({t,a,b,c,s,v:0})},secoue(v=1){k.se=v;tic9?.(2)},bien(a,b,t){SON9.bruit('etoile',.55);tic9?.(1);if(t)k.dit(t,a??k.W/2,b??k.H*.4,C.g)},mal(a,b,t){SON9.bruit('refus',.6);k.secoue(.8);if(t)k.dit(t,a??k.W/2,b??k.H*.4,C.r)},
-  fin(n,x2){if(e.fini)return;e.fini=1;e.note=Math.max(0,Math.min(1,+n||0));e.x2=x2;k.arret=1;D.classList.add('fi9');SON9.bruit(e.note>=.4?'fanion':'refus',.8);setTimeout(()=>{if(E===e){try{J?.ferme?.()}catch{}ferme();o.fin(e.note,x2)}},e.vite?0:900)}};
+  fin(n,x2){if(e.fini)return;e.fini=1;e.note=Math.max(0,Math.min(1,+n||0));e.x2=x2;k.arret=1;J9.rec=e.note>=.4?noteRec(o.jeu,q('.po9').textContent):'';D.classList.add('fi9');SON9.bruit(e.note>=.4?'fanion':'refus',.8);setTimeout(()=>{if(E===e){try{J?.ferme?.()}catch{}ferme();o.fin(e.note,x2)}},e.vite?0:900)}};
  let J=null;e.k=k;
  const taille=()=>{const b=q('.ar9').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);k.W=b.width;k.H=b.height;k.d=d;cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d);J?.taille?.()};e.taille=taille;addEventListener('resize',taille);
  let der=0;const tour=n=>{if(E!==e)return;e.raf=requestAnimationFrame(tour);const dt=Math.min(.05,(n-der)/1000||.016);der=n;if(document.hidden)return;pas(dt)};
@@ -39,7 +42,7 @@ function ouvre(o){ferme();teintes();const D=document.createElement('div');D.id='
   x.setTransform(k.d,0,0,k.d,0,0);x.clearRect(0,0,k.W,k.H);x.save();if(k.se>.01){x.translate((Math.random()-.5)*12*k.se,(Math.random()-.5)*10*k.se);k.se*=.86}J?.dessine?.(x);x.restore();
   for(const f of k.fl){f.v+=dt;x.globalAlpha=Math.max(0,1-f.v*1.1);tx(x,f.t,f.a,f.b-f.v*46,f.s*(1+Math.min(.25,f.v)*.7),f.c,850)}x.globalAlpha=1;k.fl=k.fl.filter(f=>f.v<.9)};
  const pt=(t,v)=>{if(!J||k.arret)return;const b=cv.getBoundingClientRect();J.doigt?.(t,v.clientX-b.left,v.clientY-b.top,v.pointerId)};
- cv.addEventListener('pointerdown',v=>{try{cv.setPointerCapture(v.pointerId)}catch{}pt('d',v)});cv.addEventListener('pointermove',v=>pt('m',v));cv.addEventListener('pointerup',v=>pt('u',v));cv.addEventListener('pointercancel',v=>pt('u',v));
+ cv.addEventListener('touchstart',v=>{if(v.cancelable)v.preventDefault()},{passive:false});cv.addEventListener('pointerdown',v=>{try{cv.setPointerCapture(v.pointerId)}catch{}pt('d',v)});cv.addEventListener('pointermove',v=>pt('m',v));cv.addEventListener('pointerup',v=>pt('u',v));cv.addEventListener('pointercancel',v=>pt('u',v));
  e.demarre=()=>{if(J)return;q('.db9').remove();D.classList.add('on9');taille();J=M[o.jeu].jeu(k,o.m);e.J=J;if(!k.T)q('.tp9').hidden=true;SON9.bruit('sifflet',.0);SON9.bruit('whoosh',.5)};
  q('.go').onclick=e.demarre;q('.fx9').onclick=()=>{if(J&&!e.fini&&k.t>3&&!e.sur){e.sur=1;pop('Touche encore pour abandonner la mission');setTimeout(()=>e.sur=0,2500);return}J?.ferme?.();ferme();o.fin(null)};
  try{T3?.visible?.(false)}catch{}taille();e.raf=requestAnimationFrame(tour);SON9.bruit('ouvre',.5)}
