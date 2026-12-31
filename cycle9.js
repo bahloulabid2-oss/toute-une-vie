@@ -5,6 +5,7 @@ const nomP=p=>p.k==='mere'?'maman':p.k==='pere'?'papa':p.n,mt=(l,ic,...z)=>Objec
 /* ---------- une scène montée à la main */
 let der='';
 function scn(k,o,b=70){T3.monte($('scene'));T3.surPeau(null);T3.S.haut=0;T3.S.cin=1;T3.S.nb='';T3.S.retour=1;T3.S.plein=1;T3.S.rap=1;T3.S.bas=innerWidth<720?Math.max(120,Math.min($('scene').clientHeight*.62,$('panel').offsetHeight-b)):20;$('art').innerHTML='';$('pins')?.remove();$('equ')?.remove();$('meteo').innerHTML='';$('meteo').dataset.s='';T3.decor({...o,vif:false,net:der!==k});der=k;cle3='C9'+k}
+globalThis.scn9=scn;
 const joue=(L,t=150)=>{if(D3.ok&&!REG.calme)setTimeout(()=>{try{T3.joue(L)}catch{}},t)};
 /* ---------- la naissance de ton enfant : cette fois, la grande tête, c'est toi */
 const pool=s=>BB.filter(n=>(MIXTE.has(n)||(FEM.has(n)?0:1)===s)&&n!==S.nom&&!S.P.some(p=>p.n===n)).sort(()=>Math.random()-.5);
