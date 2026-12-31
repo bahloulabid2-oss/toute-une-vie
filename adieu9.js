@@ -102,5 +102,7 @@ const clot=()=>{const k=S.jr9;if(!k)return null;const E=etJ(),b=butJ(k);if(!E.h[
 const jourFin=()=>{const f=clot();if(!f)return'';const k=S.jr9,b=butJ(k),moi=f.g===S.gr+S.nom,ok=b[3](S);return`<div class="bu9 fait">${ET(moi?f.e:etoiles(S,ok))}<p><small>Défi du ${beauJ(k)}. ${b[1]}</small><b>${ok?'But atteint':'But manqué'} : ${b[4](S)}</b></p></div>${moi?'<div class="ch"><button data-a="jr9p">Envoyer mon résultat du jour</button></div>':''}`};
 /* l'écran titre : le défi à la place du bouton « Au hasard », puisque naître l'est déjà */
 const acc0=FEU.accueil;FEU.accueil=()=>acc0().replace('<button data-a="hasard">Au hasard</button>',`<button data-a="page:jour9"${etJ().h[jj()]?'':' class="nou9"'}>Défi du jour</button>`);
+/* une année ne déborde jamais : quatre scènes au plus, les imprévus de trop passent leur tour */
+const anQ=annee;annee=function(...z){const r=anQ.apply(this,z);try{if(S&&!S.fin&&S.q.length>4)for(let i=S.q.length-1;i>0&&S.q.length>4;i--)if(S.q[i].d==='ev')S.q.splice(i,1)}catch{}return r};
 if(S||page)vue();
 })();
