@@ -51,3 +51,8 @@
 @media(min-width:720px){.k9on #panel{height:auto!important}.k9g:not(.q4){grid-template-columns:repeat(4,minmax(0,1fr))}#k9s{inset:18px 46px auto 18px}}
 @media(max-width:350px){.k9g.q4{grid-template-columns:repeat(3,minmax(0,1fr))}.k9s{gap:6px}.k9s button,.k9s.cp button{padding:0 9px;font-size:calc(14px*var(--zt))!important}.k9se button{font-size:calc(14.5px*var(--zt))}.k9se .px{width:24px;height:24px}.k9n button{min-width:62px}.k9f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.k9ai svg{animation:none}}
+
+/* les couleurs de cheveux tiennent sur une ligne : on voit les coupes tout de suite */
+.k9ln .k9co{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:4px 18px;scroll-padding:18px}.k9ln .k9co::-webkit-scrollbar{display:none}.k9ln .k9co button{flex:none}.k9ln .k9s{margin:4px 0 8px}
+@media(max-width:719px){.k9g.k9hz{grid-template-columns:none!important;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:104px;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding:4px 18px 8px}.k9hz::-webkit-scrollbar{display:none}}
+.k9ln .k9s{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.k9ln .k9s::-webkit-scrollbar{display:none}.k9ln .k9s button{flex:none}
