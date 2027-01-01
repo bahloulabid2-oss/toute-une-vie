@@ -3,10 +3,11 @@ const ST={m:'Moral',s:'Santé',c:'Cerveau',r:'Charme'},TAL={mus:'Musique',spo:'S
 const PF=['Inès','Léa','Fatou','Manon','Nour','Chloé','Jade','Aya','Louise','Sarah','Mei','Lina','Zoé','Clara','Rose','Anouk'],PG=['Yanis','Hugo','Karim','Lucas','Malo','Bilal','Enzo','Tom','Moussa','Rayan','Paul','Théodore','Ilan','Nino','Adam','Jules'],PX=['Camille','Sacha','Lou','Noa','Alix','Charlie'];
 const VM=['Nathalie','Samira','Valérie','Isabelle','Fatima','Sophie','Céline','Aïcha'],VD=['Philippe','Mourad','Laurent','Thierry','Stéphane','Omar','Bruno','Pascal'],BB=['Milo','Lila','Gabin','Alma','Sohan','Iris','Léon','Maya','Noé','Assia','Marius','Romy','Elio','Inaya','Nina','Yasmine','Ambre','Zélie','Kadi','Linh','Sirine','Margaux','Naïma','Suzanne','Adam','Ilyès','Malo','Moussa','Rayan','Côme','Tiago','Minh','Naël','Basile','Ismaël','Tom','Sacha','Eden','Lou'],ANI={chien:['Biscuit','Patate','Jean-Claude'],chat:['Moustache','Ministre','Pistache'],poule:['Simone','Nugget','Colette']};
 const pick=a=>a[Math.random()*a.length|0],rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),cl=v=>Math.max(0,Math.min(100,Math.round(v)));
-const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),eur=n=>Math.round(n).toLocaleString('fr-FR')+' €',sg=n=>(n>0?'+':'−')+Math.abs(Math.round(n)).toLocaleString('fr-FR');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),eur=n=>window.mon9?mon9(n):Math.round(n).toLocaleString('fr-FR')+' €',sg=n=>(n>0?'+':'−')+Math.abs(Math.round(n)).toLocaleString('fr-FR');
 let S=null;
 const viv=k=>S.P.filter(p=>p.k===k&&p.v),un=k=>k==='ami'?viv(k).find(p=>!FEM.has(p.n))||viv(k)[0]:viv(k)[0],amiF=t=>/\{A\}/.test(t)&&FEM.has(un('ami')?.n)&&/(^|[^\p{L}])(il|lui|seul|content|prêt|assis)(?=[^\p{L}]|$)/iu.test(t),par=i=>S.P.find(p=>p.i===i);
-const allure=(t=pick([0,1,2,3,4,5,6,7]))=>{const f=[3,4,7].includes(t),l={t,h:f?pick([0,1,4,9,10,11,17,2,6]):ri(0,14),c:f?ri(0,1):pick([0,1,1,2,2,3,4,7,6]),v:pick([0,1,2,3,4,5,8,9,11]),b:0};return traitsHasard(l)};
+const origP=()=>S?.ori?.p||'fr',chezO=()=>(S?.pays||'fr')===origP();
+const allure=t=>{const l=allB9(t);return window.teint9?teint9(l,t):l},allB9=(t=pick([0,1,2,3,4,5,6,7]))=>{const f=[3,4,7].includes(t),l={t,h:f?pick([0,1,4,9,10,11,17,2,6]):ri(0,14),c:f?ri(0,1):pick([0,1,1,2,2,3,4,7,6]),v:pick([0,1,2,3,4,5,8,9,11]),b:0};return traitsHasard(l)};
 /* personne ne porte ton prénom, ni celui d'un autre proche */
 function gens(k,n,a,rel,look){if(k!=='enfant'&&k!=='animal'&&(n===S.nom||S.P.some(q=>q.v&&q.n===n))){const L=(k==='mere'?VM:k==='pere'?VD:PF.includes(n)?PF:PG.includes(n)?PG:[n]).filter(x=>x!==S.nom&&!S.P.some(q=>q.n===x));if(L.length)n=pick(L)}const p={i:S.ni++,k,n,a,rel,look:look||allure(),v:1,y:-1};S.P.push(p);return p}
 const epargne=s=>Object.values(s.pl).reduce((a,b)=>a+b,0),immo=s=>s.biens.reduce((t,b)=>t+b.val-(b.reste||0),0);
@@ -16,7 +17,7 @@ const job=()=>S.job&&(S.job.id==='pol'?['pol',['Conseil municipal','À la mairie
 function statut(){if(S.job)return'job';if(S.pris>0)return'taule';if(moiBoites().length)return'boite';if(S.edu.cur)return'etu';if(S.f.retraite!=null)return'retraite';return S.age<3?'bebe':S.age<11?'ecole':S.age<15?'college':S.age<18?'lycee':'rien'}
 function titreJob(){const s=statut();return s==='job'?job()[1]:s==='taule'?'En prison':s==='boite'?`À son compte, ${moiBoites()[0].nom}`:s==='etu'?ETU.find(e=>e[0]===S.edu.cur.id)[1]:{bebe:'En couche-culotte',ecole:S.age<6?'En maternelle':'En primaire',college:'Au collège',lycee:'Au lycée',retraite:'À la retraite',rien:S.boites.length?'À la tête du groupe':fortune(S)>5e5?'Vit de ses rentes':'En recherche'}[s]}
 function naitre(o){S={v:1,nom:o.nom,look:o.look,lieu:o.lieu,age:0,m:ri(60,80),s:ri(65,90),c:ri(35,65),r:ri(35,65),e:0,f:{},vu:[],log:[],P:[],ni:1,edu:{n:0,d:[],cur:null},job:null,biz:null,loc:null,biens:[],pl:{liv:0,bou:0,cry:0},sk:{},en:3,q:[],res:null,hist:[],gen:o.gen||1,ach:[],B:pick(PX),fin:0,back:0,gr:o.gr??(Math.random()*2147483647|0),an0:o.an0??new Date().getFullYear(),voie:o.voie,cok:0};
- if(o.tr?.length)S.tr=[...o.tr,...TRAITS.map(x=>x[0]).filter(k=>!o.tr.includes(k)).sort(()=>Math.random()-.5)].slice(0,2);if(o.mil!=null){S.mil=o.mil;if(!o.mil){S.c=cl(S.c+7);S.r=cl(S.r+7)}}migre(S);tirage(S);const t=o.look.t,v=x=>teinteProche(x,ri(-1,1));
+ if(o.tr?.length)S.tr=[...o.tr,...TRAITS.map(x=>x[0]).filter(k=>!o.tr.includes(k)).sort(()=>Math.random()-.5)].slice(0,2);if(o.mil!=null){S.mil=o.mil;if(!o.mil){S.c=cl(S.c+7);S.r=cl(S.r+7)}}migre(S);window.orig9?.(S,o);tirage(S);const t=o.look.t,v=x=>teinteProche(x,ri(-1,1));
  if(o.parents)o.parents.forEach(p=>gens(p.k,p.n,p.a,80,p.look));else{gens('mere',pick(VM),ri(23,36),ri(65,90),{...allure(v(t)),h:pick([2,3,5,1,7,8,12]),b:0});gens('pere',pick(VD),ri(25,40),ri(60,90),{...allure(v(t)),h:pick([0,1,6,11,14]),b:ri(0,5)});
   if(Math.random()<.65){const g=Math.random()<.5;gens('frat',pick(g?PF:PG),ri(1,6),ri(50,75),{...allure(v(t)),h:g?2:0})}}
  return S}
@@ -92,7 +93,7 @@ function quitte(p){const c=p.mar?Math.max(0,Math.round(S.e*.35)):0;S.e-=c;p.k='e
 /* Choix */
 const pick2=(n,l)=>l[n%l.length];
 function ferme(b){S.boites=S.boites.filter(x=>x!==b);const v=Math.max(0,Math.round(b.cap*.25-b.det*.4));S.e+=v;note(`${b.nom} ferme ses portes après ${b.ans} an${b.ans>1?'s':''}.`,'cle');return['Tu éteins la lumière, tu gardes la clé. On apprend plus d\'une porte qui ferme, paraît-il.',[['Argent',v,' €'],...applique('m-12 c4')]]}
-const cond=e=>S.age>=e.lo&&S.age<=e.hi&&!S.vu.includes(e.id)&&(!e.j||e.j===statut())&&(!e.cat||(S.job&&FAM[S.job.id]===e.cat&&S.job.tot>0))&&(!e.si||e.si(S))&&(!e.f||(e.f in S.f&&S.f[e.f]<S.age))&&(!e.n||!e.n.split(' ').some(k=>k in S.f))&&(!e.solo||!un('couple'))&&lies(e);
+const cond=e=>(!window.ici9||ici9(e))&&S.age>=e.lo&&S.age<=e.hi&&!S.vu.includes(e.id)&&(!e.j||e.j===statut())&&(!e.cat||(S.job&&FAM[S.job.id]===e.cat&&S.job.tot>0))&&(!e.si||e.si(S))&&(!e.f||(e.f in S.f&&S.f[e.f]<S.age))&&(!e.n||!e.n.split(' ').some(k=>k in S.f))&&(!e.solo||!un('couple'))&&lies(e);
 function lies(e){const t=JSON.stringify([e.t,e.c]);for(const k of'AMDF')if(t.includes(`{${k}}`)&&!un(LIEN[k]))return 0;if(amiF(t))return 0;if(t.includes('{P}')&&(!un('couple')||S.age<20))return 0;
  if(e.ek||t.includes('{E}'))return viv('enfant').some(p=>!e.ek||(p.a>=e.ek[0]&&p.a<=e.ek[1]));return 1}
 const CLES={mater:1,cp:1,sixieme:1,brevet:1,bac:1};
@@ -102,9 +103,9 @@ function pension(){return Math.max(11400,Math.round((S.moy||17000)*Math.min(.62,
 function choisir(i,roll=Math.random()){const q=S.q.shift(),D=DLG[q.d](q),c=D.c[i];let r,apres,okE,fxE;delete S.resP;
  if(D.ev?.ek||q.eE)S.eE=q.eE||S.eE;
  if(typeof c[1]==='function')r=c[1]();else{let fx=c[1],t=c[2];let ok=true;if(c.length>3){ok=roll<chance(c);[fx,t]=ok?[c[2],c[3]]:[c[4],c[5]];okE=ok}fxE=fx;apres=()=>c.apres?.(ok);
-  const tt=mots(t);r=[tt,applique(fx)]}
+  if(t==null)window.VIDE9=`${q?.d||''} | ${c[0]} | ${c.length} | ${c[1]}`;const tt=mots(t??'');r=[tt,applique(fx||'')]}
  if(D.ev){memoEv(D.ev,i,okE,fxE);valEv(c[0])}if(D.disc||D.echo||D.arcP)S.resP=D.disc||D.echo||D.arcP;if(D.k&&!D.neutre)S.back++;if(D.ev?.id==='bac'&&S.f.bac!=null)S.edu.n=Math.max(1,S.edu.n);
- if(r){S.res={t:mots(r[0]),d:r[1],w:D.w};if(D.ev)note(`${c[0]}. ${r[0]}`,D.k?'back':'ev');else if(D.log)note(D.log==='dest'?`${D.k.split(',')[0]}. ${r[0]}`:`${c[0]}. ${r[0]}`,D.log)}apres?.();if(S.apD){const f=S.apD;delete S.apD;f()}succes()}
+ if(r&&r[0]==null){window.VIDE9=`${q?.d||q?.k||''} | ${c[0]}`;r=null}if(r){S.res={t:mots(r[0]),d:r[1],w:D.w};if(D.ev)note(`${c[0]}. ${r[0]}`,D.k?'back':'ev');else if(D.log)note(D.log==='dest'?`${D.k.split(',')[0]}. ${r[0]}`:`${c[0]}. ${r[0]}`,D.log)}apres?.();if(S.apD){const f=S.apD;delete S.apD;f()}succes()}
 function dire(t,d=[],w='parc'){S.res={t:mots(t),d,w};succes()}
 /* Une année */
 function annee(){S.actA=0;poseCartes();
@@ -160,7 +161,7 @@ function ruban(){const f=fortune(S),e=S.P.filter(p=>p.k==='enfant'),T=[[S.age>=1
 /* droits de succession : les très grandes fortunes partent surtout aux impôts et à la fondation de famille */
 function heritage(h){let r=0,b=0;for(const[m,k]of[[1e5,1],[5.5e5,.8],[1.8e6,.6],[1e7,.55],[1e8,.1],[1e15,.001]]){if(h>b)r+=(Math.min(h,m)-b)*k;b=m}return Math.round(r)}
 function releve(i){const o=S,p=par(i),part=o.test?.mode==='asso'?.5:1,nk=Math.max(1,viv('enfant').length),h=Math.max(0,Math.round(o.test?.mode==='un'?fortune(o)*(o.test.i===i?(nk>1?.7:1):.3/Math.max(1,nk-1)):fortune(o)*part/nk)),leg=o.boites.filter(b=>b.dir.i===i),cp=un('couple'),fr=viv('enfant').filter(x=>x.i!==i),gen=o.gen+1,rg=o.age;
- const n=naitre({nom:p.n,look:{...p.look,b:0},lieu:o.lieu,gen,an0:(o.an0||2026)+o.age-p.a,voie:o.voie,parents:cp?[{k:'mere',n:cp.n,a:cp.a,look:cp.look}]:[]});
+ const n=naitre({nom:p.n,look:{...p.look,b:0},lieu:o.lieu,ori:o.ori?{p:o.pays||'fr',v:o.pays===o.ori.p?o.ori.v:'',p2:o.pays!==o.ori.p?o.ori.p:''}:(o.pays||'fr')!=='fr'&&OR9[o.pays]?{p:o.pays,v:'',p2:'fr'}:{p:'fr',v:'',old:1},nat:o.nat,gen,an0:(o.an0||2026)+o.age-p.a,voie:o.voie,parents:cp?[{k:'mere',n:cp.n,a:cp.a,look:cp.look}]:[]});
  n.cok=1;n.circ=null;n.her=o.don&&Math.random()<.4?1:0;if(n.her)n.don=o.don;n.rev=1;n.mo={...o.mo};n.mv2=[...o.mv2];n.nw=[...o.nw];n.lig=[...(o.lig||[]),{nom:o.nom,age:o.age,t:ruban2(o),l:o.look}].slice(-8);n.dz=null;n.age=p.a;destinsDe(n);n.e=heritage(h);n.idx=o.idx;n.tx=o.tx;n.act=o.act;n.pays=o.pays;if(leg.length){n.boites=leg.map(b=>({...b,dir:'moi'})).slice(0,1);n.boites.push(...leg.slice(1).map(b=>({...b,dir:directeur(1)})));n.boites.forEach(b=>{if(b.dir!=='moi')b.dir.sal=salDir(b,b.dir)});n.e=Math.max(0,n.e-Math.round(groupe(n)))}n.ni=o.ni+1;fr.forEach(f=>gens('frat',f.n,f.a,60,f.look));gens('ami',pick(PG),p.a,60);n.vu=EV.filter(e=>e.hi<p.a).map(e=>e.id).concat(Object.keys(CLES).filter(k=>EV.find(e=>e.id===k).hi<=p.a));
  n.c=ri(45,75);n.r=ri(45,75);n.s=cl(92-p.a*.5);if(p.a>=18){n.f.bac=18;n.edu.n=1;if(p.a>=23){const x=pick(ETU.filter(e=>e[5]));n.edu.n=x[3];n.edu.d=[x[4]];n.loc='l2';const c=JOB.filter(j=>!pourquoiPas(j)&&!j[6]&&j[2]===n.edu.n);if(c.length)embauche(pick(c)[0],Math.min(3,(p.a-23)/7|0))}}
  n.hist=Array(p.a+1).fill(null);n.hist[p.a]=n.m;note(`${o.nom} t'a tout appris, pendant ${rg-(rg-p.a)} ans. À toi de jouer. Héritage, une fois les impôts passés : ${eur(heritage(h))}.`,'cle');heriteV(o,p);succes();n.neuf=n.neuf.filter(x=>x==='La relève')}

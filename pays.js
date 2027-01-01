@@ -47,17 +47,17 @@ function voiesVisa(p){const L=[],a=S.age,lv=lngN(p.lg),f=fortune(S);if(S.nat.inc
  if(a<=32&&S.f.bac!=null)L.push(['Visa étudiant',Math.max(.12,.55+(S.c-50)/120-p.v*.35),'Tu devras suivre des études sur place']);
  if(f>150000)L.push(['Visa investisseur',Math.max(.2,Math.min(.97,.25+f/2.2e6-p.v*.2)),`Il te demande de placer ${eur(investV(p))}`]);
  return L}
-const investV=p=>Math.round(120000*(1+p.v*2)*p.c/1000)*1000,coutD=p=>Math.round((1900+2600*p.c+(p.z==='eu'?0:1600))/100)*100;
+const investV=p=>Math.round(120000*(1+p.v*2)*p.c/(window.cU9?.()||1)/1000)*1000,coutD=p=>{const u=window.cU9?.()||1;return Math.round((1900+2600*p.c+(p.z===pyB().z?0:1600))/u/100)*100};
 /** un choix dont on affiche la chance, mais dont le résultat se calcule tout seul */
 const avC=(k,lab,f)=>{const x=[lab,f];x.pc=k;return x};
 DLG.visa=q=>{const p=paysDe(q.p),L=voiesVisa(p),c=coutD(p);return{w:'mairie',t:`${p.n}. Billets, dossier, premier loyer : ${eur(c)}. Par quelle porte entres-tu ?`,c:[...L.map(([n,k,t])=>{const go=()=>{const inv=n==='Visa investisseur'?investV(p):0;if(S.e<c+inv)return['Il te manque de l\'argent pour ce dossier. La dame du guichet te rend ta pile de papiers, bien rangée.',applique('m-2')];
   if(k>=1||Math.random()<k){S.e-=inv;if(inv)S.pl.bou=(S.pl.bou||0)+Math.round(inv*.85);return installe(p,n)}
   S.e-=Math.round(c*.25);S.visaA=S.age;return[pick(['Refusé. Une ligne, un tampon, aucune explication.','Dossier incomplet, dit la lettre. Il pesait deux kilos.','L\'agent referme ton dossier. « L\'année prochaine, peut-être. »']),[['Argent',-Math.round(c*.25),' €'],...applique('m-7')]]};return k<1?avC(k,`${n}. ${t}`,go):[n,go]}),['Finalement, rester ici','m1','Tu ranges ta valise. Le chat, dedans, est déçu.']]}};
-function installe(p,voie){const old=S.pays||'fr',c=coutD(p);S.e-=c;S.pays=p.id;S.resi=0;if(!S.vus.includes(p.id))S.vus.push(p.id);if(S.job){note(`Tu quittes ton poste : ${job()[1]}.`);S.job=null;S.chom=0}const h=chez();if(h&&p.id!=='fr'){h.hab=0;h.mode='nue'}S.loc=h&&p.id==='fr'?(h.hab=1,null):'l2';
- for(const q of viv('mere').concat(viv('pere'),viv('ami'),viv('frat')))q.rel=cl(q.rel-(p.id==='fr'?-4:8));if(p.id!=='fr')S.f.expat??=S.age;if(voie==='Visa étudiant'){S.tab='travail';sub.travail='etudes'}S.vol3=[old,p.id];note(p.id==='fr'?'Tu rentres vivre en France.':`Tu pars vivre : ${p.n}.`,'cle');
- return[p.id==='fr'?'Le pain. Mon dieu, le pain. Tu en manges trois en marchant.':p.t,[['Argent',-c,' €'],...applique('m12 c3')]]}
+function installe(p,voie){const old=S.pays||'fr',c=coutD(p);S.e-=c;S.pays=p.id;S.resi=0;if(!S.vus.includes(p.id))S.vus.push(p.id);if(S.job){note(`Tu quittes ton poste : ${job()[1]}.`);S.job=null;S.chom=0}const h=chez();if(h&&p.id!==origP()){h.hab=0;h.mode='nue'}S.loc=h&&p.id===origP()?(h.hab=1,null):'l2';
+ for(const q of viv('mere').concat(viv('pere'),viv('ami'),viv('frat')))q.rel=cl(q.rel-(p.id===origP()?-4:8));if(p.id!==origP())S.f.expat??=S.age;if(voie==='Visa étudiant'){S.tab='travail';sub.travail='etudes'}S.vol3=[old,p.id];window.unite9?.();note(p.id===origP()?`Tu rentres vivre chez toi : ${p.n}.`:`Tu pars vivre : ${p.n}.`,'cle');
+ return[p.id===origP()?(p.id==='fr'?'Le pain. Mon dieu, le pain. Tu en manges trois en marchant.':'L\'odeur de la rue, la lumière, l\'accent du chauffeur. Tu respires d\'un coup. Tu étais chez toi.'):p.t,[['Argent',-c,' €'],...applique('m12 c3')]]}
 /** chaque année à l'étranger */
-function paysAn(){const p=py();S.resi=(S.resi||0)+1;const l=p.lg;if(l!=='fr'&&S.age>3)S.lng[l]=Math.min(100,Math.round((S.lng[l]||0)+(S.age<14?22:S.age<30?13:8)+S.c*.03));if(p.id==='fr'){if(S.age>10&&S.age<18)S.lng.en=Math.min(48,(S.lng.en||0)+4);return}
+function paysAn(){const p=py();S.resi=(S.resi||0)+1;const l=p.lg;if((S.lng[l]||0)<100&&S.age>3)S.lng[l]=Math.min(100,Math.round((S.lng[l]||0)+(S.age<14?22:S.age<30?13:8)+S.c*.03));if(chezO()){if(S.age>10&&S.age<18)S.lng.en=Math.max(S.lng.en||0,Math.min(48,(S.lng.en||0)+4));return}
  if(p.san<60&&Math.random()<.08){S.s=cl(S.s-6);note('Une mauvaise fièvre, et l\'hôpital le plus proche est à deux heures.')}
  if(Math.random()<(74-p.sec)/420){const v=Math.min(Math.max(0,S.e*.06),2600)|0;if(v>60){S.e-=v;note(`On te vole ton sac en pleine rue : ${eur(v)} et toutes tes photos.`);S.m=cl(S.m-5)}}
  if(S.resi>=5&&!S.nat.includes(p.id)&&lngN(l)>=50&&S.age>17&&S.natA!==p.id)S.q.push({d:'nat',p:p.id});else if(Math.random()<.42)S.q.push({d:'exil',n:ri(0,EXIL.length-1)})}
@@ -74,4 +74,4 @@ const EXIL=[
  ['Un collègue te demande de goûter la spécialité locale. Elle te regarde.',[['Fermer les yeux et mordre',.65,'r6 m8','C\'est délicieux. Tu demandes la recette, puis tu regrettes.','s-5 r4','Deux jours au lit, et le respect de tout le service.'],['Dire que tu es allergique','r-2 m-1','« Au poisson ? C\'est du dessert. »']]]];
 DLG.exil=q=>{const e=EXIL[q.n];return{w:'rue',t:e[0],k:py().n,neutre:1,c:e[1],log:'ev'}};
 /** France : raccourcis pour le reste du jeu */
-const enFrance=()=>(S.pays||'fr')==='fr';
+const enFrance=()=>chezO();

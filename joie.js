@@ -79,12 +79,12 @@ const vue21=vue;vue=function(){vue21();const b=document.body;if(!S){return}
  $('alb').innerHTML=px('⚙️');const c=$('cash');if(c&&!c.querySelector('.px'))c.insertAdjacentHTML('afterbegin',px('💶'));
  const g=$('go18');if(g&&!S.prs?.gu){const at=S.att?.length;g.innerHTML=(at?px('🎬')+'<span>C\'est parti</span>':px('🎂')+`<span>Avoir ${S.age+1} an${S.age?'s':''}</span>`)+'<i></i>'}
  scene21();typo9();
- if(D3.ok&&pti18()&&b.dataset.e==='acc')T3.S.bas=$('panel').offsetHeight+6};
+ if(D3.ok&&pti18()&&b.dataset.e==='acc')T3.S.bas=$('panel').offsetHeight-40};
 /* un résultat se passe aussi en touchant l'image */
 $('scene').addEventListener('click',e=>{if(S&&S.res&&!page&&!S.fin&&!occupe&&!e.target.closest('button')){A.ok();vue()}});
 /* le compteur d'argent garde son dessin */
 const com21=compte;compte=function(v){const e=$('cash');let t=e.querySelector('b');if(!t){e.innerHTML=px('💶')+'<b></b>';t=e.querySelector('b')}const d=cashVu??v;cashVu=v;clearInterval(compte.t);if(d===v||matchMedia('(prefers-reduced-motion:reduce)').matches){t.textContent=eurH(v);return}const t0=performance.now();compte.t=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/650);t.textContent=eurH(d+(v-d)*(1-(1-k)**3));if(k>=1)clearInterval(compte.t)},33)};
-const des21=dessine;dessine=function(){des21();if(D3.ok&&S&&!page&&S.tab==='vie'&&document.body.dataset.e==='acc'&&pti18())T3.S.bas=$('panel').offsetHeight+6};
+const des21=dessine;dessine=function(){des21();if(D3.ok&&S&&!page&&S.tab==='vie'&&document.body.dataset.e==='acc'&&pti18())T3.S.bas=$('panel').offsetHeight-40};
 /* guide : une phrase, un dessin, un bouton */
 GUIDE.length=0;GUIDE.push([0,'vie','Bienvenue dans ta vie','Touche le gros bouton : tu prends un an, et il se passe des choses. Entre deux années, fais ce que tu veux.'],[3,'agir','Tout est ici','Touche un dessin pour essayer. Chaque point est une énergie : tu en as quelques-unes par an.'],[6,'monde','Le monde','Fais tourner la planète, ou ouvre ta ville.'],[9,'proches','Tes proches','Les liens baissent avec le temps. Passe voir quelqu\'un une fois par an.'],[16,'travail','Le travail','Études, emplois, entreprises : tout se construit ici.'],[18,'argent','Ton argent','Budget, épargne, maison : touche ton solde pour revenir ici.']);
 /* précharger les dessins les plus vus */

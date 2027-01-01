@@ -6,7 +6,7 @@ const R9=()=>Math.random(),MER=()=>S.P.find(p=>p.k==='mere'),PER=()=>S.P.find(p=
 /* où tu arrives, selon ta première carte */
 const LIC={taxi:'route',marche:'halles',scene:'concert',cirque:'concert',bateau:'port',neige:'neige',caserne:'garage',village:'maison',noble:'loft',avion:'arene',eclipse:'aube',lune:'nuit',orage:'nuit'};
 const MAMF=['Huguette','Paulette','Ginette','Yvonne','Raymonde','Odette','Germaine','Zohra','Josiane','Bernadette','Fernande','Lucette'],MAMG=['Marcel','Raymond','Gaston','Roger','Lucien','Fernand','Abdallah','Gérard','Maurice','Robert','Edmond','Norbert'];
-for(const n of MAMF)FEM.add(n);
+for(const n of MAMF)FEM.add(n);window.MAM9=[MAMF,MAMG];
 /* ---------- l'hérédité : un peu de l'un, un peu de l'autre, et une surprise */
 const TETF={lisse:['long01','lisse','milong','boucle','ponytail01','toigo_blunt_bob','cortu_straight_bangs','bob01','braid01','rideau','couettes','tresses2','hqueue'],frise:['afro01','volume','frise','tresses2','hqueue','couettes','boucle']},TETG={lisse:['short01','short02','short03','short04','raie','milong','degrade'],frise:['crepu','afro01','frise','degrade']};
 const AQ={taxi:'au chauffeur. Trois fois.',marche:'au fromager. Puis au fromage.',cirque:'au clown. Le clown pleure aussi.',avion:'à tout l\'avion, au micro.',scene:'à tout le premier rang.',bateau:'au capitaine. Puis à la mer.',neige:'à un pompier. Puis à la luge.',caserne:'à toute la caserne.',village:'à tout le village. C\'est vite fait.',match:'à tout l\'étage. L\'étage regardait le match.'};
@@ -23,7 +23,7 @@ function enfantDe(s,A_=app(MER().look,{n:MER().n,k:'mere'}),B_=app(PER().look,{n
  const c=TISSU[ri(0,TISSU.length-1)];d.vt.haut={i:pick(s?['tee','chemise','sweat','teel','hoodie','pull','polo','tlong']:['teef','chemf','sweat','tee','hoodie','pull','teev','roule']),c};return{...l,b:0,d3:d,acc:{}}}
 globalThis.enfant9=enfantDe;const trio=()=>[0,1,2].map(()=>enfantDe(NA.s));
 /* ---------- le déroulé */
-const depart=()=>{if(S&&!S.fin)garde9();const L=neo.defi;S=null;cashVu=null;mir=null;neo={nom:'',lieu:pick(Object.keys(LIEUX)),mil:pick([0,1,1,2]),look:allure(),tr:[],defi:L};page='creer';if(d3())A.lkr();else neo.nom=pick(BB);A.go({nom:neo.nom||pick(BB),look:{...clone(neo.look),acc:{}},lieu:neo.lieu,mil:neo.mil});S.tir=0;NA={e:'noir',y:0,g:S.gr,s:null,re:''};cv=[0];if(page!=='debut')page='nais9';sauve9()};
+const depart=()=>{if(S&&!S.fin)garde9();const L=neo.defi;S=null;cashVu=null;mir=null;neo={nom:'',lieu:pick(Object.keys(LIEUX)),mil:pick([0,1,1,2]),look:null,tr:[],defi:L,ori:window.tirO9&&!L?tirO9():null};window.peup9?.(neo.ori);neo.look=allure();if(neo.ori)neo.lieu=pick(['ville','ville','cite','village',villO(neo.ori.p,neo.ori.v).eau==='m'?'mer':'cite']);page='creer';if(d3())A.lkr();else neo.nom=pick(BB);A.go({nom:neo.nom||pick(BB),look:{...clone(neo.look),acc:{}},lieu:neo.lieu,mil:neo.mil});S.tir=0;NA={e:'noir',y:0,g:S.gr,s:null,re:''};cv=[0];if(page!=='debut')page='nais9';sauve9()};
 /* le personnage est déjà créé : on naît, et les parents le reconnaissent */
 globalThis.depart9=o=>{if(S&&!S.fin)garde9();S=null;cashVu=null;mir=null;neo.defi=o.defi;page='creer';A.go({nom:o.nom,look:{...clone(o.look),acc:{}},lieu:o.lieu,mil:o.mil});S.nom=o.nom;if(o.mil!=null)S.mil=o.mil;if(o.tr?.length)S.tr=[...o.tr,...TRAITS.map(x=>x[0]).filter(k=>!o.tr.includes(k))].slice(0,2);S.tir=0;const s=app(S.look,{n:S.nom}).s;NA={e:'noir',y:0,g:S.gr,s,re:'',fait:1,nomme:1};NA.noms=prenoms();S.nom2=NA.noms[2];cv=[0];if(page!=='debut')page='nais9';sauve9()};
 const sauve9=()=>{try{S.nai=NA&&{e:NA.e,s:NA.s}}catch{}};

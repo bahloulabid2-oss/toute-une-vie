@@ -121,7 +121,7 @@ input[type=text],#nom,textarea{border:0;background:var(--soft);border-radius:14p
 @media(max-width:719px){#panel{box-shadow:0 60vh 0 var(--bg)!important}}
 
 /* très petits téléphones */
-@media(max-height:620px) and (max-width:719px){#titre h1 b{font-size:44px}#titre h1{font-size:28px}}@media(max-width:350px){.kpi b{font-size:calc(18px*var(--zt))}.cmp9{gap:8px}.cmp9 .lab,.cmp9 b{font-size:calc(14px*var(--zt))}#panel{overflow-x:hidden}}
+@media(max-height:620px) and (max-width:719px){#titre h1 b{font-size:44px}#titre h1{font-size:28px}}@media(max-width:350px){.kpi b{font-size:calc(17px*var(--zt));letter-spacing:-.02em}.cmp9{gap:8px}.cmp9 .lab,.cmp9 b{font-size:calc(14px*var(--zt))}#panel{overflow-x:hidden}}
 /* fiche d'un proche, discussions, grandes histoires */
 .tag.arc{color:light-dark(#b0491f,#ff9f6e)}.an .hist::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:light-dark(#d9622b,#ff9f6e);margin-right:8px;vertical-align:1px}
 .re9{color:var(--mut);font-size:calc(17px*var(--zt));line-height:1.4;margin:0 0 10px}
