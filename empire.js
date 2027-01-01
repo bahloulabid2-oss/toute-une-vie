@@ -53,7 +53,7 @@ function bourse(L){const kr=S.taux.bou<-.2,mond=S.taux.bou-.05;let dv=0;for(cons
  if(kr&&Object.keys(S.ptf).length)L.push('Krach : les bourses plongent. Les journaux ressortent la photo du monsieur qui se tient la tête.');annonceInfos();return Math.round(dv)}
 const portef=s=>Object.entries(s.ptf||{}).reduce((t,[k,p])=>t+p.q*s.act[k].c,0);
 function achatAct(id,v){const c=S.act[id].c,q=v*.997/c,p=S.ptf[id]??={q:0,pru:0};p.pru=(p.pru*p.q+c*q)/(p.q+q);p.q+=q;S.e-=v}
-function venteAct(id,f){const c=S.act[id].c,p=S.ptf[id],q=p.q*f,g=(c-p.pru)*q,t=g>0?g*.3:0,v=Math.round(q*c*.997-t);S.e+=v;p.q-=q;if(p.q*c<1)delete S.ptf[id];S.gain=(S.gain||0)+g;return{v,g:Math.round(g),t:Math.round(t)}}
+function venteAct(id,f){const c=S.act[id].c,p=S.ptf[id],q=p.q*f,V=q*c,M=12e7*(S.idx||1),vA=S.vtA?.a===S.age?S.vtA.v:0,rec=M*(Math.log1p((vA+V)/M)-Math.log1p(vA/M)),g=rec-p.pru*q,t=g>0?g*.3:0,v=Math.round(rec*.997-t);/* vendre des dizaines de millions d'un coup fait baisser le cours */S.vtA={a:S.age,v:vA+V};S.e+=v;p.q-=q;if(p.q*c<1)delete S.ptf[id];S.gain=(S.gain||0)+g;return{v,g:Math.round(g),t:Math.round(t),b:V>0?1-rec/V:0}}
 
 /* ===== Trésors : id, nom, famille, prix, tendance, amplitude, accessoire porté [emplacement, dessin] */
 const TRES=[['or1','Chaîne en or','Bijoux',1400,.03,.09,['cou','chaine']],['perle','Collier de perles','Bijoux',2600,.02,.06,['cou','perles']],['bou','Boucles en diamant','Bijoux',4800,.03,.07,['ore','diam']],['bag','Bague saphir','Bijoux',7500,.03,.08,['main','bague']],['diam','Diamant de 3 carats','Bijoux',46000,.035,.1],['cour','Diadème de 1890','Bijoux',185000,.045,.1,['tete','diademe']],

@@ -42,14 +42,14 @@ Object.assign(A,{
  st9(x){const i=x.indexOf(':'),k=x.slice(0,i),v=x.slice(i+1);pl9[k]=k==='baie'?+v:v==='0'?'':v;if(!pl9[k]&&k==='volet')delete pl9.volet;de9=1;bip(440)},
  de9(){de9=de9?0:1;bip(de9?392:523)},
  pay9(){const v=vil9(),t=v.t[ter9],P=clone(pl9),px=prix9(P),m=mai9(),no=manque9(P);if(no){pop(no);return}if(m&&m.t===t){const d=trav9();if(S.e<Math.max(0,d))return pop('Il te manque de l\'argent');S.e-=d;m.b.plan=P;m.b.vu=0;if(m.o){m.o.val=Math.max(1000,Math.round(m.o.val+(d>0?d*.93:d*1.9)));m.o.surf=surf9(P);m.o.etat=100}pop(d?'Les travaux sont finis':'Rien à payer');bip(392,523,659);page='maison';de9=1;return}
-  if(S.e<px)return pop('Il te manque de l\'argent');S.e-=px;fini9(P,px,null)},
- cre9(){const P=clone(pl9),px=prix9(P),b=cred9(px),no=manque9(P);if(no)return pop(no);if(b.non)return pop(b.non);S.e-=b.app;fini9(P,px,b)},
+  if(S.e<px)return pop('Il te manque de l\'argent');finiM9(P,px,null);S.e-=px},
+ cre9(){const P=clone(pl9),px=prix9(P),b=cred9(px),no=manque9(P);if(no)return pop(no);if(b.non)return pop(b.non);finiM9(P,px,b);S.e-=b.app},
  vma9(){const m=mai9();if(!m||!conf('vma'))return;const i=S.biens.indexOf(m.o);page='';A.vendre(i)},
  uz9(k){const u=UZ9[k],m=mai9();if(!u||!m)return;if(!use9(u[2]))return;const l=u[3],x=l[ri(0,l.length-1)];react='saut';fin9([mots(x[1]),applique(x[0])],u[4]||'salon','maison')}});
 const bouge9=(i,x,y)=>{const p=pl9.p[i];if(!p||p.x===x&&p.y===y)return false;const P=clone(pl9);P.p[i]={...p,x,y};if(!tient9(P,P.p[i],i)||!porte9(P))return false;pl9=P;return true};
 const trav9=()=>{const m=mai9();if(!m)return 0;const d=prix9(pl9)-prix9(m.b.plan);return d>0?Math.round(d*1.06/500)*500:Math.round(d*.4/500)*500};
 const cred9=px=>{const app=Math.round(Math.max(px*.12,Math.min(px*.25,S.e*.7))/500)*500,b=banque(px/1.075,app,S.age>58?Math.max(5,79-S.age):22);return{...b,app,n:S.age>58?Math.max(5,79-S.age):22}};
-function fini9(P,px,b){const v=vil9(),t=v.t[ter9],c=chez();t.b=[{t:'villa',plan:P,n:0,l:1,val:0,vu:0}];if(c)c.hab=0;S.loc=null;S.biens.push({t:'immo',id:'villa9',nom:'Ta maison à '+v.n,surf:surf9(P),etat:100,dpe:P.toit==='vert'?0:1,mode:'nue',lo:1,val:Math.round(px*.96)+valT9(t),pa:px+valT9(t),reste:b?b.c:0,ann:b?b.a:0,n:b?b.n:0,taux:b?.tx||0,hab:1});S.f.villa9??=S.age;effV({j:1});note(`Tu construis ta maison à ${v.n}, dessinée de ta main : ${surf9(P)} m².`,'cle');confettis();page='maison';de9=1;pop('Tu as les clés. Toutes.');bip(392,523,659,784,1047)}
+function finiM9(P,px,b){const v=vil9(),t=v.t[ter9],c=chez();t.b=[{t:'villa',plan:P,n:0,l:1,val:0,vu:0}];if(c)c.hab=0;S.loc=null;S.biens.push({t:'immo',id:'villa9',nom:'Ta maison à '+v.n,surf:surf9(P),etat:100,dpe:P.toit==='vert'?0:1,mode:'nue',lo:1,val:Math.round(px*.96)+valT9(t),pa:px+valT9(t),reste:b?b.c:0,ann:b?b.a:0,n:b?b.n:0,taux:b?.tx||0,hab:1});S.f.villa9??=S.age;effV({j:1});note(`Tu construis ta maison à ${v.n}, dessinée de ta main : ${surf9(P)} m².`,'cle');confettis();page='maison';de9=1;pop('Tu as les clés. Toutes.');bip(392,523,659,784,1047)}
 /* vendre la maison, c'est aussi laisser le terrain */
 const venM=A.vendre;A.vendre=i=>{const b=S.biens[i],m=b?.id==='villa9'?mai9():null;if(m){m.t.e='aut';m.b.vu=1}return venM(i)};
 /* ce qu'une pièce change dans ta vie, chaque année */
