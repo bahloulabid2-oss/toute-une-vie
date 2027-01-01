@@ -32,7 +32,7 @@ function vers3(l,{n='',k='',sx}={}){
   if(l.tt===1)x.tat.push({d:'bande',u:.143,v:.158,j:[.16,.55,.55,-.16],s:.12,r:0});return x}
 const VC=['#f1b93b','#c9302c','#1f6f5b','#2f6fb5','#7a55b8','#e2583f','#f1efe9','#1c1d22','#e58fb2','#5c8f4a','#8d5a3a','#9fc4e0'],MO3=['','raye','pois','','carreaux','',''],MD3=[0,0,0,'coeurp',0,'eclair','etoilep'];
 function vetVers(l,s,r=Math.random){const c=VC[l.v||0]||VC[0],T=l.te||(['tee','sweat','chemise','tee'][(l.v||0)%4]),H={tee:s?'tee':'teef',hoodie:'sweat',pull:'sweat',chemise:s?'chemise':'chemf',debardeur:'deb',cuir:'parka',survet:'sweat',costume:'costh'}[T]||(s?'tee':'teef'),o={haut:{i:H,c,...(MO3[l.mo||0]?{m:MO3[l.mo],c2:'#ffffff'}:{}),...(MD3[l.mo||0]?{d:MD3[l.mo],tc:'#ffffff'}:{})},bas:{i:T==='survet'?'jog':T==='costume'?'costb':l.ba===1?'bermu':l.ba===2&&!s?'jupe':s?'jean':'jeanf',c:T==='costume'?c:['#3d5a80','#23242a','#b99b6b','#e6e2d8','#6a5a44','#6a5a44','#8b8e94'][l.bc||0]},ch:{i:T==='costume'?'derbn':['bask','derbn','bask2','derb','bask2','retro'][l.cs||0]||'bask',c:'#ffffff'},tete:{i:l.vo?'hijab':'nu',c:'#1f3a5f'}};
-  if(T==='salopette')o.ens={i:'salop',c:'#6f93b8'};if(T==='robe')o.ens={i:s?'djel':'rlon',c};return o}
+  if(T==='salopette')o.ens={i:'salop',c:'#6f93b8'};if(T==='robe')o.ens={i:s?'djel':'rlon',c:c==='#f1efe9'&&!s?'#c9733f':c};return o}
 const app=(l,o)=>l.d3||(l.k3&&l.k3.s!=null?l.k3:Object.defineProperty(l,'k3',{value:vers3(l,o),enumerable:false,configurable:true}).k3);
 /* Habits d'enfant : couvrants, sans exception */
 const okVet=(k,a)=>{const v=V3(k);return v&&a>=v[5]};
