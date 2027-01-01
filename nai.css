@@ -66,3 +66,6 @@
 @media(min-width:720px){.vit9,.reg9{background:var(--soft)}.reg9.oui{background:#ffd45e}}
 @media(prefers-reduced-motion:reduce){.ecr9.plein .ecl{animation:none;opacity:1;transform:none}}
 @media(max-height:640px){.ecr9 svg{width:112px}.ten9{min-height:66px}.reg9{margin-bottom:8px}}
+/* bandes du haut et du bas : c'est leur couleur que le téléphone reprend */
+#bh9,#bb9{display:none}@media(max-width:719px){#bh9,#bb9{display:block;position:fixed;left:0;right:0;pointer-events:none;z-index:2}#bh9{top:0;height:5px;z-index:6}#bb9{bottom:0;height:4px;z-index:0}}
+@media(display-mode:standalone){#bh9{display:none!important}}
