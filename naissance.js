@@ -20,10 +20,12 @@ function enfantDe(s,A_=app(MER().look,{n:MER().n,k:'mere'}),B_=app(PER().look,{n
  d.s=s;d.p=teint(A_.p,B_.p);const fr=PEAU3[d.p][0]==='african',nat=[A_.hc,B_.hc].filter(c=>c<10);d.hc=cheveuxDe(nat,lum(PEAU3V[d.p]),fr);d.y=R9()<.85?pick([A_.y,B_.y]):ri(0,5);
  for(const k in d.d){const v=(R9()<.5?A_:B_).d?.[k];if(v!=null)d.d[k]=+Math.max(-.9,Math.min(.9,v*.55+d.d[k]*.45)).toFixed(2)}
  d.h=pick((s?TETG:TETF)[fr||R9()<.15?'frise':'lisse']);d.barbe=s&&R9()<.38?pick(['pleine','bouc','moustache','trois','ombre']):0;d.lu=R9()<.16?pick(LUN3.slice(1)):'';d.tat=[];d.mq=0;d.pi=0;if(d.vt.ens)delete d.vt.ens;d.vt.tete={i:'nu',c:'#1f3a5f'};
- const c=TISSU[ri(0,TISSU.length-1)];d.vt.haut={i:pick(s?['tee','chemise','sweat','teel']:['teef','chemf','sweat','tee']),c};return{...l,b:0,d3:d,acc:{}}}
+ const c=TISSU[ri(0,TISSU.length-1)];d.vt.haut={i:pick(s?['tee','chemise','sweat','teel','hoodie','pull','polo','tlong']:['teef','chemf','sweat','tee','hoodie','pull','teev','roule']),c};return{...l,b:0,d3:d,acc:{}}}
 globalThis.enfant9=enfantDe;const trio=()=>[0,1,2].map(()=>enfantDe(NA.s));
 /* ---------- le déroulé */
 const depart=()=>{if(S&&!S.fin)garde9();const L=neo.defi;S=null;cashVu=null;mir=null;neo={nom:'',lieu:pick(Object.keys(LIEUX)),mil:pick([0,1,1,2]),look:allure(),tr:[],defi:L};page='creer';if(d3())A.lkr();else neo.nom=pick(BB);A.go({nom:neo.nom||pick(BB),look:{...clone(neo.look),acc:{}},lieu:neo.lieu,mil:neo.mil});S.tir=0;NA={e:'noir',y:0,g:S.gr,s:null,re:''};cv=[0];if(page!=='debut')page='nais9';sauve9()};
+/* le personnage est déjà créé : on naît, et les parents le reconnaissent */
+globalThis.depart9=o=>{if(S&&!S.fin)garde9();S=null;cashVu=null;mir=null;neo.defi=o.defi;page='creer';A.go({nom:o.nom,look:{...clone(o.look),acc:{}},lieu:o.lieu,mil:o.mil});S.nom=o.nom;if(o.mil!=null)S.mil=o.mil;if(o.tr?.length)S.tr=[...o.tr,...TRAITS.map(x=>x[0]).filter(k=>!o.tr.includes(k))].slice(0,2);S.tir=0;const s=app(S.look,{n:S.nom}).s;NA={e:'noir',y:0,g:S.gr,s,re:'',fait:1,nomme:1};NA.noms=prenoms();S.nom2=NA.noms[2];cv=[0];if(page!=='debut')page='nais9';sauve9()};
 const sauve9=()=>{try{S.nai=NA&&{e:NA.e,s:NA.s}}catch{}};
 const circ=()=>parId(CIRC,S.circ)||CIRC[0];
 /* le film se termine : on est dans la chambre */
@@ -34,15 +36,16 @@ if(A.releverd){const r0=A.releverd;A.releverd=()=>{r0();depart()}}
 const prenoms=()=>{const s=NA.s,L=BB.filter(n=>(MIXTE.has(n)||(FEM.has(n)?0:1)===s)&&!S.P.some(p=>p.n===n)).sort(()=>R9()-.5);return[L[0],L[1],pick(s?MAMG:MAMF)]};
 const suite=(e,re='')=>{NA.e=e;NA.re=re;NA.k=(NA.k||0)+1;sauve9()};
 Object.assign(A,{
- n9y(){NA.y++;SON9.bruit(NA.y>2?'bebe':'coeur',.6);if(NA.y>2){suite('sexe');acteN([{q:'moi',n:'rire',t:.5},{q:'pe',n:'rire',t:1.1}])}},
+ n9y(){NA.y++;SON9.bruit(NA.y>2?'bebe':'coeur',.6);if(NA.y>2){suite(NA.fait?'pret':'sexe');acteN([{q:'moi',n:'rire',t:.5},{q:'pe',n:'rire',t:1.1}])}},
  n9s(v){NA.s=v==='2'?(R9()<.5?0:1):+v;NA.noms=prenoms();NA.tr=trio();for(const l of NA.tr)portN(l);suite('nom',v==='2'?`« C'est ${NA.s?'un garçon':'une fille'} ! » Papa avait parié l'inverse.`:`« ${NA.s?'Un garçon':'Une fille'} ! » Papa le répète ${AQ[S.circ]||'à une infirmière. Puis à une plante.'}`);acteN([{q:'pe',n:'joie',t:.1},{q:'moi',n:'coeur',t:.3},{q:'pe',n:'parle',car:50,avec:'moi',t:2.4}]);SON9.bruit('bravo',.35)},
  n9n(i){i=+i;if(i===3){NA.libre=1;setTimeout(()=>$('nai9')?.focus(),60);return}const n=NA.noms[i];nomme(n,[`« ${n}. » Papa le dit tout bas, pour essayer. « Bon. J'y avais pensé aussi. »`,`« ${n}. » Maman soupire. Puis elle sourit. « D'accord. ${n}. »`,`« ${n} ! » Ta grand-mère l'apprend par téléphone. On l'entend depuis le couloir.`][i],i)},
  n9ok(){const n=($('nai9')?.value||'').trim().replace(/[<>]/g,'').slice(0,14);if(!n){$('nai9')?.focus();return 1}nomme(n[0].toUpperCase()+n.slice(1),`« ${n[0].toUpperCase()+n.slice(1)}. » Personne n'y avait pensé. Personne n'ose le dire.`,3)},
  n9r(){NA.libre=0},
+ n9k(){SON9.bruit('bravo',.35);pose9()},
  n9t(){NA.tr=trio();for(const l of NA.tr)portN(l);bip(420,520)},
  n9v(i){S.look={...clone(NA.tr[+i]),acc:{}};S.k3=null;pose9()},
  n9d(){const l=NA.tr[0];NA.det=1;neo.look={...clone(l),acc:{}};neo.nom=S.nom;neo.lieu=S.lieu;neo.mil=S.mil;neo.tr=[...(S.tr||[])];neo.sx=NA.s;at='vis';apA=25;page='creer'},
- n9x(){NA.s??=R9()<.5?0:1;if(NA.e!=='moi'&&!NA.fait){const N=prenoms();if(!NA.nomme)nomme(pick(N.slice(0,2)),'',4)}S.look={...clone(NA.tr?.[0]||enfantDe(NA.s)),acc:{}};pose9()}});
+ n9x(){NA.s??=R9()<.5?0:1;if(NA.e!=='moi'&&!NA.fait){const N=prenoms();if(!NA.nomme)nomme(pick(N.slice(0,2)),'',4)}if(!NA.fait)S.look={...clone(NA.tr?.[0]||enfantDe(NA.s)),acc:{}};pose9()}});
 const nomme=(n,re,i)=>{S.nom=n;NA.nomme=1;NA.libre=0;S.nom2=i===2?pick(NA.noms?.slice(0,2)||[]):NA.noms?.[2]||pick(NA.s?MAMG:MAMF);suite('moi',re);bip(523,659,784);acteN([{q:'moi',n:'oui',t:.2},{q:'pe',n:i===0?'hausse':'coeur',t:.5},{q:'moi',n:'parle',car:40,t:1.6}])};
 /* on garde les parents et la carte de naissance ; il reste le don et la faille à retourner */
 const pose9=()=>{NA=null;delete S.nai;cv=[0];S.tir=S.defi||S.jr9?0:2;page='cartes';bip(440,554)};
@@ -57,6 +60,7 @@ FEU.nais9=()=>{if(!NA||!S)return'';const c=circ(),e=NA.e;
  if(e==='noir')return`<p class="q">${['Il fait noir. Il fait chaud. Un cœur bat, tout près.',`${esc(c[1])}. Et soudain, beaucoup trop de lumière.`,'Il y a des voix. Des formes. Tout est flou, tout est immense.'][NA.y]}</p><div class="ch"><button class="go" data-a="n9y">${['Ouvrir les yeux','Encore','Regarder mieux'][NA.y]}</button></div>`;
  if(e==='sexe')return`<p class="q">Deux grandes têtes se penchent. L'une pleure. L'autre aussi, mais dit que c'est la lumière. Tes parents.</p><div class="ch">${bou('n9s:0','@gender-female.p','« C\'est une fille »')}${bou('n9s:1','@gender-male.b','« C\'est un garçon »')}${bou('n9s:2','@dice-five.y','Laisser faire le hasard')}</div>`;
  if(e==='nom')return re()+(NA.libre?`<p class="q">Un prénom qui n'est sur aucune liste.</p><div class="nln"><input id="nai9" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="Ton prénom" aria-label="Ton prénom"><button class="go" data-a="n9ok">C'est ça</button></div><button class="npa" data-a="n9r">Revoir les propositions</button>`:`<p class="q">Neuf mois qu'ils cherchent un prénom. Toujours pas d'accord.</p><div class="ch">${bou('n9n:0','@heart.r',`Maman veut « ${esc(NA.noms[0])} »`)}${bou('n9n:1','@heart.b',`Papa préfère « ${esc(NA.noms[1])} »`)}${bou('n9n:2','@envelope-simple.y',`Mamie a écrit « ${esc(NA.noms[2])} »`)}${bou('n9n:3','@pencil-simple.g','Un autre prénom')}</div>`);
+ if(e==='pret')return`<p class="q">${NA.s?'« C\'est un garçon ! »':'« C\'est une fille ! »'} Maman te regarde longtemps. « ${esc(S.nom)}. » Papa le répète tout bas, pour essayer. Ça te va déjà très bien.</p><div class="ch"><button class="go" data-a="n9k">Bonjour, ${esc(S.nom)}</button></div>`;
  return re()+`<p class="q">Maman plisse les yeux. Elle essaie de voir qui tu seras dans vingt-cinq ans.</p><div class="ntr">${NA.tr.map((l,i)=>`<button data-a="n9v:${i}" aria-label="Visage ${i+1}">${d3()?portN(l):tete(l,25)}</button>`).join('')}</div><div class="nli"><button data-a="n9t">${px('@arrows-clockwise.b')}D'autres visages</button><button data-a="n9d">${px('@sliders-horizontal.b')}Tout choisir</button></div>`};
 /* paupières, brume et mobile, posés sur l'image */
 const MOB='<svg viewBox="0 0 390 190" aria-hidden="true"><path d="M195-10v52M80 60q115-46 230 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g class="m1"><path d="M82 58v50" stroke="currentColor" stroke-width="3"/><circle cx="82" cy="128" r="22" fill="#ffc531"/></g><g class="m2"><path d="M195 42v66" stroke="currentColor" stroke-width="3"/><path d="M195 106l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z" fill="#ff7f9f"/></g><g class="m3"><path d="M308 58v44" stroke="currentColor" stroke-width="3"/><path d="M322 104a22 22 0 1 0 8 33 18 18 0 0 1-8-33z" fill="#7fb6ff"/></g></svg>';
