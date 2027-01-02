@@ -1,0 +1,2 @@
+/* L'interface claire : dans les onglets, le titre descend dans le fondu, au centre, comme pour un moment à jouer */
+{const v0=vue;vue=function(){v0();const V=$('vue'),T=$('titre'),b=document.body;if(V&&T&&b.dataset.e==='onglet'&&!b.classList.contains('glo')&&innerWidth<720&&!V.querySelector('.ti9')){const h=T.querySelector('h1');if(h){const d=document.createElement('div');d.className='ti9';d.innerHTML=T.innerHTML;V.prepend(d)}}}}
